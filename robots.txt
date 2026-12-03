@@ -1,0 +1,6 @@
+# Everything may be crawled except the old ZWM PDF URL.
+# /data/papers/aw2026_zwm.pdf is the same file as aw2026_zwm_compressed.pdf and stays only so
+# old links keep working. Blocking it stops Google Scholar from indexing a second copy that has
+# no metadata. The copy to index is linked from /data/papers/aw2026_zwm.html via citation_pdf_url.
+User-agent: *
+Disallow: /data/papers/aw2026_zwm.pdf$
