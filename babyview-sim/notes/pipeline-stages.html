@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>System and pipeline (long form) – Real2Sim for Developmental Learning</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../notes/experiment-design.html" rel="next">
+<link href="../notes/motivation.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-589193e34e22ff1179ea848eaeb44e03.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/motivation.html">Plan</a></li><li class="breadcrumb-item"><a href="../notes/pipeline-stages.html">System and pipeline (long form)</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Real2Sim for Developmental Learning</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Abstract</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../02-related-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Related Work</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../03-approach.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Approach</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../approach/real2sim.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Real2Sim</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../approach/curiosity-policies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Curiosity policies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../approach/child-behavior.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Extracting children’s behavior</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../04-experiments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation and transfer</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../05-discussion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Discussion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../log/status.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Log</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../log/2026-12-11-kickoff.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2026-12-11: Kickoff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../log/2026-12-15-pilot-plan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2026-12-15: Proposed pilot and clip audit</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Data &amp; Infants</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/babyview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BabyView</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/mimo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MIMo and MIMo v2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/devev.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DevEv</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Real2Sim</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/what-is-real2sim.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">What is Real2Sim?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/real2sim-approaches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Real2Sim approaches (long form)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/simfoundry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SimFoundry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/acdc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ACDC</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/urdformer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">URDFormer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/rose.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ROSE</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/worldcomposer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">WorldComposer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/aha3d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AHa-3D</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/cleo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cléo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/autosim.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AutoSim</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/scene-representations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Scene representations</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Exploration</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/diayn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DIAYN</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/exploration-objectives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Other exploration objectives</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Plan</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/motivation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Motivation (long form)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/pipeline-stages.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">System and pipeline (long form)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/experiment-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">World-model pilot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/babyview-audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BabyView clip audit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/fidelity-and-challenges.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fidelity and challenges</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/data-and-compute.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Data and compute</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#system-components" id="toc-system-components" class="nav-link active" data-scroll-target="#system-components">System components</a></li>
+  <li><a href="#first-simulation" id="toc-first-simulation" class="nav-link" data-scroll-target="#first-simulation">First simulation</a></li>
+  <li><a href="#end-to-end-loop-with-reconstruction" id="toc-end-to-end-loop-with-reconstruction" class="nav-link" data-scroll-target="#end-to-end-loop-with-reconstruction">End-to-end loop with reconstruction</a></li>
+  <li><a href="#candidate-tools" id="toc-candidate-tools" class="nav-link" data-scroll-target="#candidate-tools">Candidate tools</a></li>
+  <li><a href="#full-pipeline-stages" id="toc-full-pipeline-stages" class="nav-link" data-scroll-target="#full-pipeline-stages">Full pipeline stages</a>
+  <ul class="collapse">
+  <li><a href="#stage-1-select-reconstructable-recording-segments" id="toc-stage-1-select-reconstructable-recording-segments" class="nav-link" data-scroll-target="#stage-1-select-reconstructable-recording-segments">Stage 1: Select reconstructable recording segments</a></li>
+  <li><a href="#stage-2-recover-camera-motion-and-scene-geometry" id="toc-stage-2-recover-camera-motion-and-scene-geometry" class="nav-link" data-scroll-target="#stage-2-recover-camera-motion-and-scene-geometry">Stage 2: Recover camera motion and scene geometry</a></li>
+  <li><a href="#stage-3-identify-static-and-dynamic-components" id="toc-stage-3-identify-static-and-dynamic-components" class="nav-link" data-scroll-target="#stage-3-identify-static-and-dynamic-components">Stage 3: Identify static and dynamic components</a></li>
+  <li><a href="#stage-4-recover-the-room-layout" id="toc-stage-4-recover-the-room-layout" class="nav-link" data-scroll-target="#stage-4-recover-the-room-layout">Stage 4: Recover the room layout</a></li>
+  <li><a href="#stage-5-reconstruct-individual-objects" id="toc-stage-5-reconstruct-individual-objects" class="nav-link" data-scroll-target="#stage-5-reconstruct-individual-objects">Stage 5: Reconstruct individual objects</a></li>
+  <li><a href="#stage-6-infer-physical-affordances" id="toc-stage-6-infer-physical-affordances" class="nav-link" data-scroll-target="#stage-6-infer-physical-affordances">Stage 6: Infer physical affordances</a></li>
+  <li><a href="#stage-7-compile-a-physics-environment" id="toc-stage-7-compile-a-physics-environment" class="nav-link" data-scroll-target="#stage-7-compile-a-physics-environment">Stage 7: Compile a physics environment</a></li>
+  <li><a href="#stage-8-place-yam-in-the-scene" id="toc-stage-8-place-yam-in-the-scene" class="nav-link" data-scroll-target="#stage-8-place-yam-in-the-scene">Stage 8: Place YAM in the scene</a></li>
+  <li><a href="#stage-9-validate-reconstructed-experiences" id="toc-stage-9-validate-reconstructed-experiences" class="nav-link" data-scroll-target="#stage-9-validate-reconstructed-experiences">Stage 9: Validate reconstructed experiences</a></li>
+  <li><a href="#stage-10-generate-counterfactual-experience" id="toc-stage-10-generate-counterfactual-experience" class="nav-link" data-scroll-target="#stage-10-generate-counterfactual-experience">Stage 10: Generate counterfactual experience</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/motivation.html">Plan</a></li><li class="breadcrumb-item"><a href="../notes/pipeline-stages.html">System and pipeline (long form)</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">System and pipeline (long form)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="system-components" class="level2">
+<h2 class="anchored" data-anchor-id="system-components">System components</h2>
+<p>The <a href="../03-approach.html">three parts of the approach</a> share a MuJoCo scene, a YAM controller, and a common evaluation. These are the pieces we need for the experiments.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Environment</td>
+<td>Simulated developmental environments from procedural generation, real-world reconstruction, or both.</td>
+</tr>
+<tr class="even">
+<td>Robot</td>
+<td>YAM in MuJoCo with a common controller, gripper, and camera setup across policies.</td>
+</tr>
+<tr class="odd">
+<td>Curiosity policies</td>
+<td>Train with different intrinsic objectives, including curiosity, empowerment, and diversity.</td>
+</tr>
+<tr class="even">
+<td>Behavior extraction</td>
+<td>Infer target choices and hand–object interactions from BabyView to guide training and compare behavior on held-out clips.</td>
+</tr>
+<tr class="odd">
+<td>Experience generation</td>
+<td>Record robot views, joint states, gripper commands, and contacts.</td>
+</tr>
+<tr class="even">
+<td>Evaluation</td>
+<td>Test interaction skills, behavioral alignment, physical understanding, and transfer.</td>
+</tr>
+<tr class="odd">
+<td>Supporting study</td>
+<td>Train separate visual world models on the video collected by each policy.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="first-simulation" class="level2">
+<h2 class="anchored" data-anchor-id="first-simulation">First simulation</h2>
+<p>The <a href="../notes/experiment-design.html">world-model pilot</a> can start with a synthetic YAM scene. Save enough information to reproduce each episode and separate what the policy observes from what we use to grade it.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 42%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Record</th>
+<th>Contents</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Episode</td>
+<td>Scene and controller versions, seeds, reset state, policy, camera settings</td>
+<td>Repeat an initial condition across policies.</td>
+</tr>
+<tr class="even">
+<td>Decision</td>
+<td>Time, available targets, selected movement and target, completion or failure</td>
+<td>Reconstruct the choices a policy made.</td>
+</tr>
+<tr class="odd">
+<td>Observation</td>
+<td>Timestamped exterior and wrist camera views, joint and gripper state</td>
+<td>Train on video and check what YAM could observe.</td>
+</tr>
+<tr class="even">
+<td>Simulator state</td>
+<td>Object poses, visibility masks, camera poses, contacts, and applied controls</td>
+<td>Replay, score, and debug the episode.</td>
+</tr>
+</tbody>
+</table>
+<p>Use simulation time to align events with frames. Keep the evaluation channels separate from the RGB dataset. Check a saved episode by resetting the scene and replaying the controls, then compare contact times and object displacements within a recorded tolerance.</p>
+</section>
+<section id="end-to-end-loop-with-reconstruction" class="level2">
+<h2 class="anchored" data-anchor-id="end-to-end-loop-with-reconstruction">End-to-end loop with reconstruction</h2>
+<ol type="1">
+<li>Select a BabyView play area and reserve a separate interaction to validate the reconstruction.</li>
+<li>Build and check the scene with YAM in MuJoCo.</li>
+<li>Train <a href="../approach/curiosity-policies.html">curiosity policies</a> using intrinsic objectives. In parallel, train policies with <a href="../approach/child-behavior.html">guidance from observed interactions</a>.</li>
+<li>Apply the same <a href="../04-experiments.html">evaluation and transfer tests</a> to both.</li>
+</ol>
+<p>The crucial scientific advantage is that the data-generation process becomes experimentally controllable.</p>
+</section>
+<section id="candidate-tools" class="level2">
+<h2 class="anchored" data-anchor-id="candidate-tools">Candidate tools</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>What it does</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SAM 3</td>
+<td>Object segmentation and tracking</td>
+<td>Objects, Motion</td>
+</tr>
+<tr class="even">
+<td>SAM 3D Objects</td>
+<td>Textured object reconstruction</td>
+<td>Objects</td>
+</tr>
+<tr class="odd">
+<td><a href="https://arxiv.org/abs/2501.02973">HaWoR</a></td>
+<td>Egocentric hand and camera tracking</td>
+<td>Motion</td>
+</tr>
+<tr class="even">
+<td><a href="../notes/rose.html">ROSE</a></td>
+<td>Scene, object, and trajectory reconstruction from casual video</td>
+<td>Environment, Objects, Motion</td>
+</tr>
+<tr class="odd">
+<td><a href="../notes/simfoundry.html">SimFoundry</a></td>
+<td>Modular, automated object-centric Real2Sim</td>
+<td>End-to-end (tabletop)</td>
+</tr>
+<tr class="even">
+<td><a href="../notes/acdc.html">ACDC</a></td>
+<td>Asset retrieval into digital cousins</td>
+<td>Objects, Environment</td>
+</tr>
+<tr class="odd">
+<td><a href="../notes/urdformer.html">URDFormer</a></td>
+<td>Image → articulated URDF</td>
+<td>Objects (articulation)</td>
+</tr>
+<tr class="even">
+<td><a href="../notes/worldcomposer.html">WorldComposer</a></td>
+<td>Multi-room environments from panoramas</td>
+<td>Environment</td>
+</tr>
+<tr class="odd">
+<td><a href="../notes/aha3d.html">AHa-3D</a></td>
+<td>Coding-agent scene construction with 3D feedback</td>
+<td>End-to-end (scene program)</td>
+</tr>
+<tr class="even">
+<td>Real2Gym</td>
+<td>Agentic real-to-sim reconstruction</td>
+<td>End-to-end</td>
+</tr>
+<tr class="odd">
+<td>RoboCasa</td>
+<td>Interactive household environments</td>
+<td>Environment</td>
+</tr>
+<tr class="even">
+<td>YAM in MuJoCo</td>
+<td>Robot manipulation in the reconstructed scene</td>
+<td>Starting robot</td>
+</tr>
+<tr class="odd">
+<td>MuJoCo Menagerie</td>
+<td>Articulated hand models</td>
+<td>Possible comparison</td>
+</tr>
+<tr class="even">
+<td><a href="../notes/mimo.html">MIMo / MIMo v2</a></td>
+<td>Infant body and senses in MuJoCo</td>
+<td>Possible comparison</td>
+</tr>
+<tr class="odd">
+<td><a href="../notes/devev.html">DevEv</a></td>
+<td>Calibrated playroom geometry plus infant behavior</td>
+<td>Environment</td>
+</tr>
+</tbody>
+</table>
+<p>Gap: no tool <em>identifies</em> physics (mass, friction). SimFoundry and similar methods assign plausible values from semantic priors; see <a href="../notes/what-is-real2sim.html#physical-system-identification">Physical system identification</a>.</p>
+</section>
+<section id="full-pipeline-stages" class="level2">
+<h2 class="anchored" data-anchor-id="full-pipeline-stages">Full pipeline stages</h2>
+<section id="stage-1-select-reconstructable-recording-segments" class="level3">
+<h3 class="anchored" data-anchor-id="stage-1-select-reconstructable-recording-segments">Stage 1: Select reconstructable recording segments</h3>
+<p>Use the <a href="../notes/babyview-audit.html">clip audit</a> to find segments with enough coverage of a local area. Adjacent intervals can provide complementary views. Check that the layout stayed fixed before combining them. Reserve a separate interaction for validation.</p>
+</section>
+<section id="stage-2-recover-camera-motion-and-scene-geometry" class="level3">
+<h3 class="anchored" data-anchor-id="stage-2-recover-camera-motion-and-scene-geometry">Stage 2: Recover camera motion and scene geometry</h3>
+<p>Use visual reconstruction, depth estimation, and possibly the inertial data to estimate camera trajectories and environment geometry.</p>
+</section>
+<section id="stage-3-identify-static-and-dynamic-components" class="level3">
+<h3 class="anchored" data-anchor-id="stage-3-identify-static-and-dynamic-components">Stage 3: Identify static and dynamic components</h3>
+<p>Separate persistent structures, movable objects, people, and other dynamic elements.</p>
+</section>
+<section id="stage-4-recover-the-room-layout" class="level3">
+<h3 class="anchored" data-anchor-id="stage-4-recover-the-room-layout">Stage 4: Recover the room layout</h3>
+<p>Estimate floors, walls, supporting surfaces, furniture placement, room connectivity, and navigable regions.</p>
+</section>
+<section id="stage-5-reconstruct-individual-objects" class="level3">
+<h3 class="anchored" data-anchor-id="stage-5-reconstruct-individual-objects">Stage 5: Reconstruct individual objects</h3>
+<p>Combine asset retrieval with generative 3D reconstruction. Standard furniture and common household objects may be better served by existing asset libraries; unusual toys and objects could be reconstructed with image-to-3D models.</p>
+</section>
+<section id="stage-6-infer-physical-affordances" class="level3">
+<h3 class="anchored" data-anchor-id="stage-6-infer-physical-affordances">Stage 6: Infer physical affordances</h3>
+<p>Decide which objects are movable, which are fixed, which have articulated parts, and which surfaces can support objects. Observed interaction trajectories may give extra evidence about object properties.</p>
+</section>
+<section id="stage-7-compile-a-physics-environment" class="level3">
+<h3 class="anchored" data-anchor-id="stage-7-compile-a-physics-environment">Stage 7: Compile a physics environment</h3>
+<p>Generate collision geometry, physical parameters, articulation constraints, and stable initial configurations.</p>
+</section>
+<section id="stage-8-place-yam-in-the-scene" class="level3">
+<h3 class="anchored" data-anchor-id="stage-8-place-yam-in-the-scene">Stage 8: Place YAM in the scene</h3>
+<p>Use the existing YAM setup in CCWM (<code>ccwm/psi2/robots/yam/mujoco/</code>). Check reachability, camera coverage, and whether the gripper can approach the relevant objects without intersecting the support surface. Record any layout changes.</p>
+</section>
+<section id="stage-9-validate-reconstructed-experiences" class="level3">
+<h3 class="anchored" data-anchor-id="stage-9-validate-reconstructed-experiences">Stage 9: Validate reconstructed experiences</h3>
+<p>Use the initial toy poses and observed contact direction to attempt a comparable interaction with YAM. Let physics determine how the toys move. Check which toy moved, the direction of motion, the order of contacts, and whether the toy stayed supported. Score only visible outcomes and vary uncertain mass and friction values. See <a href="../notes/fidelity-and-challenges.html#fidelity-test">Fidelity and challenges</a>.</p>
+</section>
+<section id="stage-10-generate-counterfactual-experience" class="level3">
+<h3 class="anchored" data-anchor-id="stage-10-generate-counterfactual-experience">Stage 10: Generate counterfactual experience</h3>
+<p>Let different exploration policies interact with the reconstructed environment. This produces experience distributions that can’t be obtained from the original recordings.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+// Quarto's quarto-nav.js rewrites ".../index.html" links to ".../" on page load.
+// Restore explicit file links for servers without directory index support.
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("a[data-original-href]").forEach(function (a) {
+    a.href = a.dataset.originalHref;
+  });
+});
+</script>
+<script>
+  // Show the three Approach chapters on entry. Readers can still collapse them.
+  (() => {
+    const link = document.querySelector('#quarto-sidebar a[href$="03-approach.html"]');
+    const section = link?.closest('.sidebar-item-section');
+    const list = section?.querySelector(':scope > ul.collapse');
+    const toggle = section?.querySelector(':scope > .sidebar-item-container .sidebar-item-toggle');
+    if (!list || !toggle) return;
+    list.classList.add('show');
+    toggle.classList.remove('collapsed');
+    toggle.setAttribute('aria-expanded', 'true');
+  })();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../notes/motivation.html" class="pagination-link" aria-label="Motivation (long form)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Motivation (long form)</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../notes/experiment-design.html" class="pagination-link" aria-label="World-model pilot">
+        <span class="nav-page-text">World-model pilot</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

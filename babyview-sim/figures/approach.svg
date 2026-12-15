@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 358" width="860" height="358"
+     font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="name description">
+  <title id="name">Three parts of the BabyView approach</title>
+  <desc id="description">Real2Sim creates an interactive scene with YAM in MuJoCo. Two policy studies compare intrinsic objectives and guidance from tracked interactions. We evaluate both on the same tasks.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#627386"/>
+    </marker>
+    <g id="toy">
+      <rect width="24" height="24" rx="3" fill="#f9b961" stroke="#ae5d20" stroke-width="2"/>
+      <path d="M5 6h14" stroke="#ffebcb" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="860" height="358" fill="white"/>
+  <g fill="none" stroke="#627386" stroke-width="2.3" marker-end="url(#arrow)">
+    <path d="M430 103v18H211v19"/>
+    <path d="M430 121H649v19"/>
+    <path d="M211 242v19H649v-19" marker-end="none"/>
+    <path d="M430 261v18"/>
+  </g>
+  <!-- The projected play area and the robot are shared by both experiments. -->
+  <rect x="4" y="4" width="852" height="100" rx="12" fill="#f1f6fb" stroke="#b5cce0" stroke-width="1.5"/>
+  <circle cx="41" cy="38" r="18" fill="#2b5885"/>
+  <text x="41" y="45" text-anchor="middle" fill="white" font-weight="650" font-size="19">1</text>
+  <text x="72" y="45" font-size="23" font-weight="650" fill="#163d65">Real2Sim</text>
+  <text x="72" y="77" font-size="18" fill="#30475c">Reconstruct a BabyView play area for YAM in MuJoCo.</text>
+  <g transform="translate(625 9)">
+    <path d="M0 78H201" stroke="#768aa1" stroke-width="3" stroke-linecap="round"/>
+    <use href="#toy" x="15" y="53"/>
+    <rect x="60" y="61" width="31" height="16" rx="3" fill="#66b0dc" stroke="#1e6597" stroke-width="2"/>
+    <path d="M167 69L139 15L79 27" fill="none" stroke="#2f4f6b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#1c3f5d" stroke-width="4" fill="#f7fafc">
+      <circle cx="139" cy="15" r="10"/><circle cx="79" cy="27" r="8"/>
+    </g>
+    <path d="M79 35v6m-12 9v-9h24v9" stroke="#1c3f5d" fill="none" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M145 77v-9q0-5 5-5h31q5 0 5 5v9Z" fill="#496681"/>
+  </g>
+  <rect x="4" y="143" width="414" height="100" rx="12" fill="#ecf8f5" stroke="#91cabb" stroke-width="1.5"/>
+  <rect x="442" y="143" width="414" height="100" rx="12" fill="#f6f2fb" stroke="#c9b6e5" stroke-width="1.5"/>
+  <circle cx="38" cy="174" r="17" fill="#126e61"/>
+  <circle cx="476" cy="174" r="17" fill="#714394"/>
+  <g text-anchor="middle" font-weight="650" font-size="19" fill="#fff">
+    <text x="38" y="181">2</text>
+    <text x="476" y="181">3</text>
+  </g>
+  <g font-size="19" font-weight="650">
+    <text x="66" y="181" fill="#115c50">Curiosity policies</text>
+    <text x="503" y="181" fill="#5f377e">Extracting children’s behavior</text>
+  </g>
+  <g font-size="17" fill="#30475c">
+    <text x="26" y="208">Let YAM explore using curiosity,</text>
+    <text x="26" y="230">empowerment, or diversity.</text>
+    <text x="464" y="208">Guide YAM using hand and object</text>
+    <text x="464" y="230">motion tracked in BabyView.</text>
+  </g>
+  <rect x="4" y="281" width="852" height="73" rx="12" fill="#f8fafc" stroke="#c5d0dc" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text x="430" y="311" fill="#172f45" font-size="20" font-weight="650">Shared evaluation</text>
+    <text x="430" y="337" fill="#30475c" font-size="17">Object interaction · Behavioral alignment · Physical understanding · Transfer</text>
+  </g>
+</svg>

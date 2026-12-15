@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 292" width="960" height="292" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="960" height="292" fill="#ffffff"/>
+
+  <!-- boxes: row 1 = stages 1-4 (left to right), row 2 = stages 5-8 (right to left) -->
+  <g stroke-width="1.2">
+    <rect x="10"  y="12"  width="220" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="250" y="12"  width="220" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="490" y="12"  width="220" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="730" y="12"  width="220" height="92" rx="10" fill="#dbeafe" stroke="#3b82f6"/>
+    <rect x="730" y="188" width="220" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="490" y="188" width="220" height="92" rx="10" fill="#fef3c7" stroke="#f59e0b"/>
+    <rect x="250" y="188" width="220" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="10"  y="188" width="220" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  </g>
+
+  <!-- number badges -->
+  <g fill="#334155">
+    <circle cx="34"  cy="38"  r="12"/>
+    <circle cx="274" cy="38"  r="12"/>
+    <circle cx="514" cy="38"  r="12"/>
+    <circle cx="754" cy="38"  r="12"/>
+    <circle cx="754" cy="214" r="12"/>
+    <circle cx="514" cy="214" r="12"/>
+    <circle cx="274" cy="214" r="12"/>
+    <circle cx="34"  cy="214" r="12"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <text x="34"  y="42">1</text>
+    <text x="274" y="42">2</text>
+    <text x="514" y="42">3</text>
+    <text x="754" y="42">4</text>
+    <text x="754" y="218">5</text>
+    <text x="514" y="218">6</text>
+    <text x="274" y="218">7</text>
+    <text x="34"  y="218">8</text>
+  </g>
+
+  <!-- titles -->
+  <g font-size="14" font-weight="600" fill="#0f172a">
+    <text x="54"  y="43">Observe</text>
+    <text x="294" y="43">Geometry &amp; camera</text>
+    <text x="534" y="43">Find objects</text>
+    <text x="774" y="43">Get assets</text>
+    <text x="774" y="219">Place &amp; scale</text>
+    <text x="534" y="219">Physics &amp; joints</text>
+    <text x="294" y="219">Stabilize &amp; check</text>
+    <text x="54"  y="219">Vary</text>
+  </g>
+
+  <!-- details -->
+  <g font-size="12" fill="#475569">
+    <text x="26"  y="70">RGB image, video,</text>
+    <text x="26"  y="88">or panorama</text>
+    <text x="266" y="70">depth (Depth Anything 3),</text>
+    <text x="266" y="88">camera poses, support surfaces</text>
+    <text x="506" y="70">VLM names objects,</text>
+    <text x="506" y="88">SAM 3 masks, inpainting</text>
+    <text x="746" y="70">generate (image-to-3D),</text>
+    <text x="746" y="88">retrieve, or predict URDF</text>
+    <text x="746" y="246">pose refinement</text>
+    <text x="746" y="264">(FoundationPose), metric scale</text>
+    <text x="506" y="246">collision meshes, VLM priors,</text>
+    <text x="506" y="264">prismatic and revolute joints</text>
+    <text x="266" y="246">settle under gravity,</text>
+    <text x="266" y="264">render and compare</text>
+    <text x="26"  y="246">digital cousins:</text>
+    <text x="26"  y="264">object, scene, task</text>
+  </g>
+
+  <!-- flow arrows -->
+  <g stroke="#64748b" stroke-width="1.5" marker-end="url(#pa)">
+    <line x1="231" y1="58"  x2="248" y2="58"/>
+    <line x1="471" y1="58"  x2="488" y2="58"/>
+    <line x1="711" y1="58"  x2="728" y2="58"/>
+    <line x1="840" y1="105" x2="840" y2="185"/>
+    <line x1="729" y1="234" x2="712" y2="234"/>
+    <line x1="489" y1="234" x2="472" y2="234"/>
+    <line x1="249" y1="234" x2="232" y2="234"/>
+  </g>
+
+  <!-- agentic refinement loop -->
+  <line x1="360" y1="187" x2="360" y2="107" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pa)"/>
+  <text x="374" y="140" font-size="12" font-weight="600" fill="#6d28d9">agentic loop (AHa-3D, Cléo):</text>
+  <text x="374" y="157" font-size="12" fill="#6d28d9">render, compare, then edit earlier stages</text>
+</svg>

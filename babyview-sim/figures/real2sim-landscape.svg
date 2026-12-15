@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 566" width="960" height="566" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="960" height="566" fill="#ffffff"/>
+
+  <!-- near-term target column -->
+  <rect x="420" y="38" width="180" height="486" rx="8" fill="#fef3c7"/>
+
+  <!-- x axis -->
+  <text x="600" y="16" text-anchor="middle" font-size="13" fill="#475569">What the sim recovers (harder to the right)</text>
+  <line x1="250" y1="26" x2="948" y2="26" stroke="#64748b" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- column headers -->
+  <g font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">
+    <text x="330" y="58">Appearance</text>
+    <text x="510" y="58">Interactive objects</text>
+    <text x="690" y="58">Physical parameters</text>
+    <text x="870" y="58">Physical laws</text>
+  </g>
+  <g font-size="12" fill="#64748b" text-anchor="middle">
+    <text x="330" y="76">render new views</text>
+    <text x="510" y="76">meshes, collisions, joints</text>
+    <text x="690" y="76">measured mass, friction</text>
+    <text x="870" y="76">new states, equations</text>
+  </g>
+  <text x="20" y="58" font-size="14" font-weight="600" fill="#0f172a">How the scene is built</text>
+  <text x="20" y="76" font-size="12" fill="#64748b">approach family</text>
+
+  <!-- grid -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="10" y1="88" x2="950" y2="88"/>
+    <line x1="10" y1="160" x2="950" y2="160"/>
+    <line x1="10" y1="242" x2="950" y2="242"/>
+    <line x1="10" y1="312" x2="950" y2="312"/>
+    <line x1="10" y1="382" x2="950" y2="382"/>
+    <line x1="10" y1="452" x2="950" y2="452"/>
+    <line x1="10" y1="524" x2="950" y2="524"/>
+    <line x1="240" y1="38" x2="240" y2="524"/>
+    <line x1="420" y1="38" x2="420" y2="524"/>
+    <line x1="600" y1="38" x2="600" y2="524"/>
+    <line x1="780" y1="38" x2="780" y2="524"/>
+  </g>
+
+  <!-- row labels -->
+  <g font-size="14" font-weight="600" fill="#0f172a">
+    <text x="20" y="120">Fit a neural field</text>
+    <text x="20" y="196">Generate assets</text>
+    <text x="20" y="274">Retrieve assets</text>
+    <text x="20" y="344">Predict structure</text>
+    <text x="20" y="414">Lift from human video</text>
+    <text x="20" y="485">Agent writes a program</text>
+  </g>
+  <g font-size="12" fill="#64748b">
+    <text x="20" y="138">NeRF, Gaussian splats</text>
+    <text x="20" y="214">image-to-3D models</text>
+    <text x="20" y="292">match to an asset library</text>
+    <text x="20" y="362">learned image → URDF</text>
+    <text x="20" y="432">objects and trajectories</text>
+    <text x="20" y="503">render, compare, edit</text>
+  </g>
+
+  <!-- method chips -->
+  <g fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2">
+    <rect x="272" y="110" width="116" height="28" rx="14"/>
+    <rect x="460" y="170" width="100" height="28" rx="14"/>
+    <rect x="446" y="204" width="128" height="28" rx="14"/>
+    <rect x="478" y="263" width="64" height="28" rx="14"/>
+    <rect x="460" y="333" width="100" height="28" rx="14"/>
+    <rect x="478" y="403" width="64" height="28" rx="14"/>
+    <rect x="380" y="474" width="80" height="28" rx="14"/>
+    <rect x="517" y="474" width="56" height="28" rx="14"/>
+    <rect x="825" y="474" width="90" height="28" rx="14"/>
+  </g>
+  <g font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle">
+    <text x="330" y="129">NeRF / 3DGS</text>
+    <text x="510" y="189">SimFoundry</text>
+    <text x="510" y="223">WorldComposer</text>
+    <text x="510" y="282">ACDC</text>
+    <text x="510" y="352">URDFormer</text>
+    <text x="510" y="422">ROSE</text>
+    <text x="420" y="493">AHa-3D</text>
+    <text x="545" y="493">Cléo</text>
+    <text x="870" y="493">AutoSim</text>
+  </g>
+
+  <!-- reaching toward physical parameters, without measuring them -->
+  <line x1="561" y1="184" x2="636" y2="184" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+  <rect x="640" y="170" width="100" height="28" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="690" y="189" text-anchor="middle" font-size="13" fill="#64748b">VLM priors</text>
+  <text x="690" y="220" text-anchor="middle" font-size="11" font-style="italic" fill="#64748b">plausible, not measured</text>
+
+  <line x1="543" y1="417" x2="628" y2="417" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+  <text x="690" y="413" text-anchor="middle" font-size="11" font-style="italic" fill="#64748b">observed motion,</text>
+  <text x="690" y="428" text-anchor="middle" font-size="11" font-style="italic" fill="#64748b">not forces</text>
+
+  <!-- column footers -->
+  <g font-size="12" text-anchor="middle">
+    <text x="330" y="548" fill="#64748b">looks right, can't touch</text>
+    <text x="510" y="548" fill="#92400e" font-weight="600">our near-term target</text>
+    <text x="690" y="548" fill="#64748b">open gap</text>
+    <text x="870" y="548" fill="#64748b">long-term</text>
+  </g>
+</svg>

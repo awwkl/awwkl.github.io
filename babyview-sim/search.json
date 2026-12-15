@@ -1,0 +1,1474 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Real2Sim for Developmental Learning",
+    "section": "",
+    "text": "Abstract\nHuman physical intelligence is remarkably data-efficient and generalizes broadly. Humans learn to interact with the physical world through experience with a limited set of environments and objects, yet readily adapt to novel ones.\nWe leverage BabyView, a large-scale dataset of egocentric recordings of children in their homes. We develop an agent-driven real-to-sim pipeline based on &lt;method&gt; to reconstruct environments from BabyView in MuJoCo, a physics simulator for robotics. We then pursue two complementary directions:\nAcross both directions, we show that our policies progressively learn to interact with objects, develop physical understanding, and transfer to downstream tasks in zero-shot and few-shot settings. Taken together, our work presents a blueprint for developing physical intelligence from human-scale data, advancing both a computational account of children’s early physical understanding and a path toward data-efficient AI systems.",
+    "crumbs": [
+      "Abstract"
+    ]
+  },
+  {
+    "objectID": "index.html#reading-guide",
+    "href": "index.html#reading-guide",
+    "title": "Real2Sim for Developmental Learning",
+    "section": "Reading guide",
+    "text": "Reading guide\nThe approach has three parts. We start with YAM in MuJoCo and use the same robot and scenes to compare two ways of learning from play.\n\n\n\n\n\n\n\nChapter\nWhat it covers\n\n\n\n\nIntroduction\nMotivation, research questions, proposed approach.\n\n\nRelated Work\nInfant simulation, Real2Sim methods, exploration objectives.\n\n\nReal2Sim\nReconstruct a BabyView play area where YAM can interact with the objects.\n\n\nCuriosity policies\nCompare curiosity, empowerment, and diversity as objectives for exploration.\n\n\nExtracting children’s behavior\nTrack hands and objects to guide YAM’s policy and measure behavioral alignment.\n\n\nEvaluation and transfer\nTest interaction skills, physical understanding, and zero-shot and few-shot transfer.\n\n\nDiscussion\nHow faithful the sim needs to be, challenges, open questions.\n\n\nLog\nResearch milestones and next steps.\n\n\nData and compute\nResearch access and data safeguards.",
+    "crumbs": [
+      "Abstract"
+    ]
+  },
+  {
+    "objectID": "01-introduction.html",
+    "href": "01-introduction.html",
+    "title": "1  Introduction",
+    "section": "",
+    "text": "Paper draft. The experiments are planned. Statements about results are placeholders.\n\n\n\nHuman physical intelligence is remarkably data-efficient and generalizes broadly. Humans learn to interact with the physical world through experience with a limited set of environments and objects, yet readily adapt to novel ones. Even two blocks on a table offer many opportunities to learn. A child can push one block into the other, move them farther apart, and try again. By varying the gap, the child can discover when a push will move both blocks and when it will move only one.\nWe leverage BabyView, a large-scale dataset of egocentric recordings of children in their homes. Prior work shows that a Zero-shot World Model (BabyZWM) trained on BabyView can develop visual-cognitive abilities such as object tracking and depth perception. That work did not test whether these abilities help an embodied agent learn to interact with objects. Can a robot that predicts how two blocks will move also learn where and how to push them?\nWe develop an agent-driven real-to-sim pipeline based on &lt;method&gt; to reconstruct environments from BabyView in MuJoCo, a physics simulator for robotics. The reconstruction agent identifies the surface supporting the toys, builds each movable object separately, and checks its placement against the recording. We place the YAM robot in the reconstructed play area. To test whether the scene preserves an observed interaction, we ask YAM to push from a comparable point and direction and check whether the same objects move in the same order.\nWe then pursue two complementary directions. In the first, YAM chooses how to explore, and we use children’s behavior as an independent point of comparison. In the second, children’s actions help determine what YAM practices. Both studies use the same robot, controller, and starting scenes, so we can ask what changes when the robot has access to examples of how children play.\nFirst, we investigate a range of intrinsic motivation objectives—including curiosity, empowerment maximization, and diversity—to identify which yield strong task performance and align with children’s behavior. Intrinsic Goals for Autonomous Agents (zebrafish and Drosophila) shows how intrinsic objectives can give rise to biologically realistic exploration and neural representations. Building World Models from Intrinsic Motivation shows how the objective driving exploration influences the usefulness of the learned world model for downstream tasks. We therefore ask whether the curiosity policies that most closely resemble children’s play also prepare a robot to solve new tasks.\nWe show that the policy trained using &lt;method&gt; achieves &lt;result&gt;. We assess task success and behavioral similarity separately. A robot may learn to redirect a block accurately but rarely return to it after the first push. To capture that distinction, we measure how often each policy repeats an action, switches toys, or revisits a previous toy when the robot and child have comparable options.\nSecond, we apply hand-pose tracking to extract children’s interactions with objects and leverage these interactions to guide policy training. We track hands and objects together to estimate which toy a child selected, where the hand made contact, and how the toy moved. Describing an action relative to the object gives the child and YAM a common frame of reference. A fingertip and a robot gripper can push the same side of a block along the same path.\nWe show that this approach leads to &lt;result&gt;. To identify which parts of a demonstration help, we compare three versions of the policy. One explores without guidance, one learns which toy to approach, and one also learns where and in which direction to push. We reserve recordings from other children for evaluation so that we can test whether the learned preferences extend beyond the demonstrations.\nAcross both directions, we show that our policies progressively learn to interact with objects, develop physical understanding, and transfer to downstream tasks in zero-shot and few-shot settings. At successive stages of training, we change the spacing between objects and test whether YAM adjusts its actions to achieve the same goal. We then test transfer on a new task, such as pushing one block into a marked region while leaving the other undisturbed. We measure success first without any task-specific training and again after a small number of demonstrations.\nTaken together, our work presents a blueprint for developing physical intelligence from human-scale data, advancing both a computational account of children’s early physical understanding and a path toward data-efficient AI systems. The two directions let us ask whether a robot can discover the same useful experiences that children choose and where it benefits from their example. The answer would help explain how much a learner can gain by changing the way it explores a familiar room.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "02-related-work.html",
+    "href": "02-related-work.html",
+    "title": "2  Related Work",
+    "section": "",
+    "text": "2.1 Developmental data\nThe first experiments use the YAM robot in MuJoCo. Infant models give us a way to study how the body might affect exploration in later comparisons.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Related Work</span>"
+    ]
+  },
+  {
+    "objectID": "02-related-work.html#developmental-data",
+    "href": "02-related-work.html#developmental-data",
+    "title": "2  Related Work",
+    "section": "",
+    "text": "BabyView: head-mounted camera video (plus IMU) from infants and young children in everyday life. Notes\nBabyZWM: a model trained on 132 hours of one child’s experience performs comparably, on many tasks, to one trained on all of BabyView (~850 hrs). Paper",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Related Work</span>"
+    ]
+  },
+  {
+    "objectID": "02-related-work.html#infant-simulation",
+    "href": "02-related-work.html#infant-simulation",
+    "title": "2  Related Work",
+    "section": "2.2 Infant simulation",
+    "text": "2.2 Infant simulation\n\nMIMo: a Multi-Modal Infant Model in MuJoCo (vision, proprioception, touch, vestibular). It provides a body, not a trained agent. Notes\nMIMo v2: ages 0–24 months, developing acuity and foveation, procedural toy rooms. Notes\nDevEv: a calibrated virtual replica of a lab playroom, with recorded infant behavior. Not yet a physics sim. Notes",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Related Work</span>"
+    ]
+  },
+  {
+    "objectID": "02-related-work.html#real2sim",
+    "href": "02-related-work.html#real2sim",
+    "title": "2  Related Work",
+    "section": "2.3 Real2Sim",
+    "text": "2.3 Real2Sim\n\n\n\n\n\n\nFigure 2.1: What each method recovers (columns) vs. how it builds the scene (rows). Most land on interactive objects; almost nothing measures real physics.\n\n\n\n\n\n\n\n\n\nFigure 2.2: The stages most object-centric pipelines share. Methods differ most in where assets come from (blue). Physics (amber) is the weakest link.\n\n\n\n\n\n\n\n\n\n\n\n\nMethod\nWhat it does\nLimit for BabyView\n\n\n\n\nSimFoundry\nVideo → generated meshes, VLM-assigned physics and joints, digital cousins\nTabletop only (one flat surface)\n\n\nACDC\nImage → retrieved library assets arranged as digital cousins\nOnly as good as the asset library\n\n\nURDFormer\nImage → articulated URDF (drawers, cabinets)\nPhysics not measured\n\n\nROSE\nCasual video → objects, scene, and object trajectories\nTrajectories, not forces\n\n\nWorldComposer\nPanoramas → multi-room sims\nNeeds panoramas\n\n\nAHa-3D\nCoding agent edits a scene program in a render–compare loop\nPhysics not validated\n\n\nCléo\nAgent builds the sim, trains teacher → student\nLimited by what the sim can represent\n\n\nAutoSim\nAgent writes the simulator program itself\nControlled settings only\n\n\nReal2Gym\nAgentic real-to-sim reconstruction\nNot read yet\n\n\n\n\nMore: Real2Sim approaches (long form) · What is Real2Sim? · Scene representations",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Related Work</span>"
+    ]
+  },
+  {
+    "objectID": "02-related-work.html#curiosity-policies",
+    "href": "02-related-work.html#curiosity-policies",
+    "title": "2  Related Work",
+    "section": "2.4 Curiosity policies",
+    "text": "2.4 Curiosity policies\nThe policy comparison focuses on curiosity, empowerment maximization, and diversity. See exploration objectives and DIAYN for the underlying hypotheses.\n\n2.4.1 Choosing what to replay\nAn agent can seek experiences that surprise it and later replay experiences in which its actions reliably lead to distinct outcomes. The replay experiment separates these decisions.\nEmpowerment measures the maximum mutual information between a choice of actions and the state that follows, given the starting state.\n\\[\nE(s) = \\max_{p(A \\mid s)} I(A; S' \\mid s)\n\\]\n\\[\nI(A; S' \\mid s) = H(S' \\mid s) - H(S' \\mid A, s)\n\\]\nHere \\(H(S' \\mid s)\\) is diverse outcomes and \\(H(S' \\mid A, s)\\) represents unpredictability.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Related Work</span>"
+    ]
+  },
+  {
+    "objectID": "02-related-work.html#extracting-childrens-behavior",
+    "href": "02-related-work.html#extracting-childrens-behavior",
+    "title": "2  Related Work",
+    "section": "2.5 Extracting children’s behavior",
+    "text": "2.5 Extracting children’s behavior\nHaWoR estimates hand motion in a shared world frame from egocentric video. ROSE focuses on scenes, objects, and their trajectories. The behavior study needs both kinds of evidence to infer which object a child touched and what moved afterward. We still need to test tracking reliability on children’s hands.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Related Work</span>"
+    ]
+  },
+  {
+    "objectID": "03-approach.html",
+    "href": "03-approach.html",
+    "title": "Approach",
+    "section": "",
+    "text": "The three parts\nBabyView gives us two kinds of evidence. We can see what was available to play with and what a child did with it. We will reconstruct the first in MuJoCo and use the second to study how a robot learns to interact with objects.",
+    "crumbs": [
+      "Approach"
+    ]
+  },
+  {
+    "objectID": "03-approach.html#the-three-parts",
+    "href": "03-approach.html#the-three-parts",
+    "title": "Approach",
+    "section": "",
+    "text": "Real2Sim. An agent builds and checks an interactive scene from BabyView. We start with the YAM robot in MuJoCo.\nCuriosity policies. Let YAM explore on its own. Which intrinsic objectives lead to useful skills and behavior that resembles children’s play?\nExtracting children’s behavior. Track what children do with objects. Can those interactions guide YAM toward useful experiences?",
+    "crumbs": [
+      "Approach"
+    ]
+  },
+  {
+    "objectID": "03-approach.html#a-common-example",
+    "href": "03-approach.html#a-common-example",
+    "title": "Approach",
+    "section": "A common example",
+    "text": "A common example\nA child pushes a block into a second block, then repeats the push. Real2Sim needs to preserve the gap, the support surface, and the ability of both blocks to move. A curiosity policy might discover this interaction on its own. A policy guided by the recording could learn which block to approach and which way to push.\nWe can then change the gap or replace one block. The shared evaluation asks whether YAM can adapt its push to produce the intended outcome.",
+    "crumbs": [
+      "Approach"
+    ]
+  },
+  {
+    "objectID": "approach/real2sim.html",
+    "href": "approach/real2sim.html",
+    "title": "3  Real2Sim",
+    "section": "",
+    "text": "3.1 From a recording to a scene\nCan we turn a short BabyView recording into a scene where YAM can try a different action? Start with a few movable toys on a single surface in MuJoCo. A useful first scene lets the robot reproduce an observed interaction and explore alternatives.\nWe propose an agent that builds a scene, inspects the simulation, and revises it. The reconstruction method is still open.",
+    "crumbs": [
+      "Approach",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Real2Sim</span>"
+    ]
+  },
+  {
+    "objectID": "approach/real2sim.html#from-a-recording-to-a-scene",
+    "href": "approach/real2sim.html#from-a-recording-to-a-scene",
+    "title": "3  Real2Sim",
+    "section": "",
+    "text": "Select a play area. Find clear views of the toys at rest. Set aside a later interaction for validation. Use the clip audit to check visibility, camera motion, and coverage.\nBuild the scene. Estimate the support surface, object sizes, and relative poses. Retrieve or generate separate assets for movable toys. Record which properties we observed and which we assumed, especially scale, mass, and friction.\nCheck and revise. Load the scene in MuJoCo. Render it from the estimated camera poses, compare object positions with the recording, and let the scene settle under gravity. Correct floating, overlapping, or unstable objects.",
+    "crumbs": [
+      "Approach",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Real2Sim</span>"
+    ]
+  },
+  {
+    "objectID": "approach/real2sim.html#put-yam-in-the-scene",
+    "href": "approach/real2sim.html#put-yam-in-the-scene",
+    "title": "3  Real2Sim",
+    "section": "3.2 Put YAM in the scene",
+    "text": "3.2 Put YAM in the scene\nUse the existing YAM MuJoCo setup in CCWM as the starting point. Position the robot relative to the reconstructed surface so its gripper can reach the toys. Keep their relative layout and scale fixed where possible. Record any changes needed for reachability.\nThe first check can use a synthetic block scene. Save the starting state and replay one push and one near miss. The gripper should move a block through contact, and the block should remain still when the gripper misses.",
+    "crumbs": [
+      "Approach",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Real2Sim</span>"
+    ]
+  },
+  {
+    "objectID": "approach/real2sim.html#check-the-reconstruction",
+    "href": "approach/real2sim.html#check-the-reconstruction",
+    "title": "3  Real2Sim",
+    "section": "3.3 Check the reconstruction",
+    "text": "3.3 Check the reconstruction\nReturn to the held-out interaction. Ask YAM to push from a comparable point and direction. Let MuJoCo determine the outcome. Check which objects move, in what order, and in which direction. Vary uncertain physics parameters to see which conclusions hold.\nThe output for both policy studies is a resettable YAM scene with a common controller, camera configuration, and record of each object’s initial state. See the full pipeline, public SimFoundry test, and fidelity study.",
+    "crumbs": [
+      "Approach",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Real2Sim</span>"
+    ]
+  },
+  {
+    "objectID": "approach/curiosity-policies.html",
+    "href": "approach/curiosity-policies.html",
+    "title": "4  Curiosity policies",
+    "section": "",
+    "text": "4.1 What drives exploration?\nWhich intrinsic objectives help YAM discover useful interactions, and which reproduce aspects of children’s play? Here the robot chooses what to try without demonstrations from children. We use held-out observations of children to evaluate its behavior.\nConsider a block that slides into a second block. Different objectives give the robot different reasons to try that interaction again.\nSee exploration objectives and DIAYN for candidate implementations. The choice of algorithm within each family is open.",
+    "crumbs": [
+      "Approach",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Curiosity policies</span>"
+    ]
+  },
+  {
+    "objectID": "approach/curiosity-policies.html#what-drives-exploration",
+    "href": "approach/curiosity-policies.html#what-drives-exploration",
+    "title": "4  Curiosity policies",
+    "section": "",
+    "text": "Objective\nWhat the policy seeks\nWhat to watch for\n\n\n\n\nCuriosity\nOutcomes that are surprising, or where predictions improve with practice.\nRepeated pushes may reflect noise or genuine learning. Compare prediction error with learning progress.\n\n\nEmpowerment maximization\nA choice of actions that reliably lead to distinguishable outcomes.\nCan YAM control where the block ends up?\n\n\nDiversity\nDistinct skills or changes in the scene.\nDoes the robot discover several ways to move the toys, or only several arm poses?",
+    "crumbs": [
+      "Approach",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Curiosity policies</span>"
+    ]
+  },
+  {
+    "objectID": "approach/curiosity-policies.html#a-fair-comparison",
+    "href": "approach/curiosity-policies.html#a-fair-comparison",
+    "title": "4  Curiosity policies",
+    "section": "4.2 A fair comparison",
+    "text": "4.2 A fair comparison\nGive every policy the same YAM scenes, actions, observations, and interaction time. Include random movements and random selection among reachable toys as baselines. Count experience used to learn any initial skills.\nMeasure task performance and similarity to children’s behavior separately. A policy could learn to redirect a block reliably while seldom returning to the same toy. We want to see whether the objectives that score well on one measure also score well on the other.",
+    "crumbs": [
+      "Approach",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Curiosity policies</span>"
+    ]
+  },
+  {
+    "objectID": "approach/curiosity-policies.html#what-does-the-resulting-video-teach",
+    "href": "approach/curiosity-policies.html#what-does-the-resulting-video-teach",
+    "title": "4  Curiosity policies",
+    "section": "4.3 What does the resulting video teach?",
+    "text": "4.3 What does the resulting video teach?\nThe world-model pilot asks a narrower question. If we train the same visual model on footage from each policy, which videos help it infer the outcome of a collision? The evaluation chapter also tests what YAM itself can do.",
+    "crumbs": [
+      "Approach",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Curiosity policies</span>"
+    ]
+  },
+  {
+    "objectID": "approach/child-behavior.html",
+    "href": "approach/child-behavior.html",
+    "title": "5  Extracting children’s behavior",
+    "section": "",
+    "text": "5.1 From hand poses to interactions\nWhat can YAM learn from watching a child play? A child can push a block with a fingertip and YAM can push it with a gripper. Both can choose the same block, contact the same side, and move it toward another toy.",
+    "crumbs": [
+      "Approach",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Extracting children's behavior</span>"
+    ]
+  },
+  {
+    "objectID": "approach/child-behavior.html#from-hand-poses-to-interactions",
+    "href": "approach/child-behavior.html#from-hand-poses-to-interactions",
+    "title": "5  Extracting children’s behavior",
+    "section": "",
+    "text": "Track the hands and objects. Estimate the camera motion, hand poses, and object trajectories in a common frame. Use the clip audit to distinguish the child’s hands from a caregiver’s. HaWoR is one candidate for tracking hands.\nFind candidate events. Look for a reach, likely contact, object motion, and release. Check a sample by hand. Mark occlusions and uncertain contact times. A hand overlapping a toy in the image is weak evidence of contact on its own.\nDescribe the action relative to the object. Record the selected toy, approach direction, contact region, displacement, and whether the child repeats the action or switches toys. Keep the available alternatives visible before the reach separate from its outcome.",
+    "crumbs": [
+      "Approach",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Extracting children's behavior</span>"
+    ]
+  },
+  {
+    "objectID": "approach/child-behavior.html#how-could-these-events-guide-yam",
+    "href": "approach/child-behavior.html#how-could-these-events-guide-yam",
+    "title": "5  Extracting children’s behavior",
+    "section": "5.2 How could these events guide YAM?",
+    "text": "5.2 How could these events guide YAM?\nStart with the next-toy prediction task. Use the child’s choices to train a policy that selects among reachable objects. YAM’s controller translates the selection into arm and gripper motion.\nFor well-observed pushes, we could also provide a contact region and a direction relative to the toy. Compare target selection alone with this additional guidance. Check whether the robot achieves a similar object motion when starting from a new pose.",
+    "crumbs": [
+      "Approach",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Extracting children's behavior</span>"
+    ]
+  },
+  {
+    "objectID": "approach/child-behavior.html#behavior-comparison",
+    "href": "approach/child-behavior.html#behavior-comparison",
+    "title": "5  Extracting children’s behavior",
+    "section": "5.3 Keep training and comparison separate",
+    "text": "5.3 Keep training and comparison separate\nReserve children and recordings for evaluation before fitting the policy. Compare both policy families with those held-out observations on target choice, repeat versus switch, and return to a previously touched object. Restrict each comparison to situations where the child and YAM had comparable choices.\nReport how often an event was too uncertain to label or impossible for YAM to reproduce. The shared evaluation tests whether guidance also improves task performance and transfer.",
+    "crumbs": [
+      "Approach",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Extracting children's behavior</span>"
+    ]
+  },
+  {
+    "objectID": "04-experiments.html",
+    "href": "04-experiments.html",
+    "title": "6  Evaluation and transfer",
+    "section": "",
+    "text": "6.1 What changes as YAM learns?\nCan YAM use what it learns during play to solve a new problem? Compare curiosity policies and policies guided by children’s interactions in the same MuJoCo scenes.\nAt several points during training, give every policy the same starting states and time limits. Keep the controller, observations, and simulation budget fixed. Report the amount of additional child video or supervision each policy receives.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Evaluation and transfer</span>"
+    ]
+  },
+  {
+    "objectID": "04-experiments.html#what-changes-as-yam-learns",
+    "href": "04-experiments.html#what-changes-as-yam-learns",
+    "title": "6  Evaluation and transfer",
+    "section": "",
+    "text": "Question\nProposed test\n\n\n\n\nCan YAM interact with objects?\nMeasure how often it reaches a selected toy and moves it in the intended direction. Include failed attempts.\n\n\nDoes its play resemble children’s play?\nOn comparable choices, measure how often it selects, repeats, switches, and revisits toys. Use held-out observations.\n\n\nDoes it adapt to physical changes?\nChange the gap between two blocks. Can YAM adjust a push to move the second block, or avoid moving it when the goal changes?",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Evaluation and transfer</span>"
+    ]
+  },
+  {
+    "objectID": "04-experiments.html#zero-shot-and-few-shot-transfer",
+    "href": "04-experiments.html#zero-shot-and-few-shot-transfer",
+    "title": "6  Evaluation and transfer",
+    "section": "6.2 Zero-shot and few-shot transfer",
+    "text": "6.2 Zero-shot and few-shot transfer\nReserve tasks, objects, and layouts before training. For example, after free play with blocks, ask YAM to push one into a marked region without disturbing another. Use the same goal information and success rule for all policies.\n\nZero-shot. Test the trained policy on the new task without demonstrations or task-specific updates.\nFew-shot. Give each policy the same small set of task demonstrations and the same adaptation budget. Plot success against the number of demonstrations.\n\nRepeat across independently trained policies and report variation across runs. Compare each guided policy with a version trained without child demonstrations to isolate the contribution of that guidance.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Evaluation and transfer</span>"
+    ]
+  },
+  {
+    "objectID": "04-experiments.html#supporting-experiments",
+    "href": "04-experiments.html#supporting-experiments",
+    "title": "6  Evaluation and transfer",
+    "section": "6.3 Supporting experiments",
+    "text": "6.3 Supporting experiments\nThe world-model pilot asks what a separate visual model can infer from videos generated by each policy. The fidelity study asks whether the relative performance of the policies changes with the reconstruction.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Evaluation and transfer</span>"
+    ]
+  },
+  {
+    "objectID": "05-discussion.html",
+    "href": "05-discussion.html",
+    "title": "7  Discussion",
+    "section": "",
+    "text": "7.1 How faithful does the sim need to be?\nWe can test this by repeating the same policy comparison as we improve the scene. If a different policy wins, change appearance, layout, and dynamics one at a time to find out why. If the differences are too uncertain to rank the policies, collect more independent runs before drawing conclusions. See the fidelity experiment.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Discussion</span>"
+    ]
+  },
+  {
+    "objectID": "05-discussion.html#how-faithful-does-the-sim-need-to-be",
+    "href": "05-discussion.html#how-faithful-does-the-sim-need-to-be",
+    "title": "7  Discussion",
+    "section": "",
+    "text": "Digital twins: exact reconstruction. Strongest comparisons, but maybe impossible from egocentric footage.\nDigital cousins: same geometry, semantics, and affordances; individual objects may differ.\nDistribution-matched: new rooms with the statistics of children’s environments.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Discussion</span>"
+    ]
+  },
+  {
+    "objectID": "05-discussion.html#challenges",
+    "href": "05-discussion.html#challenges",
+    "title": "7  Discussion",
+    "section": "7.2 Challenges",
+    "text": "7.2 Challenges\n\nSimulator compatibility. Our YAM setup uses MuJoCo. SimFoundry targets OmniGibson and Isaac Sim, so we need to check asset scale and collisions after conversion.\nDifferent bodies. A child can use fingertips in ways a YAM gripper cannot. Compare the choice of object and the effect of an action where both have comparable opportunities.\nPhysical accuracy. A plausible mass or friction estimate may produce the wrong outcome. Check whether policy rankings change across plausible values.\nSocial interaction. Caregivers shape children’s experience. The first simulated play area leaves that out.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Discussion</span>"
+    ]
+  },
+  {
+    "objectID": "05-discussion.html#open-questions",
+    "href": "05-discussion.html#open-questions",
+    "title": "7  Discussion",
+    "section": "7.3 Open questions",
+    "text": "7.3 Open questions\n\nIs a sim reconstructed from BabyView covered by the BabyView data rules?\nCan we bring one reconstructed toy into MuJoCo while preserving its scale, collisions, and motion?\nCan we distinguish choices the child made from opportunities a caregiver created?\nHow much physical fidelity do the policy and transfer tests need?\n\nLonger version: Fidelity and challenges.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Discussion</span>"
+    ]
+  },
+  {
+    "objectID": "log/status.html",
+    "href": "log/status.html",
+    "title": "Log",
+    "section": "",
+    "text": "Current plan\nWe will start with YAM in MuJoCo. The three parts of the approach share a play area and an evaluation plan. Our first question is whether a simulated push can reproduce the direction and sequence of object motion in an observed interaction.",
+    "crumbs": [
+      "Log"
+    ]
+  },
+  {
+    "objectID": "log/status.html#next-steps-by-component",
+    "href": "log/status.html#next-steps-by-component",
+    "title": "Log",
+    "section": "Next steps by component",
+    "text": "Next steps by component\n\nReal2Sim. Test one object from a public SimFoundry example in YAM’s workspace. Check scale, settling, reachability, and contact.\nCuriosity policies. Define matched baselines and select an implementation for curiosity, empowerment, and diversity.\nExtracting children’s behavior. Run the clip audit and check hand and object tracks against manual labels.\nReserve task layouts, held-out recordings, and demonstrations for the shared transfer tests.",
+    "crumbs": [
+      "Log"
+    ]
+  },
+  {
+    "objectID": "log/status.html#supporting-world-model-pilot",
+    "href": "log/status.html#supporting-world-model-pilot",
+    "title": "Log",
+    "section": "Supporting world-model pilot",
+    "text": "Supporting world-model pilot\n\nReproduce one YAM push and one near miss from saved controls in a synthetic play area.\nValidate the paired test with a copied frame and the correct ending.\nCollect equal-duration runs for random movement, random toy, and object novelty.\nTrain matched visual models and plot learning curves with variation across runs.",
+    "crumbs": [
+      "Log"
+    ]
+  },
+  {
+    "objectID": "log/status.html#entries",
+    "href": "log/status.html#entries",
+    "title": "Log",
+    "section": "Entries",
+    "text": "Entries\n\n2026-12-15: Proposed pilot and clip audit\n2026-12-11: Kickoff",
+    "crumbs": [
+      "Log"
+    ]
+  },
+  {
+    "objectID": "log/2026-12-11-kickoff.html",
+    "href": "log/2026-12-11-kickoff.html",
+    "title": "2026-12-11: Kickoff",
+    "section": "",
+    "text": "We discussed how the experiences an agent seeks might differ from the ones it learns most from. One possibility is to use predictive uncertainty to choose actions and empowerment to choose which experiences to replay.\nThe initial plan was to start with one short toy-play clip and reconstruct one room. The pilot plan narrows the first test to a single play area.\nSee the current research questions.",
+    "crumbs": [
+      "Log",
+      "2026-12-11: Kickoff"
+    ]
+  },
+  {
+    "objectID": "log/2026-12-15-pilot-plan.html",
+    "href": "log/2026-12-15-pilot-plan.html",
+    "title": "2026-12-15: Proposed pilot and clip audit",
+    "section": "",
+    "text": "The kickoff proposed a toy-play clip and a one-room reconstruction. We can test the learning question in a small synthetic scene while we work out which real interactions we can reconstruct.\n\nFirst comparison. Do models learn more from reaching for the least-touched toy than from choosing a reachable toy at random? Keep the movements, starting scenes, and time budget matched. See Experiment design.\nFirst data question. In about 100 candidate play clips, how often can we identify the child’s alternatives before a reach? See the audit protocol.\nFirst reconstruction check. Take one rigid object from a public SimFoundry example into MuJoCo. Check scale, settling, and contact before attempting a full scene.\nOpen decision. How much detail should we reconstruct? Check whether the relative performance of play policies changes as the scene becomes more realistic.\n\nNo simulator runs or clip annotations are reported in this entry. See the current checklist.",
+    "crumbs": [
+      "Log",
+      "2026-12-15: Proposed pilot and clip audit"
+    ]
+  },
+  {
+    "objectID": "notes/babyview.html",
+    "href": "notes/babyview.html",
+    "title": "BabyView",
+    "section": "",
+    "text": "Why it is interesting\nBabyView is a dataset of high-resolution egocentric videos from head-mounted cameras worn by infants and young children during everyday activities. It also includes inertial measurements from the recording devices.\nThe recordings capture children’s experience in naturalistic settings: homes, interactions with caregivers, toy manipulation, locomotion, and other daily activities.\nIts distribution differs substantially from internet-scale visual datasets. The camera wearer is an embodied, developing agent whose sensory input is shaped by their physical capabilities, interests, caregivers, and environment.",
+    "crumbs": [
+      "Data & Infants",
+      "BabyView"
+    ]
+  },
+  {
+    "objectID": "notes/babyview.html#what-it-cannot-tell-us",
+    "href": "notes/babyview.html#what-it-cannot-tell-us",
+    "title": "BabyView",
+    "section": "What it cannot tell us",
+    "text": "What it cannot tell us\nBabyView contains only the experiences that actually happened. We cannot intervene in the recordings to ask what would have happened if:\n\nThe child had explored a different part of the room.\nThe child had manipulated a different object.\nThe child had pursued a different exploration strategy.\nThe environment had contained a different distribution of objects.\nThe child’s body or sensory capabilities had been different.\n\nA Real2Sim approach would turn observations of children’s environments into interactive environments where these interventions are possible.\nThe proposed clip audit asks a more immediate question. Can we see enough of the alternatives available before a reach to study which toy a child chooses?",
+    "crumbs": [
+      "Data & Infants",
+      "BabyView"
+    ]
+  },
+  {
+    "objectID": "notes/babyview.html#what-the-reconstruction-should-recover",
+    "href": "notes/babyview.html#what-the-reconstruction-should-recover",
+    "title": "BabyView",
+    "section": "What the reconstruction should recover",
+    "text": "What the reconstruction should recover\nThe goal is not necessarily to reconstruct every moment of BabyView perfectly. Ideally we recover the environmental structure and affordances that matter for developmental learning:\n\nRoom layouts and accessible surfaces.\nObject distributions, and object sizes relative to the infant.\nManipulability and articulation.\nSupport relationships and occlusion.\nOpportunities for locomotion and interaction.",
+    "crumbs": [
+      "Data & Infants",
+      "BabyView"
+    ]
+  },
+  {
+    "objectID": "notes/mimo.html",
+    "href": "notes/mimo.html",
+    "title": "MIMo and MIMo v2",
+    "section": "",
+    "text": "MIMo: a multi-modal infant model\nMIMo: A Multi-Modal Infant Model for Studying Cognitive Development. Mattern et al., 2023. Paper · Code · Docs",
+    "crumbs": [
+      "Data & Infants",
+      "MIMo and MIMo v2"
+    ]
+  },
+  {
+    "objectID": "notes/mimo.html#mimo-a-multi-modal-infant-model",
+    "href": "notes/mimo.html#mimo-a-multi-modal-infant-model",
+    "title": "MIMo and MIMo v2",
+    "section": "",
+    "text": "What it is\nMIMo is an open-source simulation platform for studying early cognitive development through embodied sensorimotor interaction. Instead of an industrial or humanoid robot, it approximates the body and senses of a human infant.\nThe original body is modeled on a roughly 18-month-old child: articulated limbs, detailed five-fingered hands, a head, and independently controllable eyes. Physics runs in MuJoCo.\nThe motivation is that cognitive development is shaped by the interaction between a developing body, its senses, its environment, and its learning mechanisms. MIMo lets these factors be varied independently.\n\n\nSensory modalities\n\nVision: two simulated eyes give binocular input, and their orientation can be controlled.\nProprioception: joint configurations and movement of the body.\nTouch: contact through simulated skin over the whole body, so the agent gets feedback when its hands, limbs, or other body parts touch objects or itself.\nVestibular: head motion and orientation, approximating parts of the vestibular system.\n\nThis gives far richer sensory experience than image-only or video-only learning, which makes MIMo especially relevant for multimodal developmental learning.\n\n\nMotor control\nMIMo offers two actuation models: a simple one and a more biologically motivated muscle model. A policy maps sensory observations to motor commands. At every step:\n\nThe infant receives sensory observations.\nA policy selects motor commands.\nMuJoCo simulates the resulting movement and contacts.\nThe infant receives new observations.\nRepeat.\n\nThe policy can come from reinforcement learning, unsupervised skill discovery, imitation learning, hierarchical control, or other methods.\n\n\n\n\n\n\nImportant\n\n\n\nMIMo is not a trained developmental agent. It provides a body and a simulation interface; the learning algorithms that produce infant-like behavior must be developed separately.\n\n\n\n\nDemonstrated capabilities\nThe original paper shows reaching, standing, body-part contact, and object interaction. That shows the simulator can support learning sensorimotor behaviors. It does not show that the agent spontaneously develops a real infant’s full behavioral repertoire, or that its experience matches BabyView. Building a realistic infant body and learning realistic infant exploration are separate research problems.",
+    "crumbs": [
+      "Data & Infants",
+      "MIMo and MIMo v2"
+    ]
+  },
+  {
+    "objectID": "notes/mimo.html#mimo-v2-simulating-developmental-change",
+    "href": "notes/mimo.html#mimo-v2-simulating-developmental-change",
+    "title": "MIMo and MIMo v2",
+    "section": "MIMo v2: simulating developmental change",
+    "text": "MIMo v2: simulating developmental change\nMIMo grows! Simulating body and sensory development in a multimodal infant model. López et al., ICDL 2025. Paper\nMIMo v2 extends the model to cover changes in the infant itself.\n\nDevelopmental embodiment\nMIMo v2 supports body configurations from birth to 24 months instead of a single age. It models changes in body size, mass, proportions, and actuation strength.\nThis allows studying learning under age-dependent physical constraints. An infant who can’t yet move around independently gets a very different distribution of visual and tactile experience from one who can crawl or walk. The environment may stay the same while the accessible experience changes, because the body changed.\n\n\nDeveloping visual acuity and foveation\nMIMo v2 models changing visual acuity across development, plus foveated vision. This matters for developmental world models because children’s observations are not the high-resolution, uniformly sampled RGB images ML usually uses. Developmental changes in vision could change both the difficulty and the information structure of the prediction problem.\nQuestions this enables: does gradually increasing acuity act as a useful curriculum? Does foveation improve data efficiency? Do developing motor and visual abilities interact in helpful ways?\n\n\nSensorimotor delays\nThe simulator can model finite signal transmission times, adding delays between observations, motor commands, and their consequences. This matters for biologically realistic control and for the temporal dependencies a developing agent has to learn.\n\n\nProcedural environment generation\nA particularly useful addition: a random environment generator. It makes rooms with varying dimensions and textures, samples toys from a subset of Toys4K, and places them around the infant.\nThis gives an immediate starting point for exploration experiments without a full Real2Sim pipeline. The limitation is that procedural toy rooms need not reproduce the rich object distributions, spatial layout, affordances, and social context of real homes. Still, they may be enough to establish whether different exploration mechanisms make a real difference to downstream learning.\n\n\nReaching and camera control\nSection V-A of the MIMo v2 paper describes an inverse dynamics controller that can move selected joints to reach a point or orient the eyes. Section V-B describes how to generate rooms with a repeatable seed.\nThe stock reaching environment has a different purpose. Its default observations omit vision. At each step, the environment sets head and eye positions using the target’s location. Using those settings unchanged would give the agent a view centered on the correct target before it learned where to look.\nIn a future infant simulation, mount a camera on the head and use the same explicit head-control rule across policies. Test that the camera can point away from the toy and stays put when a toy moves without a head command. Log eye direction separately.\n\n\nRelevance to our project\nA later comparison could place MIMo and YAM in equivalent play areas. If they choose different toys, check which toys each could see and reach before attributing the difference to their objectives.\nSections III and IV of the MIMo v2 paper cover developmental changes that we can vary after establishing a baseline at a single age.",
+    "crumbs": [
+      "Data & Infants",
+      "MIMo and MIMo v2"
+    ]
+  },
+  {
+    "objectID": "notes/devev.html",
+    "href": "notes/devev.html",
+    "title": "DevEv",
+    "section": "",
+    "text": "What DevEv provides\nInfants’ Developing Environment: Integration of Computer Vision and Human Annotation to Quantify Where Infants Go, What They Touch, and What They See. Han et al., ICDL 2024. Dataset · Code\nDevEv takes a different approach. The researchers built a virtual replica of a physical lab playroom used for infant experiments, with furniture, toys, and surfaces at known locations. Infants were recorded with multiple synchronized third-person cameras.\nThe virtual room was built by hand from physical measurements and 3D modeling tools. Computer vision plus human annotation then estimated infants’ body movements, head orientation, and interactions inside the calibrated room, to quantify what infants see, where they go, and what they touch.\nA geometrically grounded representation of a real developmental environment, together with observations of infant behavior. The public backend repository includes room geometry files such as Room.obj and Room.ply.\nThat makes it a possible middle step between simple procedural toy rooms and the much harder problem of reconstructing arbitrary BabyView homes.",
+    "crumbs": [
+      "Data & Infants",
+      "DevEv"
+    ]
+  },
+  {
+    "objectID": "notes/devev.html#what-it-does-not-provide",
+    "href": "notes/devev.html#what-it-does-not-provide",
+    "title": "DevEv",
+    "section": "What it does not provide",
+    "text": "What it does not provide\nDevEv is mainly a system for reconstructing and analyzing observed infant behavior. Don’t assume its virtual room is a ready-to-use physics simulator with independently manipulable objects, physical parameters, articulated joints, and an embodied infant controller. Turning its geometry and assets into a fully interactive environment would take extra engineering.",
+    "crumbs": [
+      "Data & Infants",
+      "DevEv"
+    ]
+  },
+  {
+    "objectID": "notes/devev.html#potential-use",
+    "href": "notes/devev.html#potential-use",
+    "title": "DevEv",
+    "section": "Potential use",
+    "text": "Potential use\nAfter the first YAM experiments, a separate study could import the DevEv room into MuJoCo, add collision geometry and physical object definitions, and put MIMo inside it. This would give a controlled environment grounded in developmental experiments, with real infant observations available for comparison.\nExploration policies could then be evaluated against real infant behavior: locomotion patterns, which objects get visited, head movements, and interactions with reachable toys. See Experiments.",
+    "crumbs": [
+      "Data & Infants",
+      "DevEv"
+    ]
+  },
+  {
+    "objectID": "notes/what-is-real2sim.html",
+    "href": "notes/what-is-real2sim.html",
+    "title": "What is Real2Sim?",
+    "section": "",
+    "text": "Real-to-render: reconstructing visual appearance\nReal2Sim broadly means building or calibrating simulated environments from observations of the real world. Several quite different problems share the name. They are listed here from weakest to strongest.\nReconstruct a scene so it can be rendered from new viewpoints.\nThese methods produce impressive visual reconstructions, but photorealistic rendering does not imply physical interactivity. A Gaussian splat of a room lets a virtual camera move around it, but doesn’t support picking up objects, opening drawers, knocking over cups, or changing the scene’s physical configuration. It can reproduce how a chair looks without representing the chair as a separate physical object.",
+    "crumbs": [
+      "Real2Sim",
+      "What is Real2Sim?"
+    ]
+  },
+  {
+    "objectID": "notes/what-is-real2sim.html#real-to-render-reconstructing-visual-appearance",
+    "href": "notes/what-is-real2sim.html#real-to-render-reconstructing-visual-appearance",
+    "title": "What is Real2Sim?",
+    "section": "",
+    "text": "Inputs: RGB images, monocular video, RGB-D, or multiview recordings.\nOutputs: NeRFs, 3D Gaussian splats, point clouds, or textured meshes.",
+    "crumbs": [
+      "Real2Sim",
+      "What is Real2Sim?"
+    ]
+  },
+  {
+    "objectID": "notes/what-is-real2sim.html#object-centric-real2sim-reconstructing-interactive-environments",
+    "href": "notes/what-is-real2sim.html#object-centric-real2sim-reconstructing-interactive-environments",
+    "title": "What is Real2Sim?",
+    "section": "Object-centric Real2Sim: reconstructing interactive environments",
+    "text": "Object-centric Real2Sim: reconstructing interactive environments\nA stronger version builds explicit scenes made of independently manipulable objects. Each object may have:\n\nVisual geometry and texture.\nPosition, orientation, and scale.\nCollision geometry.\nMass and inertia.\nFriction and restitution.\nArticulated parts and joints.\nConstraints on movement.\n\nThe objects are assembled into a scene that loads into a physics simulator such as MuJoCo, Isaac Sim, PyBullet, or OmniGibson, and a simulated agent can then physically interact with them.\n\n\n\n\n\n\nNote\n\n\n\nThis is the form of Real2Sim most immediately relevant to developmental exploration.",
+    "crumbs": [
+      "Real2Sim",
+      "What is Real2Sim?"
+    ]
+  },
+  {
+    "objectID": "notes/what-is-real2sim.html#physical-system-identification",
+    "href": "notes/what-is-real2sim.html#physical-system-identification",
+    "title": "What is Real2Sim?",
+    "section": "Physical system identification",
+    "text": "Physical system identification\nA still stronger goal is recovering the actual physical properties and dynamics of the observed system. Given a video of a bouncing ball, infer its restitution or drag. Given an articulated mechanism, infer its joint constraints and dynamics.\nThis is very different from assigning plausible parameters based on appearance or semantic category. A vision-language model might reasonably guess that a ceramic mug is heavy and rigid, but that does not recover the mass or dynamics of that particular mug.\nSystem identification generally needs informative observations of interactions and, ideally, knowledge of the forces or interventions that caused them.",
+    "crumbs": [
+      "Real2Sim",
+      "What is Real2Sim?"
+    ]
+  },
+  {
+    "objectID": "notes/what-is-real2sim.html#discovery-of-physical-structure-or-laws",
+    "href": "notes/what-is-real2sim.html#discovery-of-physical-structure-or-laws",
+    "title": "What is Real2Sim?",
+    "section": "Discovery of physical structure or laws",
+    "text": "Discovery of physical structure or laws\nBeyond fitting parameters inside an existing simulator, one could try to discover physical structure that was never specified: new state variables, equations, interaction mechanisms, object properties, or causal relationships.\nThis is more ambitious than building an interactive replica in a predefined physics engine. It means deciding which physical abstractions are needed, not just filling in the parameters of existing ones. See Physical inference and discovery.",
+    "crumbs": [
+      "Real2Sim",
+      "What is Real2Sim?"
+    ]
+  },
+  {
+    "objectID": "notes/what-is-real2sim.html#what-this-project-needs",
+    "href": "notes/what-is-real2sim.html#what-this-project-needs",
+    "title": "What is Real2Sim?",
+    "section": "What this project needs",
+    "text": "What this project needs\nFor the immediate developmental exploration project, object-centric Real2Sim may be enough. Accurate system identification and discovery of physical concepts are interesting longer-term extensions.",
+    "crumbs": [
+      "Real2Sim",
+      "What is Real2Sim?"
+    ]
+  },
+  {
+    "objectID": "notes/real2sim-approaches.html",
+    "href": "notes/real2sim-approaches.html",
+    "title": "Real2Sim approaches (long form)",
+    "section": "",
+    "text": "Approaches\nGenerative reconstruction. SimFoundry is a modular pipeline: depth (Depth Anything 3) → VLM + SAM 3 object discovery → image-to-3D meshes (Hunyuan3D, TRELLIS) → FoundationPose placement → VLM-assigned physics and joints → settle under gravity → digital cousins. Simulated performance correlated with real-world performance at r = 0.911 across 7 tasks and 5 policy types. But it assumes a single flat support surface, i.e. tabletops. WorldComposer extends generative reconstruction to multi-room houses with rigid, articulated, and deformable objects, but needs panoramas as input.\nAsset retrieval. ACDC builds digital cousins by matching detected objects to an existing asset library. Retrieved assets come with clean geometry, collision meshes, physics, and joints, which generated meshes often lack. For developmental learning, a plausible toy truck may be as good as the exact one.\nLearned structure prediction. URDFormer maps an image directly to an articulated URDF. It is trained on synthetic structures whose appearance is made realistic by generative models. It is a source of interactive furniture (drawers, cabinets), not of measured physics.\nLifting from human video. ROSE reconstructs scenes, objects, and object trajectories from casual monocular video of people. Watching an object get picked up shows that it’s separable and how it moves, and BabyView is full of such moments. Trajectories still don’t pin down forces.\nAgentic construction. AHa-3D has a coding agent write a scene program (Blender), render it, compare it with the observations, and edit, while specialized 3D tools handle the numbers. Cléo goes further: agents build the sim, train a teacher with privileged state, and distill it into a real-world student. Both show that a simulator is only as useful as the interactions it can represent.\nProgram discovery. AutoSim has an agent search over simulator programs (equations, numerics, state) to fit observed dynamics. It is a long-term route past hand-specified physics, demonstrated only in controlled settings (AutoSim).",
+    "crumbs": [
+      "Real2Sim",
+      "Real2Sim approaches (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/real2sim-approaches.html#comparison",
+    "href": "notes/real2sim-approaches.html#comparison",
+    "title": "Real2Sim approaches (long form)",
+    "section": "Comparison",
+    "text": "Comparison\n\n\nReal2Sim methods at a glance. — means not covered in our notes yet.\n\n\n\n\n\n\n\n\n\n\nMethod\nInput\nWhere objects come from\nPhysics\nArticulation\nScope\n\n\n\n\nSimFoundry\nRGB video\nGenerated (image-to-3D) + pose refinement\nVLM priors, settled under gravity\nYes, VLM-proposed joints\nTabletop (one flat surface)\n\n\nACDC\nSingle RGB image\nRetrieved from an asset library\nInherited from assets\nIf the asset has it\nApproximate scene cousins\n\n\nURDFormer\nRGB image\nPredicted URDF\nURDF attributes, not measured\nCore focus\nArticulated furniture\n\n\nROSE\nCasual human video\nReconstructed objects + trajectories\nTrajectories, not forces\n—\nManipulation scenes\n\n\nWorldComposer\nPanoramas\nGenerative reconstruction + editing\n—\nYes, plus deformables\nMulti-room\n\n\nAHa-3D\nImage or video\nAgent-written scene program\nNot validated\nAgent can add\nIndoor scenes\n\n\nCléo\nReal-world task\nAgent-built sim → teacher → student\nSimulator’s own\n—\nTask-specific\n\n\nAutoSim\nPhysical observations\nAgent-written simulator program\nLearned dynamics program\n—\nControlled systems",
+    "crumbs": [
+      "Real2Sim",
+      "Real2Sim approaches (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/real2sim-approaches.html#what-this-means-for-babyview",
+    "href": "notes/real2sim-approaches.html#what-this-means-for-babyview",
+    "title": "Real2Sim approaches (long form)",
+    "section": "What this means for BabyView",
+    "text": "What this means for BabyView\n\nObject-centric is enough to start. Exact digital twins may not be needed at all (Fidelity and challenges).\nRetrieval first, generation for the long tail. Standard furniture and household objects come from asset libraries; unusual toys come from image-to-3D.\nBabyView’s interactions are an asset. ROSE-style trajectories can show which objects move and how.\nRoom scale is the main mismatch. SimFoundry assumes one flat surface and WorldComposer needs panoramas. BabyView has partial, moving, multi-height views with hands in the way.\nPhysics will come from priors, not measurement. How much fidelity is needed is an empirical question (Fidelity and challenges).\nSimulator mismatch. Our YAM setup uses MuJoCo. SimFoundry targets OmniGibson and Isaac Sim.",
+    "crumbs": [
+      "Real2Sim",
+      "Real2Sim approaches (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/simfoundry.html",
+    "href": "notes/simfoundry.html",
+    "title": "SimFoundry",
+    "section": "",
+    "text": "High-level pipeline\nSimFoundry: Modular and Automated Scene Generation for Policy Learning and Evaluation. Ranawaka et al., 2026. Paper · Project · Code\nSimFoundry is one of the most directly relevant modern Real2Sim systems for this project. It takes observations of a real scene and automatically builds an interactive environment for robot policy learning and evaluation.\nIt is a modular pipeline that combines pretrained visual foundation models, generative 3D models, vision-language models, geometric estimation, and a conventional physics simulator.\nThe resulting scene is mainly made of explicit physical assets, not just a neural rendering representation.",
+    "crumbs": [
+      "Real2Sim",
+      "SimFoundry"
+    ]
+  },
+  {
+    "objectID": "notes/simfoundry.html#high-level-pipeline",
+    "href": "notes/simfoundry.html#high-level-pipeline",
+    "title": "SimFoundry",
+    "section": "",
+    "text": "Real-world RGB video.\nGeometry and depth estimation.\nObject identification and segmentation.\n3D generation of each object.\nObject pose and scale estimation.\nPhysical property and articulation assignment.\nCollision and stability processing.\nInteractive physics simulation.",
+    "crumbs": [
+      "Real2Sim",
+      "SimFoundry"
+    ]
+  },
+  {
+    "objectID": "notes/simfoundry.html#recovering-scene-geometry",
+    "href": "notes/simfoundry.html#recovering-scene-geometry",
+    "title": "SimFoundry",
+    "section": "Recovering scene geometry",
+    "text": "Recovering scene geometry\nSimFoundry estimates depth with models such as Depth Anything 3. Combined with camera information, the depth gives point clouds and spatial relationships. The pipeline also finds reference surfaces that set the coordinate system and the support geometry of the simulated environment.",
+    "crumbs": [
+      "Real2Sim",
+      "SimFoundry"
+    ]
+  },
+  {
+    "objectID": "notes/simfoundry.html#object-discovery-and-segmentation",
+    "href": "notes/simfoundry.html#object-discovery-and-segmentation",
+    "title": "SimFoundry",
+    "section": "Object discovery and segmentation",
+    "text": "Object discovery and segmentation\nA vision-language model identifies the objects and reasons about the scene’s contents. Segmentation models such as SAM 3 provide object masks. The pipeline can process the scene iteratively, using generative inpainting to help extract objects and deal with occlusion.\nSeparating the background from independently manipulable foreground objects is crucial. A table, cup, toy car, and bowl should not be one fused surface; they need separate representations so each can move on its own.",
+    "crumbs": [
+      "Real2Sim",
+      "SimFoundry"
+    ]
+  },
+  {
+    "objectID": "notes/simfoundry.html#generating-3d-objects",
+    "href": "notes/simfoundry.html#generating-3d-objects",
+    "title": "SimFoundry",
+    "section": "Generating 3D objects",
+    "text": "Generating 3D objects\nImage-to-3D generative models, including Hunyuan3D and TRELLIS variants, produce textured meshes for each object. They can infer plausible 3D shape from incomplete views: given an image of the front of a toy car, generate a plausible full mesh, including parts never seen.\nThis is powerful because real scenes are cluttered and partly occluded. But the reconstructed object is not guaranteed to match the real object’s geometry; unseen parts come from learned priors.",
+    "crumbs": [
+      "Real2Sim",
+      "SimFoundry"
+    ]
+  },
+  {
+    "objectID": "notes/simfoundry.html#object-placement-and-pose-estimation",
+    "href": "notes/simfoundry.html#object-placement-and-pose-estimation",
+    "title": "SimFoundry",
+    "section": "Object placement and pose estimation",
+    "text": "Object placement and pose estimation\nThe generated objects must then be aligned with their positions in the real scene, using estimated depth, scene geometry, and pose refinement such as FoundationPose.\nA major challenge is consistent metric scale. A generated mesh may have the right shape but an arbitrary coordinate frame or size, and it must be scaled and placed relative to the other objects.\n\n\n\n\n\n\nNote\n\n\n\nMetric scale matters especially for infant simulation: whether an object is reachable or manipulable depends heavily on its size relative to the infant’s body.",
+    "crumbs": [
+      "Real2Sim",
+      "SimFoundry"
+    ]
+  },
+  {
+    "objectID": "notes/simfoundry.html#assigning-physical-properties",
+    "href": "notes/simfoundry.html#assigning-physical-properties",
+    "title": "SimFoundry",
+    "section": "Assigning physical properties",
+    "text": "Assigning physical properties\nThe pipeline compiles the visual assets into simulatable objects: it generates collision geometry, assigns physical parameters, and resolves intersections between objects.\nVision-language models help assign plausible physical properties from appearance and semantic identity; a metal spoon, a wooden block, and a soft toy shouldn’t get the same properties. But those estimates come mostly from learned semantic priors, not from identifying the real object’s dynamics from observed forces and motions. The simulator can be physically plausible without being physically exact.",
+    "crumbs": [
+      "Real2Sim",
+      "SimFoundry"
+    ]
+  },
+  {
+    "objectID": "notes/simfoundry.html#articulated-objects",
+    "href": "notes/simfoundry.html#articulated-objects",
+    "title": "SimFoundry",
+    "section": "Articulated objects",
+    "text": "Articulated objects\nCabinets, drawers, doors, appliances, and some toys need articulation. A static cabinet mesh doesn’t say which parts move or how.\nSimFoundry finds the relevant parts, segments the mesh, and generates descriptions of their kinematic relationships: a drawer as a prismatic joint, a door as a revolute joint. The resulting descriptions specify the movable parts, joint axes, and related constraints. A vision-language model helps propose these structures and check rendered articulations.\nThis is particularly useful for developmental environments, where children often play with containers, doors, drawers, switches, and other objects with non-trivial affordances.",
+    "crumbs": [
+      "Real2Sim",
+      "SimFoundry"
+    ]
+  },
+  {
+    "objectID": "notes/simfoundry.html#physical-stability",
+    "href": "notes/simfoundry.html#physical-stability",
+    "title": "SimFoundry",
+    "section": "Physical stability",
+    "text": "Physical stability\nA geometrically plausible scene isn’t necessarily stable. Generated objects may overlap, penetrate supporting surfaces, or start in configurations that violate gravity and collision constraints. SimFoundry runs physical processing and stability checks before export, for example letting objects settle under gravity and resolving invalid intersections.",
+    "crumbs": [
+      "Real2Sim",
+      "SimFoundry"
+    ]
+  },
+  {
+    "objectID": "notes/simfoundry.html#background-reconstruction-with-gaussian-splatting",
+    "href": "notes/simfoundry.html#background-reconstruction-with-gaussian-splatting",
+    "title": "SimFoundry",
+    "section": "Background reconstruction with Gaussian splatting",
+    "text": "Background reconstruction with Gaussian splatting\nSimFoundry can also reconstruct the background with 3D Gaussian splatting: it removes foreground objects from the video, estimates camera poses and depth, and trains a splat of what remains. This is combined with the separately generated object meshes into a hybrid:\n\nA photorealistic background, as a Gaussian splat.\nExplicit manipulable foreground objects, as meshes and physics assets.\nThe collision geometry and physical scene structure the physics engine needs.\n\nThe background splat is not a full physical representation of the environment. For an infant that crawls through a room or touches walls and furniture, matching collision geometry is also needed.",
+    "crumbs": [
+      "Real2Sim",
+      "SimFoundry"
+    ]
+  },
+  {
+    "objectID": "notes/simfoundry.html#digital-cousins",
+    "href": "notes/simfoundry.html#digital-cousins",
+    "title": "SimFoundry",
+    "section": "Digital cousins",
+    "text": "Digital cousins\nSimFoundry goes beyond reconstructing one real scene by generating variations, called digital cousins, at the object, scene, and task levels:\n\nAn object cousin replaces a particular cup with a different-looking or differently shaped cup that keeps the relevant functional affordances.\nA scene cousin rearranges the objects or changes parts of the environment.\nA task cousin poses a different manipulation problem with the same scene or related assets.\n\nThis is interesting for developmental learning because we may care more about recovering the distribution of experiences an environment affords than about reproducing every detail of one environment. A realistic distribution of object categories, sizes, articulation mechanisms, support relationships, and interaction opportunities may be enough. See Digital twins vs developmental digital cousins.",
+    "crumbs": [
+      "Real2Sim",
+      "SimFoundry"
+    ]
+  },
+  {
+    "objectID": "notes/simfoundry.html#reported-results",
+    "href": "notes/simfoundry.html#reported-results",
+    "title": "SimFoundry",
+    "section": "Reported results",
+    "text": "Reported results\nSimFoundry tests whether reconstructed environments are useful for robot learning and policy evaluation. Across seven manipulation tasks and five policy architectures, simulated performance has a mean Pearson correlation of 0.911 with real-world performance. The paper also shows zero-shot transfer of sim-trained policies, and better generalization from cousin-based augmentation.\nSo approximate, automatically reconstructed environments can be useful for some downstream robot learning problems. That does not show the simulator reproduces arbitrary real-world dynamics, or that it can already simulate whole developmental environments.",
+    "crumbs": [
+      "Real2Sim",
+      "SimFoundry"
+    ]
+  },
+  {
+    "objectID": "notes/simfoundry.html#public-sample",
+    "href": "notes/simfoundry.html#public-sample",
+    "title": "SimFoundry",
+    "section": "First test on a public example",
+    "text": "First test on a public example\nUse one of the project’s example captures to test the pipeline before attempting BabyView footage. The capture instructions call for one support plane, a sideways camera sweep, and continuous visibility of the objects. A child turning their head in place may give many views with little parallax.\nThe stage list suggests a small compatibility test. Stage 11 produces URDF and collision assets. Try importing one rigid object into MuJoCo, check its size and orientation against the support plane, then test settling, a push, and a near miss. Record the manual edits, elapsed time, and failure cases. Passing this test would justify trying a second object.\nThe setup guide describes external vision-language model calls. Check the service and data path against the project’s data rules before using restricted inputs.",
+    "crumbs": [
+      "Real2Sim",
+      "SimFoundry"
+    ]
+  },
+  {
+    "objectID": "notes/simfoundry.html#main-limitations-for-babyview",
+    "href": "notes/simfoundry.html#main-limitations-for-babyview",
+    "title": "SimFoundry",
+    "section": "Main limitations for BabyView",
+    "text": "Main limitations for BabyView\nThe method is designed mainly around manipulation scenes. In particular, its stability procedure assumes a single flat reference surface, which suits tabletops better than complex multi-level rooms.\nBabyView adds more challenges:\n\nStrong camera motion.\nMotion blur.\nFrequent occlusion by hands and bodies.\nObjects entering and leaving the field of view.\nMoving caregivers and children.\nIncomplete room coverage.\nFurniture and objects at multiple heights.\nEnvironments that change between recording sessions.\n\nThe public repository also separates features shown in the paper from features already released. When we checked, automated background reconstruction and parts of the downstream robotics workflow were still listed as forthcoming.\nEven so, SimFoundry is a strong blueprint for an object-centric Real2Sim pipeline.",
+    "crumbs": [
+      "Real2Sim",
+      "SimFoundry"
+    ]
+  },
+  {
+    "objectID": "notes/acdc.html",
+    "href": "notes/acdc.html",
+    "title": "ACDC",
+    "section": "",
+    "text": "Method\nAutomated Creation of Digital Cousins for Robust Policy Learning. Wong et al., CoRL 2024. Project\nACDC is an important conceptual and technical predecessor to SimFoundry. Its central idea: useful simulated environments don’t need exact digital twins. Digital cousins that preserve the relevant semantic, geometric, spatial, and functional relationships can be enough.\nACDC starts from a real RGB image and extracts information about the objects in it. It then searches an existing asset collection for matching 3D models and arranges them into a simulated scene that approximates the source.\nThe difference from SimFoundry: ACDC mostly retrieves existing assets, while SimFoundry synthesizes new meshes with image-to-3D models.",
+    "crumbs": [
+      "Real2Sim",
+      "ACDC"
+    ]
+  },
+  {
+    "objectID": "notes/acdc.html#why-retrieval-can-be-attractive",
+    "href": "notes/acdc.html#why-retrieval-can-be-attractive",
+    "title": "ACDC",
+    "section": "Why retrieval can be attractive",
+    "text": "Why retrieval can be attractive\nExisting simulation assets may already come with clean geometry, collision meshes, physical properties, and articulated structure. Generated meshes may need heavy post-processing and can contain wrong or physically implausible geometry.\nIf the goal is developmental learning rather than exact reconstruction, retrieving a plausible toy, cabinet, table, or cup may be enough.",
+    "crumbs": [
+      "Real2Sim",
+      "ACDC"
+    ]
+  },
+  {
+    "objectID": "notes/acdc.html#relevance-to-babyview",
+    "href": "notes/acdc.html#relevance-to-babyview",
+    "title": "ACDC",
+    "section": "Relevance to BabyView",
+    "text": "Relevance to BabyView\nA potentially practical first Real2Sim method:\n\nExtract information about objects and room layouts from BabyView.\nRetrieve existing physics-ready assets with matching semantic and geometric properties.\nArrange them into environments that approximate the original rooms.\nGenerate variations of those environments.\n\nThis may be much easier than reconstructing every object from pixels. It also points to a broader distinction: reconstructing particular children’s environments versus reconstructing the statistical distribution of children’s environments.",
+    "crumbs": [
+      "Real2Sim",
+      "ACDC"
+    ]
+  },
+  {
+    "objectID": "notes/urdformer.html",
+    "href": "notes/urdformer.html",
+    "title": "URDFormer",
+    "section": "",
+    "text": "Forward-inverse training\nURDFormer: A Pipeline for Constructing Articulated Simulation Environments from Real-World Images. Chen et al., RSS 2024. Paper · Project · Code\nURDFormer builds interactive environments with articulated objects from real-world images. It outputs URDF, which loads into a physics simulator. URDF describes an articulated system’s links, joints, geometry, and physical attributes.\nURDFormer first generates synthetic articulated objects and environments with known physical and kinematic structure. Generative image models give them realistic appearance while keeping the underlying structure. These synthetic image–structure pairs supervise the inverse mapping: realistic RGB image → articulated simulation representation. The trained system then infers plausible articulated structure from real images.",
+    "crumbs": [
+      "Real2Sim",
+      "URDFormer"
+    ]
+  },
+  {
+    "objectID": "notes/urdformer.html#relevance",
+    "href": "notes/urdformer.html#relevance",
+    "title": "URDFormer",
+    "section": "Relevance",
+    "text": "Relevance\nURDFormer shows how visual observations can map onto explicit physical abstractions: predicting how object parts connect and how they move (cabinets, kitchen appliances, drawers, other articulated furniture). It is less about discovering arbitrary physical laws or recovering exact parameters from observed dynamics.\nFor BabyView, it could be a method for, or a source of, interactive household furniture and other articulated objects.",
+    "crumbs": [
+      "Real2Sim",
+      "URDFormer"
+    ]
+  },
+  {
+    "objectID": "notes/rose.html",
+    "href": "notes/rose.html",
+    "title": "ROSE",
+    "section": "",
+    "text": "Why reconstruct trajectories?\nROSE: Reconstructing Objects, Scenes, and Trajectories from Casual Videos for Robotic Manipulation. 2025. Project\nROSE is especially relevant because it explicitly uses casual monocular videos of human behavior. Instead of only a static object arrangement, it reconstructs scenes, individual objects, and object trajectories in a shared gravity-aligned coordinate system. The results can then be used to train robots in simulation.\nA static image may show that an object exists and where it is, but say little about how it behaves. Videos of human manipulation reveal object motion, changes in orientation, relative movement, and contact events.\nAn object being picked up and put down elsewhere shows that it is separable from its support and how it can move. A video of a drawer opening is much stronger evidence of articulation than an image of the closed drawer.\nBabyView naturally contains such interaction sequences. A ROSE-like method could use children’s observed interactions to infer which objects are manipulable and how they move.",
+    "crumbs": [
+      "Real2Sim",
+      "ROSE"
+    ]
+  },
+  {
+    "objectID": "notes/rose.html#limitations",
+    "href": "notes/rose.html#limitations",
+    "title": "ROSE",
+    "section": "Limitations",
+    "text": "Limitations\nRecovering a trajectory doesn’t recover the forces, constraints, or physical parameters that produced it; many physical systems can produce similar trajectories. Still, trajectories ground the reconstruction better than appearance alone.\nROSE is worth reading alongside SimFoundry, especially if we eventually want BabyView videos to supply both environment geometry and observed physical interactions.",
+    "crumbs": [
+      "Real2Sim",
+      "ROSE"
+    ]
+  },
+  {
+    "objectID": "notes/worldcomposer.html",
+    "href": "notes/worldcomposer.html",
+    "title": "WorldComposer",
+    "section": "",
+    "text": "WorldComposer: Generative High-Fidelity Simulation with Digital Cousins for Generalizable Robot Learning and Evaluation. Lu et al., 2026. Previously titled From Seeing to Simulating. Paper\n\n\n\n\n\n\nTipTakeaway for us\n\n\n\nHousehold-scale, multi-room environments with rigid, articulated, and deformable objects. Needs panoramas, which BabyView doesn’t have.\n\n\nWorldComposer builds larger interactive environments from real-world panoramas. It combines generative reconstruction with scene and object editing, producing simulation-ready environments and variations of them. It handles rigid, articulated, and deformable objects, and multi-room environments.\nThis matters because infant exploration isn’t limited to tabletops. Infants move between rooms, find objects at different heights, interact with furniture, and explore extended spaces over long timescales. WorldComposer is a useful reference for thinking beyond isolated object arrangements toward household-scale environments.\nHowever, its panoramic input is very different from BabyView’s unconstrained, often partial views. Applying it to infant egocentric footage would take extra work.",
+    "crumbs": [
+      "Real2Sim",
+      "WorldComposer"
+    ]
+  },
+  {
+    "objectID": "notes/aha3d.html",
+    "href": "notes/aha3d.html",
+    "title": "AHa-3D",
+    "section": "",
+    "text": "Agentic reconstruction\nAHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim. Xu et al., December 2026. Paper · Project · Code\nIn AHa-3D, frontier coding agents take part directly in building and refining the simulated environment. Instead of a fixed sequence of specialized models, a coding agent writes and edits an explicit scene program, such as a Blender scene.\nThe scene can contain explicit geometry, furniture, object placements, materials, lighting, and camera parameters. This is attractive because a coding agent brings high-level knowledge of how rooms and household objects are structured.",
+    "crumbs": [
+      "Real2Sim",
+      "AHa-3D"
+    ]
+  },
+  {
+    "objectID": "notes/aha3d.html#agentic-reconstruction",
+    "href": "notes/aha3d.html#agentic-reconstruction",
+    "title": "AHa-3D",
+    "section": "",
+    "text": "Observe a real image or video.\nEstimate the relevant geometry with vision tools.\nA coding agent builds a programmatic representation of the scene.\nRender the reconstructed scene.\nCompare the rendering with the original observations.\nFind inconsistencies.\nModify the scene.\nRepeat.",
+    "crumbs": [
+      "Real2Sim",
+      "AHa-3D"
+    ]
+  },
+  {
+    "objectID": "notes/aha3d.html#why-specialized-vision-tools-are-still-needed",
+    "href": "notes/aha3d.html#why-specialized-vision-tools-are-still-needed",
+    "title": "AHa-3D",
+    "section": "Why specialized vision tools are still needed",
+    "text": "Why specialized vision tools are still needed\nA coding agent alone is not reliable at estimating precise numbers: object positions, dimensions, orientations, lighting parameters. AHa-3D therefore puts specialized 3D vision and numerical optimization tools inside the refinement loop. They find reconstruction errors, pick informative viewpoints, visualize geometric discrepancies, and optimize numerical scene parameters. The agent coordinates and makes higher-level decisions; conventional algorithms handle the numerical problems.",
+    "crumbs": [
+      "Real2Sim",
+      "AHa-3D"
+    ]
+  },
+  {
+    "objectID": "notes/aha3d.html#relevance-to-babyview",
+    "href": "notes/aha3d.html#relevance-to-babyview",
+    "title": "AHa-3D",
+    "section": "Relevance to BabyView",
+    "text": "Relevance to BabyView\nAgentic Real2Sim could suit complex indoor environments where different objects or regions need different reconstruction strategies. A coding agent might decide to:\n\nRecover the room geometry with multiview reconstruction.\nRetrieve standard furniture from an asset library.\nGenerate meshes for unusual toys.\nAdd articulated doors and drawers.\nBuild approximate collision geometry.\nResolve spatial inconsistencies.\nRender and evaluate the reconstructed scene.\n\nBut a good editable Blender scene is not the same as a physically valid developmental simulator. Physical constraints, collision models, dynamic parameters, and affordances would still need validating. AHa-3D is interesting mainly as a reconstruction and refinement framework, not as a complete answer to developmental physics simulation.",
+    "crumbs": [
+      "Real2Sim",
+      "AHa-3D"
+    ]
+  },
+  {
+    "objectID": "notes/cleo.html",
+    "href": "notes/cleo.html",
+    "title": "Cléo",
+    "section": "",
+    "text": "Method\nCléo: From Robot-Use to Robot-Dev Agents. Zhang et al., December 2026. Project · Paper\nCléo explores frontier AI agents that build an entire robot development pipeline instead of controlling the robot directly at inference time. Given a real-world task, a coding agent reconstructs the environment, develops a teacher policy or controller in simulation, generates demonstrations, and trains a student policy for real-world deployment.\nIn simulation, the teacher has privileged state a real robot can’t observe: exact object configurations, simulator state, and repeated trials. It uses these to generate useful training trajectories, and the student learns to reproduce them from ordinary robot observations. Failures are then used to refine both the simulator and the training data.",
+    "crumbs": [
+      "Real2Sim",
+      "Cléo"
+    ]
+  },
+  {
+    "objectID": "notes/cleo.html#relevance",
+    "href": "notes/cleo.html#relevance",
+    "title": "Cléo",
+    "section": "Relevance",
+    "text": "Relevance\nCléo shows that a simulator’s usefulness depends on the interactions and learning problems it enables, not only on how good its visual reconstruction is. It also suggests coding agents can help automate simulator construction, policy development, and debugging. For developmental learning, a similar system could automate building environments, developing exploration policies, and spotting gaps in the generated experience.",
+    "crumbs": [
+      "Real2Sim",
+      "Cléo"
+    ]
+  },
+  {
+    "objectID": "notes/cleo.html#the-simulator-bottleneck",
+    "href": "notes/cleo.html#the-simulator-bottleneck",
+    "title": "Cléo",
+    "section": "The simulator bottleneck",
+    "text": "The simulator bottleneck\nSimulation-based learning is still limited by what the simulator can represent. Cléo explicitly discusses trouble with deformable objects and complex manipulation. A coding agent can’t solve a physical interaction just because it can write a simulator; if the simulator lacks the relevant physics, the training data may not transfer.\nFor developmental research, the same problem shows up with clothing, liquids, soft objects, complex contacts, human interaction, and other parts of children’s natural environments.",
+    "crumbs": [
+      "Real2Sim",
+      "Cléo"
+    ]
+  },
+  {
+    "objectID": "notes/autosim.html",
+    "href": "notes/autosim.html",
+    "title": "AutoSim",
+    "section": "",
+    "text": "Method\nProgrammatic Discovery of Physical Dynamics. Wilson et al., December 2026. Paper\nAutoSim tackles a different problem from the Real2Sim methods in earlier chapters. Instead of reconstructing objects and dropping them into an existing physics engine, it tries to learn executable simulation programs that reproduce observed physical dynamics.\nA coding agent proposes a simulator program. The program runs, and its predictions are compared with observed data. The agent analyzes the discrepancies and modifies the simulator.\nThis searches over programs, so the agent can change the governing equations, numerical methods, state representations, and physical parameters. The goal is an executable, potentially interpretable physical model, not just a black-box predictor.",
+    "crumbs": [
+      "Real2Sim",
+      "AutoSim"
+    ]
+  },
+  {
+    "objectID": "notes/autosim.html#how-it-differs-from-conventional-real2sim",
+    "href": "notes/autosim.html#how-it-differs-from-conventional-real2sim",
+    "title": "AutoSim",
+    "section": "How it differs from conventional Real2Sim",
+    "text": "How it differs from conventional Real2Sim\nObject-centric Real2Sim usually assumes the relevant physical abstractions are already known: rigid bodies, mass, gravity, friction, contact forces, and predefined joint types. Reconstruction then means deciding which bodies exist and what parameters they get.\nAutoSim lets the simulation program itself change. In principle, that could handle physical systems whose dynamics a fixed set of simulator parameters can’t represent.",
+    "crumbs": [
+      "Real2Sim",
+      "AutoSim"
+    ]
+  },
+  {
+    "objectID": "notes/autosim.html#what-has-and-has-not-been-shown",
+    "href": "notes/autosim.html#what-has-and-has-not-been-shown",
+    "title": "AutoSim",
+    "section": "What has and has not been shown",
+    "text": "What has and has not been shown\nAutoSim gives evidence that coding agents can build and refine executable models of physical systems, including partial recovery of hidden mechanisms in controlled cases.\nBut predicting observed dynamics accurately is not the same as recovering the uniquely correct physical laws, and the paper doesn’t solve discovering arbitrary physical properties from unconstrained naturalistic video. It helps to separate these increasingly demanding goals:\n\nPhysical state observations → an executable simulator.\nVisual observations → a predictive physical simulator.\nVisual observations → accurately identified latent physical properties.\nVisual observations → an interactive, counterfactual physical model of an arbitrary scene.\nDiscovery of entirely new physical abstractions.\n\nFor us, AutoSim is mainly interesting as a longer-term direction: moving from hand-specified physical representations toward learned or discovered simulation mechanisms. See also Physical system identification.",
+    "crumbs": [
+      "Real2Sim",
+      "AutoSim"
+    ]
+  },
+  {
+    "objectID": "notes/scene-representations.html",
+    "href": "notes/scene-representations.html",
+    "title": "Scene representations",
+    "section": "",
+    "text": "NeRFs and Gaussian splats\nThere is no single answer: Real2Sim systems use different representations for different purposes.\nThese are especially good at reconstructing photorealistic appearance from multiple views. They can represent a room’s background or a complex scene’s appearance without a hand-built textured mesh. But they are not physical object representations: a physics engine needs additional geometry and scene structure to handle collisions, contacts, articulation, and object motion.",
+    "crumbs": [
+      "Real2Sim",
+      "Scene representations"
+    ]
+  },
+  {
+    "objectID": "notes/scene-representations.html#direct-object-centric-reconstruction",
+    "href": "notes/scene-representations.html#direct-object-centric-reconstruction",
+    "title": "Scene representations",
+    "section": "Direct object-centric reconstruction",
+    "text": "Direct object-centric reconstruction\nSimFoundry estimates object masks, depth, poses, and individual meshes directly. For these components there’s no need to train a NeRF of the whole scene first; specialized vision and generative 3D models build the objects directly.",
+    "crumbs": [
+      "Real2Sim",
+      "Scene representations"
+    ]
+  },
+  {
+    "objectID": "notes/scene-representations.html#asset-retrieval",
+    "href": "notes/scene-representations.html#asset-retrieval",
+    "title": "Scene representations",
+    "section": "Asset retrieval",
+    "text": "Asset retrieval\nACDC retrieves existing simulation assets instead of doing full neural 3D reconstruction. This is especially attractive when the goal is a functionally useful environment rather than an exact visual copy.",
+    "crumbs": [
+      "Real2Sim",
+      "Scene representations"
+    ]
+  },
+  {
+    "objectID": "notes/scene-representations.html#agentic-scene-construction",
+    "href": "notes/scene-representations.html#agentic-scene-construction",
+    "title": "Scene representations",
+    "section": "Agentic scene construction",
+    "text": "Agentic scene construction\nAHa-3D has coding agents write explicit scene programs, bringing in geometric tools where useful. The agent doesn’t need a NeRF; it can use camera estimation, depth models, mesh generation, asset retrieval, numerical solvers, and rendering tools.",
+    "crumbs": [
+      "Real2Sim",
+      "Scene representations"
+    ]
+  },
+  {
+    "objectID": "notes/scene-representations.html#hybrid-representations",
+    "href": "notes/scene-representations.html#hybrid-representations",
+    "title": "Scene representations",
+    "section": "Hybrid representations",
+    "text": "Hybrid representations\nA particularly promising design combines several representations:\n\nA Gaussian splat for the background’s appearance.\nExplicit meshes for movable objects.\nSimplified collision meshes for physical interaction.\nArticulated structures for furniture and mechanisms.\nA conventional physics engine for dynamics.\n\nThe best choice depends on which parts of the environment need to be visually realistic, physically interactive, editable, or cheap to compute. For this project, getting the physical affordances right likely matters more than maximizing photorealism.",
+    "crumbs": [
+      "Real2Sim",
+      "Scene representations"
+    ]
+  },
+  {
+    "objectID": "notes/diayn.html",
+    "href": "notes/diayn.html",
+    "title": "DIAYN",
+    "section": "",
+    "text": "Core idea\nDiversity Is All You Need: Learning Skills without a Reward Function. Eysenbach et al., ICLR 2019. Paper\nDIAYN is an unsupervised RL method that learns diverse behavioral skills without an externally specified task reward. It is a plausible starting point for studying intrinsically motivated infant exploration.\nStandard RL maximizes a specified task reward, such as reaching a target or picking up an object. DIAYN instead learns behaviors that produce diverse, distinguishable outcomes.",
+    "crumbs": [
+      "Exploration",
+      "DIAYN"
+    ]
+  },
+  {
+    "objectID": "notes/diayn.html#core-idea",
+    "href": "notes/diayn.html#core-idea",
+    "title": "DIAYN",
+    "section": "",
+    "text": "The policy is conditioned on a latent skill variable \\(z\\).\nA discriminator observes the resulting states and tries to infer which skill produced them.\nThe policy is rewarded for visiting states that let the discriminator identify its skill, so different skills are pushed toward different outcomes.\nAn entropy term also encourages stochastic behavior within each skill.",
+    "crumbs": [
+      "Exploration",
+      "DIAYN"
+    ]
+  },
+  {
+    "objectID": "notes/diayn.html#why-it-is-useful",
+    "href": "notes/diayn.html#why-it-is-useful",
+    "title": "DIAYN",
+    "section": "Why it is useful",
+    "text": "Why it is useful\nA set of diverse skills gives more structured exploration than sampling random motor commands at every step. Random joint movements explore relatively little, especially with a high-dimensional articulated body. Learned skills can instead produce temporally extended behaviors that reach different parts of the environment: different body configurations, locomotion patterns, reaches, or interactions, depending on the agent and objective.",
+    "crumbs": [
+      "Exploration",
+      "DIAYN"
+    ]
+  },
+  {
+    "objectID": "notes/diayn.html#why-it-is-not-necessarily-infant-like",
+    "href": "notes/diayn.html#why-it-is-not-necessarily-infant-like",
+    "title": "DIAYN",
+    "section": "Why it is not necessarily infant-like",
+    "text": "Why it is not necessarily infant-like\nDIAYN does not reward discovering physical properties, reducing uncertainty, or generating useful world-model training data. It rewards distinguishable outcomes.\nIf the discriminator sees full simulator state, the agent may tell skills apart just by changing its own joint configuration, without meaningfully touching the environment. Even with visual input, it may find superficial ways to make observations distinguishable, such as turning its head toward different walls.\nSo DIAYN is a useful baseline for structured exploration, but it should not be equated with realistic infant curiosity.",
+    "crumbs": [
+      "Exploration",
+      "DIAYN"
+    ]
+  },
+  {
+    "objectID": "notes/diayn.html#key-design-decision-what-the-discriminator-sees",
+    "href": "notes/diayn.html#key-design-decision-what-the-discriminator-sees",
+    "title": "DIAYN",
+    "section": "Key design decision: what the discriminator sees",
+    "text": "Key design decision: what the discriminator sees\nOptions:\n\nFull simulator state.\nProprioceptive observations.\nRGB images or visual features.\nObject-centric scene representations.\nRepresentations learned by a world model.\nChanges in external object states.\n\nThese choices can greatly change which behaviors emerge. In particular, rewarding diversity in external object configurations may produce more informative interactions with the environment than rewarding diversity in the infant’s own body configuration.",
+    "crumbs": [
+      "Exploration",
+      "DIAYN"
+    ]
+  },
+  {
+    "objectID": "notes/exploration-objectives.html",
+    "href": "notes/exploration-objectives.html",
+    "title": "Other exploration objectives",
+    "section": "",
+    "text": "At a glance\nDIAYN is one of several relevant approaches.",
+    "crumbs": [
+      "Exploration",
+      "Other exploration objectives"
+    ]
+  },
+  {
+    "objectID": "notes/exploration-objectives.html#at-a-glance",
+    "href": "notes/exploration-objectives.html#at-a-glance",
+    "title": "Other exploration objectives",
+    "section": "",
+    "text": "Objective\nSeeks\nFailure mode\n\n\n\n\nRandom (incl. correlated or primitive-based)\nNothing in particular\nIncoherent, physically unproductive movement\n\n\nNovelty / state coverage\nUnseen states\nNovelty in irrelevant appearance changes\n\n\nPrediction error (Pathak et al. 2017)\nPoorly predicted experience\nStuck on irreducible noise\n\n\nLearning progress\nExperience where error is expected to drop\n—\n\n\nInformation gain\nInterventions that settle competing hypotheses\n—\n\n\nEmpowerment\nControl over future observations\nControl isn’t information\n\n\nDIAYN\nDistinguishable skills\nDistinguishes skills by body pose alone\n\n\nWorld-model-driven (ZWM)\nInformative predicted outcomes\nZWM is not action-conditioned",
+    "crumbs": [
+      "Exploration",
+      "Other exploration objectives"
+    ]
+  },
+  {
+    "objectID": "notes/exploration-objectives.html#random-exploration",
+    "href": "notes/exploration-objectives.html#random-exploration",
+    "title": "Other exploration objectives",
+    "section": "Random exploration",
+    "text": "Random exploration\nThe simplest baseline is sampling motor commands with no learned objective. But independently sampled actions can produce unrealistic, incoherent, physically unproductive movement. Stronger random baselines are worth including: temporally correlated actions, random goal-directed movements, or random choices among predefined motor primitives.",
+    "crumbs": [
+      "Exploration",
+      "Other exploration objectives"
+    ]
+  },
+  {
+    "objectID": "notes/exploration-objectives.html#novelty-and-state-coverage",
+    "href": "notes/exploration-objectives.html#novelty-and-state-coverage",
+    "title": "Other exploration objectives",
+    "section": "Novelty and state coverage",
+    "text": "Novelty and state coverage\nReward the agent for visiting unseen or rarely visited states. This can encourage broad exploration. The challenge is defining novelty in a representation that captures meaningful differences instead of irrelevant changes in appearance.",
+    "crumbs": [
+      "Exploration",
+      "Other exploration objectives"
+    ]
+  },
+  {
+    "objectID": "notes/exploration-objectives.html#prediction-error-curiosity",
+    "href": "notes/exploration-objectives.html#prediction-error-curiosity",
+    "title": "Other exploration objectives",
+    "section": "Prediction-error curiosity",
+    "text": "Prediction-error curiosity\nThe agent seeks experiences its current world model predicts poorly. Reference: Curiosity-driven Exploration by Self-supervised Prediction, Pathak et al., ICML 2017. https://arxiv.org/abs/1705.05363\nThis links exploration and learning intuitively: the agent seeks experiences that challenge its predictions. But high prediction error can come from irreducibly unpredictable processes rather than learnable physical structure. Stochastic visual noise can stay surprising forever without teaching anything.",
+    "crumbs": [
+      "Exploration",
+      "Other exploration objectives"
+    ]
+  },
+  {
+    "objectID": "notes/exploration-objectives.html#learning-progress",
+    "href": "notes/exploration-objectives.html#learning-progress",
+    "title": "Other exploration objectives",
+    "section": "Learning progress",
+    "text": "Learning progress\nInstead of maximizing prediction error itself, seek experiences on which prediction error is expected to improve. This favors situations that are currently hard but learnable, and can produce curricula that evolve naturally as the agent’s predictions improve.",
+    "crumbs": [
+      "Exploration",
+      "Other exploration objectives"
+    ]
+  },
+  {
+    "objectID": "notes/exploration-objectives.html#information-gain-and-epistemic-uncertainty",
+    "href": "notes/exploration-objectives.html#information-gain-and-epistemic-uncertainty",
+    "title": "Other exploration objectives",
+    "section": "Information gain and epistemic uncertainty",
+    "text": "Information gain and epistemic uncertainty\nChoose interventions that reduce uncertainty about the environment or improve the world model. Interacting with an unfamiliar object, for example, can distinguish competing hypotheses about whether it is movable, rigid, articulated, or supported by another object. This ties exploration more explicitly to causal learning.",
+    "crumbs": [
+      "Exploration",
+      "Other exploration objectives"
+    ]
+  },
+  {
+    "objectID": "notes/exploration-objectives.html#empowerment-and-controllability",
+    "href": "notes/exploration-objectives.html#empowerment-and-controllability",
+    "title": "Other exploration objectives",
+    "section": "Empowerment and controllability",
+    "text": "Empowerment and controllability\nSeek states or behaviors that increase the agent’s ability to influence future observations. This could encourage finding manipulable objects and useful motor skills. But controllability is not the same as information gain or developmental usefulness.\nOne way to express empowerment is to maximize the mutual information between actions and their outcomes at a given starting state.\n\\[\nE(s) = \\max_{p(A \\mid s)} I(A; S' \\mid s)\n\\]\n\\[\nI(A; S' \\mid s) = \\underbrace{H(S' \\mid s)}_{\\text{diverse outcomes}} - \\underbrace{H(S' \\mid A, s)}_{\\text{unpredictability}}\n\\]",
+    "crumbs": [
+      "Exploration",
+      "Other exploration objectives"
+    ]
+  },
+  {
+    "objectID": "notes/exploration-objectives.html#world-model-driven-exploration",
+    "href": "notes/exploration-objectives.html#world-model-driven-exploration",
+    "title": "Other exploration objectives",
+    "section": "World-model-driven exploration",
+    "text": "World-model-driven exploration\nA particularly interesting direction is using ZWM or a related predictive model as part of the exploration mechanism. The world model could estimate the consequences of possible actions, identify informative outcomes, or provide representations for intrinsic motivation. This connects learning physical understanding with actively generating informative experience.\nHowever, ZWM is not an action-conditioned infant control policy. Connecting its predictions to motor actions and policy learning would need extra machinery.",
+    "crumbs": [
+      "Exploration",
+      "Other exploration objectives"
+    ]
+  },
+  {
+    "objectID": "notes/motivation.html",
+    "href": "notes/motivation.html",
+    "title": "Motivation (long form)",
+    "section": "",
+    "text": "Research questions\nHuman infants learn sophisticated visual, physical, and cognitive abilities from relatively limited experience. Understanding how they do it could help us build far more data-efficient AI systems.\nOur earlier work, Zero-shot World Models Are Developmentally Efficient Learners (ZWM), showed that visual world models trained on children’s naturalistic first-person video learn substantial physical understanding without task supervision. That includes motion estimation, point tracking, depth perception, object segmentation, object interaction understanding, and aspects of intuitive physics. A model trained on 132 hours of one child’s experience matches, on many tasks, a model trained on all of BabyView (~850 hours).\nBut ZWM is fundamentally a passive learner. Children’s active interactions generated its training videos, yet the model itself never decides what it experiences. Infants, in contrast, actively generate their own training data. They move their bodies, orient their heads and eyes, reach for and manipulate objects, and take actions whose consequences reveal how the physical world works.\nWork on artificial agents points the same way. In models of zebrafish and Drosophila, intrinsic objectives produce biologically realistic exploration and neural representations. Building World Models from Intrinsic Motivation shows that the objective driving exploration also changes how useful the learned world model is downstream.\nFixed datasets can’t separate these factors. BabyView contains only what actually happened (notes). We can’t ask what the child would have learned by exploring a different part of the room, manipulating a different object, following a different exploration strategy, living with a different set of objects, or having a different body. That requires interactive environments where we control how experience is acquired.\nWe plan to start with YAM in a reconstructed play area. We can ask which curiosity policies discover useful interactions independently, then test what YAM gains from guidance derived from children’s behavior.\nThe world-model pilot isolates another question. Holding training compute fixed, does the video generated by one play policy teach more about physical interactions than video generated by another?\nWe can also vary the environment while holding the policy fixed. To test whether experience order matters, give a learner the same clips in chronological, shuffled, and reversed clip order. Keep frames within each clip in order and use a learner that updates as it goes.",
+    "crumbs": [
+      "Plan",
+      "Motivation (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/motivation.html#research-questions",
+    "href": "notes/motivation.html#research-questions",
+    "title": "Motivation (long form)",
+    "section": "",
+    "text": "Which intrinsic objectives produce infant-like exploration and play?\nHow much of children’s data efficiency comes from the way they actively acquire experience?\nDo some exploration strategies generate much more informative training data than others? What makes infant-generated experience useful for world-model learning?\nCan intrinsically motivated agents discover developmental curricula that make later learning easier?\nHow important are the statistics of children’s environments, compared with their exploration policies?\nCan agents learn physical understanding more efficiently by learning to generate their own experience?\nCan biologically inspired exploration improve data efficiency, generalization, and dexterous manipulation?\nCan epiplexity measure how useful self-generated experience is, or suggest new intrinsic objectives?",
+    "crumbs": [
+      "Plan",
+      "Motivation (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/motivation.html#research-areas-involved",
+    "href": "notes/motivation.html#research-areas-involved",
+    "title": "Motivation (long form)",
+    "section": "Research areas involved",
+    "text": "Research areas involved\n\nDevelopmentally realistic infant simulation.\nReal-to-simulation (Real2Sim) reconstruction.\nIntrinsically motivated exploration and unsupervised skill discovery.\nSelf-supervised visual world modeling.\nDevelopmental cognitive science.",
+    "crumbs": [
+      "Plan",
+      "Motivation (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/pipeline-stages.html",
+    "href": "notes/pipeline-stages.html",
+    "title": "System and pipeline (long form)",
+    "section": "",
+    "text": "System components\nThe three parts of the approach share a MuJoCo scene, a YAM controller, and a common evaluation. These are the pieces we need for the experiments.",
+    "crumbs": [
+      "Plan",
+      "System and pipeline (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/pipeline-stages.html#system-components",
+    "href": "notes/pipeline-stages.html#system-components",
+    "title": "System and pipeline (long form)",
+    "section": "",
+    "text": "Component\nRole\n\n\n\n\nEnvironment\nSimulated developmental environments from procedural generation, real-world reconstruction, or both.\n\n\nRobot\nYAM in MuJoCo with a common controller, gripper, and camera setup across policies.\n\n\nCuriosity policies\nTrain with different intrinsic objectives, including curiosity, empowerment, and diversity.\n\n\nBehavior extraction\nInfer target choices and hand–object interactions from BabyView to guide training and compare behavior on held-out clips.\n\n\nExperience generation\nRecord robot views, joint states, gripper commands, and contacts.\n\n\nEvaluation\nTest interaction skills, behavioral alignment, physical understanding, and transfer.\n\n\nSupporting study\nTrain separate visual world models on the video collected by each policy.",
+    "crumbs": [
+      "Plan",
+      "System and pipeline (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/pipeline-stages.html#first-simulation",
+    "href": "notes/pipeline-stages.html#first-simulation",
+    "title": "System and pipeline (long form)",
+    "section": "First simulation",
+    "text": "First simulation\nThe world-model pilot can start with a synthetic YAM scene. Save enough information to reproduce each episode and separate what the policy observes from what we use to grade it.\n\n\n\n\n\n\n\n\nRecord\nContents\nPurpose\n\n\n\n\nEpisode\nScene and controller versions, seeds, reset state, policy, camera settings\nRepeat an initial condition across policies.\n\n\nDecision\nTime, available targets, selected movement and target, completion or failure\nReconstruct the choices a policy made.\n\n\nObservation\nTimestamped exterior and wrist camera views, joint and gripper state\nTrain on video and check what YAM could observe.\n\n\nSimulator state\nObject poses, visibility masks, camera poses, contacts, and applied controls\nReplay, score, and debug the episode.\n\n\n\nUse simulation time to align events with frames. Keep the evaluation channels separate from the RGB dataset. Check a saved episode by resetting the scene and replaying the controls, then compare contact times and object displacements within a recorded tolerance.",
+    "crumbs": [
+      "Plan",
+      "System and pipeline (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/pipeline-stages.html#end-to-end-loop-with-reconstruction",
+    "href": "notes/pipeline-stages.html#end-to-end-loop-with-reconstruction",
+    "title": "System and pipeline (long form)",
+    "section": "End-to-end loop with reconstruction",
+    "text": "End-to-end loop with reconstruction\n\nSelect a BabyView play area and reserve a separate interaction to validate the reconstruction.\nBuild and check the scene with YAM in MuJoCo.\nTrain curiosity policies using intrinsic objectives. In parallel, train policies with guidance from observed interactions.\nApply the same evaluation and transfer tests to both.\n\nThe crucial scientific advantage is that the data-generation process becomes experimentally controllable.",
+    "crumbs": [
+      "Plan",
+      "System and pipeline (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/pipeline-stages.html#candidate-tools",
+    "href": "notes/pipeline-stages.html#candidate-tools",
+    "title": "System and pipeline (long form)",
+    "section": "Candidate tools",
+    "text": "Candidate tools\n\n\n\nTool\nWhat it does\nCovers\n\n\n\n\nSAM 3\nObject segmentation and tracking\nObjects, Motion\n\n\nSAM 3D Objects\nTextured object reconstruction\nObjects\n\n\nHaWoR\nEgocentric hand and camera tracking\nMotion\n\n\nROSE\nScene, object, and trajectory reconstruction from casual video\nEnvironment, Objects, Motion\n\n\nSimFoundry\nModular, automated object-centric Real2Sim\nEnd-to-end (tabletop)\n\n\nACDC\nAsset retrieval into digital cousins\nObjects, Environment\n\n\nURDFormer\nImage → articulated URDF\nObjects (articulation)\n\n\nWorldComposer\nMulti-room environments from panoramas\nEnvironment\n\n\nAHa-3D\nCoding-agent scene construction with 3D feedback\nEnd-to-end (scene program)\n\n\nReal2Gym\nAgentic real-to-sim reconstruction\nEnd-to-end\n\n\nRoboCasa\nInteractive household environments\nEnvironment\n\n\nYAM in MuJoCo\nRobot manipulation in the reconstructed scene\nStarting robot\n\n\nMuJoCo Menagerie\nArticulated hand models\nPossible comparison\n\n\nMIMo / MIMo v2\nInfant body and senses in MuJoCo\nPossible comparison\n\n\nDevEv\nCalibrated playroom geometry plus infant behavior\nEnvironment\n\n\n\nGap: no tool identifies physics (mass, friction). SimFoundry and similar methods assign plausible values from semantic priors; see Physical system identification.",
+    "crumbs": [
+      "Plan",
+      "System and pipeline (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/pipeline-stages.html#full-pipeline-stages",
+    "href": "notes/pipeline-stages.html#full-pipeline-stages",
+    "title": "System and pipeline (long form)",
+    "section": "Full pipeline stages",
+    "text": "Full pipeline stages\n\nStage 1: Select reconstructable recording segments\nUse the clip audit to find segments with enough coverage of a local area. Adjacent intervals can provide complementary views. Check that the layout stayed fixed before combining them. Reserve a separate interaction for validation.\n\n\nStage 2: Recover camera motion and scene geometry\nUse visual reconstruction, depth estimation, and possibly the inertial data to estimate camera trajectories and environment geometry.\n\n\nStage 3: Identify static and dynamic components\nSeparate persistent structures, movable objects, people, and other dynamic elements.\n\n\nStage 4: Recover the room layout\nEstimate floors, walls, supporting surfaces, furniture placement, room connectivity, and navigable regions.\n\n\nStage 5: Reconstruct individual objects\nCombine asset retrieval with generative 3D reconstruction. Standard furniture and common household objects may be better served by existing asset libraries; unusual toys and objects could be reconstructed with image-to-3D models.\n\n\nStage 6: Infer physical affordances\nDecide which objects are movable, which are fixed, which have articulated parts, and which surfaces can support objects. Observed interaction trajectories may give extra evidence about object properties.\n\n\nStage 7: Compile a physics environment\nGenerate collision geometry, physical parameters, articulation constraints, and stable initial configurations.\n\n\nStage 8: Place YAM in the scene\nUse the existing YAM setup in CCWM (ccwm/psi2/robots/yam/mujoco/). Check reachability, camera coverage, and whether the gripper can approach the relevant objects without intersecting the support surface. Record any layout changes.\n\n\nStage 9: Validate reconstructed experiences\nUse the initial toy poses and observed contact direction to attempt a comparable interaction with YAM. Let physics determine how the toys move. Check which toy moved, the direction of motion, the order of contacts, and whether the toy stayed supported. Score only visible outcomes and vary uncertain mass and friction values. See Fidelity and challenges.\n\n\nStage 10: Generate counterfactual experience\nLet different exploration policies interact with the reconstructed environment. This produces experience distributions that can’t be obtained from the original recordings.",
+    "crumbs": [
+      "Plan",
+      "System and pipeline (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/experiment-design.html",
+    "href": "notes/experiment-design.html",
+    "title": "World-model pilot",
+    "section": "",
+    "text": "What changes between runs?\nStart YAM in front of the same toys in each run. Give all policies the same action space and access to the same list of visible, reachable toys. For the pilot the simulator can supply that list. Record this use of privileged information and keep the list out of the world model’s training inputs.\nThe primary comparison is object novelty versus random toy. Both use the same YAM controller, distribution of push directions and speeds, and camera layout. Random movement gives a reference for the benefit of targeting anything at all.\nA contact starts when the gripper first touches a toy. Count a sustained touch once. Log unsuccessful reaches, waiting time, and moments when no toy is available. A policy that spends its time missing should pay for that time in its video budget.",
+    "crumbs": [
+      "Plan",
+      "World-model pilot"
+    ]
+  },
+  {
+    "objectID": "notes/experiment-design.html#what-changes-between-runs",
+    "href": "notes/experiment-design.html#what-changes-between-runs",
+    "title": "World-model pilot",
+    "section": "",
+    "text": "Play policy\nHow it chooses\nWhat we learn\n\n\n\n\nRandom movement\nSample a reach and push direction in the workspace.\nHow often does untargeted movement yield useful video?\n\n\nRandom toy\nSample a visible, reachable toy uniformly and push toward it.\nHow much does aiming at an object help?\n\n\nObject novelty\nChoose the toy with the fewest previous contacts this episode. Break ties uniformly.\nDoes spreading contact across toys help?",
+    "crumbs": [
+      "Plan",
+      "World-model pilot"
+    ]
+  },
+  {
+    "objectID": "notes/experiment-design.html#compare-learning-curves",
+    "href": "notes/experiment-design.html#compare-learning-curves",
+    "title": "World-model pilot",
+    "section": "Compare learning curves",
+    "text": "Compare learning curves\n\nSplit scenes first. Reserve toy identities and layouts for evaluation before generating training video. Keep variants of the same toy in one split. Use separate development scenes to debug the controller and scoring.\nPair the runs. Give each policy the same list of initial scene states, camera settings, and episode durations. Keep the robot configuration and reset rules fixed. Let each policy’s actions change what happens next.\nTrain on equal budgets. Choose several video durations before comparing results. At each duration train fresh, identically initialized copies of the visual model on each policy’s video. Match architecture, frames per second, frame sampling, batch size, and update count across policies. Track any experience used to train the exploration policy separately.\nPlot the result. Put hours of collected video on the horizontal axis and held-out accuracy on the vertical axis. Repeat collection and training with independent seeds. Show the individual runs and paired differences between policies. Multiple frames from one run share the same training history.\n\nThe ZWM video loader samples pairs separated by 5–15 frames in its RGB 256 mode. Check the elapsed time and the fraction of pairs that span a contact. A long rollout can contain very few training pairs that show a collision.",
+    "crumbs": [
+      "Plan",
+      "World-model pilot"
+    ]
+  },
+  {
+    "objectID": "notes/experiment-design.html#motion-test",
+    "href": "notes/experiment-design.html#motion-test",
+    "title": "World-model pilot",
+    "section": "A test for transfer of motion",
+    "text": "A test for transfer of motion\nImagine two blocks, A and B. YAM pushes A. Will B move? We can build a paired test with known outcomes.\n\nReset to the same initial state twice. In one rollout A hits B. In the other A passes beside B. Hold the camera fixed and verify contact and displacement from simulator state.\nGive the model the initial view and a few patches from the later frame that show A’s motion. Use identical patch locations and counts for both endings so the mask itself cannot give away the answer. Keep the gripper and A clear of the region we score. Never reveal the outcome on B.\nAsk the model to complete the later frame. Compare its prediction with both possible endings over the same pixels, the union of B’s visible masks in the two endings. Use mean squared error and give half credit for a tie.\nCount how often the prediction is closer to the correct ending. Include both directions of every pair and average within a pair first. A model that always copies the initial view scores 50% on balanced pairs.\n\nBefore training, run two checks. Copying the first frame should give the balanced baseline, and returning the correct ending should give 100% on distinguishable pairs. Review ambiguous or occluded examples on the development split and freeze the exclusion rules before testing.\nThis is a proposed visual completion task. The cues show some of the later frame, so the score measures whether the model infers the consequence of observed motion. An action-conditioned forecast would need a different input and test.\nUse the existing ZWM intuitive physics grader as a reference for masked scoring. Its original comparison uses the context and target frames. Our two simulated endings require a separate grader. Keep the original ZWM benchmarks for secondary checks on real images, including point tracking, depth, segmentation, and intuitive physics.",
+    "crumbs": [
+      "Plan",
+      "World-model pilot"
+    ]
+  },
+  {
+    "objectID": "notes/experiment-design.html#what-could-explain-a-difference",
+    "href": "notes/experiment-design.html#what-could-explain-a-difference",
+    "title": "World-model pilot",
+    "section": "What could explain a difference?",
+    "text": "What could explain a difference?\n\nMore contact. Compare contact rates and the number of distinct toys touched. As a secondary analysis, resample equal-duration episodes to match contact counts where the distributions overlap. This changes which episodes enter training, so keep the original equal-time result alongside it.\nBetter views. Compare wrist camera motion, toy size in the image, occlusions, and how often contact stays in view. Rerender the same actions from a fixed camera to test the contribution of viewpoint.\nAn easy test. Check that hiding the cue removes the advantage on paired endings. If the model can solve the task without knowing which push occurred, inspect the inputs for leakage.\nToo little signal. If all policies perform near chance, first check that a model trained on many clear examples can learn the task. If it can, inspect the training pairs and uncertainty across runs.",
+    "crumbs": [
+      "Plan",
+      "World-model pilot"
+    ]
+  },
+  {
+    "objectID": "notes/experiment-design.html#replay",
+    "href": "notes/experiment-design.html#replay",
+    "title": "World-model pilot",
+    "section": "Collection and replay",
+    "text": "Collection and replay\nOnce the basic comparison works, add prediction error and learning progress. The model choosing interactions must use only past observations. Train the downstream visual model separately so each dataset gets the same evaluation.\nHow much of the benefit comes from the actions the agent takes, and how much comes from the experiences it replays during training?\n\n\n\n\n\n\n\n\nHow video is collected\nUniform replay\nSelective replay\n\n\n\n\nRandom toy\nSample clips uniformly.\nFavor clips with diverse, predictable outcomes.\n\n\nCuriosity\nSample clips uniformly.\nApply the same selection rule.\n\n\n\nReuse the exact same saved episodes across each row. Fix the selection rule on development data, hold training updates constant, and log how often each clip is reused. Comparing across a row isolates replay for a fixed collection. Comparing down a column tests collection under a fixed replay rule.",
+    "crumbs": [
+      "Plan",
+      "World-model pilot"
+    ]
+  },
+  {
+    "objectID": "notes/experiment-design.html#from-simulated-play-to-infant-behavior",
+    "href": "notes/experiment-design.html#from-simulated-play-to-infant-behavior",
+    "title": "World-model pilot",
+    "section": "From simulated play to infant behavior",
+    "text": "From simulated play to infant behavior\nA later comparison could add DIAYN and a policy fitted to infant choices. Evaluate how well each predicts held-out choices and how useful its generated video is for learning. A calibrated playroom such as DevEv could help check reachability against observed behavior before attempting BabyView reconstructions.\nFor the policy comparison, specify which demonstrations a behavior-cloning baseline imitates and which actions it predicts. Fitting a policy to infant choices is itself a form of imitation.",
+    "crumbs": [
+      "Plan",
+      "World-model pilot"
+    ]
+  },
+  {
+    "objectID": "notes/babyview-audit.html",
+    "href": "notes/babyview-audit.html",
+    "title": "BabyView clip audit",
+    "section": "",
+    "text": "Select clips\nThe sample estimates how often candidate play clips support each analysis. Estimating how often children play across BabyView would require a separate sample drawn from all recording time.",
+    "crumbs": [
+      "Plan",
+      "BabyView clip audit"
+    ]
+  },
+  {
+    "objectID": "notes/babyview-audit.html#select-clips",
+    "href": "notes/babyview-audit.html#select-clips",
+    "title": "BabyView clip audit",
+    "section": "",
+    "text": "Use activity and location labels to find candidate play episodes. Sample across children, sessions, and settings. Keep a record of the sampling rule and count every candidate, including clips with no visible interaction.\nAlign labels by source recording and elapsed time. Clip boundaries can differ across releases. Check that the selected interval actually overlaps the labeled event before scoring it. Keep unmatched and ambiguous intervals in the audit counts.\nReview the original interval first. When a reach starts before the clip or ends after it, inspect adjacent footage if available. Mark events that remain incomplete.\nHave two people independently score the same initial subset. Compare disagreements about the actor, target, and alternatives. Revise the instructions before finishing the sample.",
+    "crumbs": [
+      "Plan",
+      "BabyView clip audit"
+    ]
+  },
+  {
+    "objectID": "notes/babyview-audit.html#what-to-annotate",
+    "href": "notes/babyview-audit.html#what-to-annotate",
+    "title": "BabyView clip audit",
+    "section": "What to annotate",
+    "text": "What to annotate\nUse one row per candidate clip to track eligibility and one row per decision for clips with visible interactions. Keep the rows in the approved workspace. Record uncertainty explicitly.\n\n\n\n\n\n\n\nQuestion\nEvidence to record\n\n\n\n\nWho initiated the action?\nChild, caregiver, shared, or unclear. Mark when someone places a toy within reach.\n\n\nWhat could the child choose?\nToys visible just before the reach. For each, record whether it appears reachable, out of reach, or uncertain.\n\n\nWhat happened?\nHand visibility, target, action, first contact, release, and visible object motion. Mark missing boundaries.\n\n\nWhat came next?\nRepeat the same action, change action on the same toy, switch toys, revisit a previous toy, or lose sight of the event.\n\n\nCould we reconstruct the scene?\nStable views before contact, visible support surface, camera translation, blur, occlusion, and changes to the layout.\n\n\n\nA head camera shows what was in frame. It cannot establish gaze or show every object the child could reach. Use pre-action evidence to define candidate toys. Seeing a child touch a toy later must never be the only reason to include it as an option.",
+    "crumbs": [
+      "Plan",
+      "BabyView clip audit"
+    ]
+  },
+  {
+    "objectID": "notes/babyview-audit.html#report-three-yields",
+    "href": "notes/babyview-audit.html#report-three-yields",
+    "title": "BabyView clip audit",
+    "section": "Report three yields",
+    "text": "Report three yields\nFor each question, give the number of usable clips over all sampled candidates, the number of distinct sessions, and the main reasons clips were unusable. A clip can qualify for more than one analysis.\n\nInteraction. Can we identify the actor, contact, and subsequent object motion?\nChoice. Can we identify a child-initiated action, the chosen toy, and at least one plausible alternative?\nReconstruction. Do we have views of the resting scene and a separate interaction to validate it?\n\nIf choices are rare, use the observable episodes to characterize contact and repetition. If static coverage is poor, try functional substitutes for the toys and keep the behavior analysis independent of reconstruction.",
+    "crumbs": [
+      "Plan",
+      "BabyView clip audit"
+    ]
+  },
+  {
+    "objectID": "notes/babyview-audit.html#infant-policy",
+    "href": "notes/babyview-audit.html#infant-policy",
+    "title": "BabyView clip audit",
+    "section": "From choices to a play policy",
+    "text": "From choices to a play policy\nStart with predicting the next toy given the current view, recent contacts, and time since each toy was last touched. Compare against uniform choice among available toys, choosing the nearest toy, and repeating the last choice when possible. Score on held-out children, keeping all clips from each recording together. Report how conclusions change when uncertain targets or caregiver offers are excluded.\nIf the fitted policy predicts choices beyond these baselines, let it choose the next target for YAM in MuJoCo. Use the same robot controller as the other policies. The behavior extraction study then tests whether the direction and location of contact add useful guidance.",
+    "crumbs": [
+      "Plan",
+      "BabyView clip audit"
+    ]
+  },
+  {
+    "objectID": "notes/babyview-audit.html#handling-recordings",
+    "href": "notes/babyview-audit.html#handling-recordings",
+    "title": "BabyView clip audit",
+    "section": "Handling recordings",
+    "text": "Handling recordings\nFollow Data and compute. Keep source footage, clip identifiers, annotation tables, and derived assets out of the journal and repository. Review any aggregate results before sharing.",
+    "crumbs": [
+      "Plan",
+      "BabyView clip audit"
+    ]
+  },
+  {
+    "objectID": "notes/fidelity-and-challenges.html",
+    "href": "notes/fidelity-and-challenges.html",
+    "title": "Fidelity and challenges",
+    "section": "",
+    "text": "Digital twins vs developmental digital cousins\nA key strategic question: how accurately do the original environments actually need to be reconstructed? There are at least three possible objectives.",
+    "crumbs": [
+      "Plan",
+      "Fidelity and challenges"
+    ]
+  },
+  {
+    "objectID": "notes/fidelity-and-challenges.html#digital-twins-vs-developmental-digital-cousins",
+    "href": "notes/fidelity-and-challenges.html#digital-twins-vs-developmental-digital-cousins",
+    "title": "Fidelity and challenges",
+    "section": "",
+    "text": "Objective A: exact digital twins\nReconstruct the original environments, objects, and physical properties as accurately as possible. This would allow especially strong comparisons with real infant observations, but it is technically demanding and may be impossible from incomplete egocentric footage.\n\n\nObjective B: functional digital cousins\nBuild environments that roughly preserve the geometry, semantic content, and interaction affordances of the originals, while the exact appearance or identity of individual objects may differ. If the original room had a particular red toy truck, the sim could have a different toy truck with similar size, mobility, and manipulation affordances.\n\n\nObjective C: distribution-matched developmental environments\nEstimate the statistical properties of children’s environments and generate new environments that match them, without reconstructing particular homes. Relevant statistics might include object category frequencies, object sizes, furniture heights, room layouts, reachable objects, clutter, and the distribution of physical affordances.\nThis may be enough if the main scientific goal is understanding learning under realistic environmental distributions. It may also scale better and be preferable for privacy, subject to the dataset’s data-use requirements (see Data and compute).\n\n\n\n\n\n\nNote\n\n\n\nWe should not assume exact scene reconstruction is needed before showing that environmental realism affects developmental learning.",
+    "crumbs": [
+      "Plan",
+      "Fidelity and challenges"
+    ]
+  },
+  {
+    "objectID": "notes/fidelity-and-challenges.html#fidelity-test",
+    "href": "notes/fidelity-and-challenges.html#fidelity-test",
+    "title": "Fidelity and challenges",
+    "section": "Does the policy ranking change?",
+    "text": "Does the policy ranking change?\nRepeat the YAM policy comparisons at several levels of detail. Evaluate all policies on the same held-out scenes with the same task goals. Track absolute success rates as well as differences between policies.\n\n\n\n\n\n\n\nScene\nWhat changes\n\n\n\n\nSimple shapes\nEstablish that a push, a miss, and a collision produce distinct visible outcomes.\n\n\nProcedural toys\nReplace shapes with toy assets. Keep the task and starting poses comparable.\n\n\nDistribution-matched play areas\nSample toy sizes, spacing, and accessible surfaces from estimates informed by the clip audit.\n\n\nReconstructed play area\nPreserve the observed arrangement and substitute objects with similar affordances.\n\n\nDetailed reconstruction\nRefine the geometry and vary uncertain physical parameters over plausible ranges.\n\n\n\nA stable ranking can coexist with higher scores for every policy. Report both. If a ranking reverses consistently across independent runs, isolate one change at a time. For example, rerender identical motion with different textures, then hold appearance fixed and vary friction. If the differences are small relative to run-to-run variation, the ranking is unresolved.\nFor a reconstructed scene, withhold a recorded interaction from fitting. A useful first check is whether a comparable YAM push produces the same sequence of contacts and direction of toy motion. Driving the toy along its recorded path would remove the very outcome we want to test.",
+    "crumbs": [
+      "Plan",
+      "Fidelity and challenges"
+    ]
+  },
+  {
+    "objectID": "notes/fidelity-and-challenges.html#challenges",
+    "href": "notes/fidelity-and-challenges.html#challenges",
+    "title": "Fidelity and challenges",
+    "section": "Challenges",
+    "text": "Challenges\n\nSimulator compatibility\nOur YAM setup uses MuJoCo, while SimFoundry mainly targets OmniGibson and Isaac Sim. Object geometry, coordinate systems, joint definitions, physical parameters, and rendering representations may all need converting.\nThe proposed one-object test measures the cost of bringing an asset into MuJoCo before attempting a whole play area.\n\n\nComparing a child and a robot\nSome hand movements have no clear equivalent for a gripper. Track the fraction of events YAM can reproduce, then compare target choice and object outcomes on that subset. A later MIMo comparison could test whether the difference in reach or viewpoint explains a behavioral mismatch.\n\n\nPhysical accuracy\nEstimated mass, friction, compliance, articulation, and other physical properties may differ substantially from the real environment. For some visual learning tasks, approximate dynamics may be enough. For others, inaccurate physical interactions could seriously distort what the agent learns.\nHow much physical fidelity is needed should be treated as an empirical question.\n\n\nSocial interaction\nCaregivers and other people shape children’s experience. A robot exploring a static play area misses much of this structure.\nIn the clip audit, separate cases where the child reaches first from cases where a caregiver offers a toy. Compare choice patterns with and without offers. A first simulation of solitary play can only address the subset of interactions it represents.",
+    "crumbs": [
+      "Plan",
+      "Fidelity and challenges"
+    ]
+  },
+  {
+    "objectID": "notes/fidelity-and-challenges.html#open-questions",
+    "href": "notes/fidelity-and-challenges.html#open-questions",
+    "title": "Fidelity and challenges",
+    "section": "Open questions",
+    "text": "Open questions\n\nHow accurately do environments need to be reconstructed before environmental realism measurably affects learning?\nHow much physical fidelity do the downstream world-model evaluations need?\nWhich object properties survive conversion to a MuJoCo scene for YAM?\nIs a sim reconstructed from BabyView covered by the BabyView data rules? See Data and compute.",
+    "crumbs": [
+      "Plan",
+      "Fidelity and challenges"
+    ]
+  },
+  {
+    "objectID": "appendix/data-and-compute.html",
+    "href": "appendix/data-and-compute.html",
+    "title": "Appendix A — Data and compute",
+    "section": "",
+    "text": "A.1 Research safeguards\nBabyView contains recordings of children and families in their homes. Researchers need authorized access through Databrary and institutional approval to work with these recordings.\nThe journal contains research plans, literature notes, and original diagrams. The recordings, participant identifiers, and reconstructed assets remain outside the journal.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Data and compute</span>"
+    ]
+  },
+  {
+    "objectID": "appendix/data-and-compute.html#research-safeguards",
+    "href": "appendix/data-and-compute.html#research-safeguards",
+    "title": "Appendix A — Data and compute",
+    "section": "",
+    "text": "Process recordings and any identifying metadata on approved infrastructure. Follow the BabyView data use and ethics guidelines when choosing storage, compute, and AI services.\nFollow BabyView’s coding-agent guidance before allowing an agent to inspect any data. Files and command output can reach the model provider.\nTreat reconstructed scenes, individual annotations, and rendered views as restricted. Use synthetic examples to describe the methods publicly.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Data and compute</span>"
+    ]
+  }
+]

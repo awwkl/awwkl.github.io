@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 286" width="920" height="286"
+     font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Three ways to explore the same toys</title>
+  <desc id="desc">Start three policies from identical scenes. Train one model per policy on equal durations of its video. Test every model on the same set of collisions and near misses.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#64748b"/>
+    </marker>
+    <g id="film" fill="currentColor">
+      <rect width="84" height="32" rx="4" opacity=".13"/>
+      <rect x="1" y="1" width="82" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M28 1V31M56 1V31" stroke="currentColor"/>
+      <circle cx="14" cy="16" r="5"/>
+      <circle cx="42" cy="16" r="5"/>
+      <circle cx="70" cy="16" r="5"/>
+    </g>
+    <g id="block">
+      <rect x="-12" y="-12" width="24" height="24" rx="3" fill="#ee9849" stroke="#ad5423" stroke-width="1.6"/>
+      <path d="M-7 -7H7" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g id="ball">
+      <circle r="13" fill="#3b82cf" stroke="#1f589d" stroke-width="1.6"/>
+      <circle cx="-4" cy="-4" r="3.5" fill="#fff" opacity=".65"/>
+    </g>
+    <g id="lane">
+      <path d="M209 0H228M519 0H539M658 0H677" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+      <rect x="232" y="-26" width="279" height="52" rx="9" fill="currentColor" opacity=".075"/>
+      <use href="#film" transform="translate(435 -14) scale(.78 .875)"/>
+      <rect x="544" y="-22" width="108" height="44" rx="8" stroke="currentColor" stroke-width="1.6" fill="white"/>
+    </g>
+  </defs>
+
+  <rect width="920" height="286" fill="#fff"/>
+  <g font-size="18" font-weight="650" fill="#182a43" text-anchor="middle">
+    <text x="87" y="29">Same start</text>
+    <text x="372" y="29">Play policy and video</text>
+    <text x="598" y="29">Training</text>
+    <text x="821" y="29">Shared test</text>
+  </g>
+
+  <!-- One starting state per seed. -->
+  <rect x="5" y="53" width="164" height="200" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g transform="translate(87 137)">
+    <use href="#block" transform="translate(-40 -30) rotate(15)"/>
+    <use href="#ball" x="29" y="-17"/>
+    <rect x="-14" y="-62" width="32" height="14" rx="5" fill="#16826f" transform="rotate(-12)"/>
+    <path d="M-44 24L-24 0L-10 28Z" fill="#9778ce" stroke="#654899" stroke-width="1.5"/>
+    <circle cx="34" cy="33" r="12" fill="none" stroke="#16826f" stroke-width="7"/>
+    <path d="M-27 70Q-1 49 27 70" fill="none" stroke="#9bacc3" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="87" y="235" text-anchor="middle" font-size="16" fill="#334155">Same toys</text>
+  <path d="M169 153H209M209 77V229M677 77H699V229H677M677 153H722"
+        stroke="#64748b" stroke-width="2" fill="none"/>
+  <path d="M699 153H726" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <use href="#lane" y="77" color="#2462ae"/>
+  <use href="#lane" y="153" color="#037964"/>
+  <use href="#lane" y="229" color="#7646a5"/>
+  <g font-size="16" font-weight="550" fill="#172b47">
+    <text x="244" y="83">Random movement</text>
+    <text x="244" y="159">Random toy</text>
+    <text x="244" y="235">Least-touched toy</text>
+    <g text-anchor="middle">
+      <text x="598" y="83">Model A</text>
+      <text x="598" y="159">Model B</text>
+      <text x="598" y="235">Model C</text>
+    </g>
+  </g>
+
+  <!-- The two outcomes are test cases, not measured performance. -->
+  <rect x="732" y="53" width="182" height="200" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M749 153H897" stroke="#cbd5e1"/>
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M790 90H835"/>
+    <path d="M790 187L835 167"/>
+  </g>
+  <use href="#block" x="770" y="90"/>
+  <use href="#ball" x="856" y="90"/>
+  <use href="#block" x="770" y="187"/>
+  <use href="#ball" x="856" y="187"/>
+  <g text-anchor="middle" font-size="16" fill="#334155">
+    <text x="823" y="132">Collision</text>
+    <text x="823" y="235">Near miss</text>
+  </g>
+</svg>
