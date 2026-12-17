@@ -1311,38 +1311,6 @@ header .bar {
 .examples .line > a {
   font-size: 14px;
 }
-.cases {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding: 4px 2px 6px;
-  margin: 14px -2px 6px;
-}
-.case {
-  flex: 1 0 145px;
-  max-width: 255px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 15px;
-  font-weight: 650;
-  padding: 5px;
-  background: white;
-  text-decoration: none;
-  color: var(--ink);
-}
-.case img {
-  width: 50px;
-  height: 54px;
-  border-radius: 6px;
-  object-fit: cover;
-}
-.case small {
-  display: block;
-  font-weight: 400;
-}
 .modelRow {
   margin: 10px 0 14px;
 }
@@ -1971,8 +1939,216 @@ summary {
 .sensitivity .panel:last-child i { background: #a64d28; }
 
 .backBook { font-size: 14px; font-weight: 650; white-space: nowrap; }
+
+/* Keep all six destinations available on compact screens. */
+@media (max-width: 1340px) {
+  header .bar { justify-content: space-between; }
+  header .bar nav { order: 2; width: 100%; justify-content: center; }
+}
+@media (max-width: 940px) {
+  header .bar { padding:9px 0 5px; gap:6px; }
+  header .bar nav {
+    justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto;
+    scrollbar-width:thin; overscroll-behavior-inline:contain; min-width:0;
+  }
+  header .bar nav a { flex:none; padding:6px 8px; font-size:13px; }
+  header .bar .brand { font-size:17px; }
+  header .backBook { font-size:12px; }
+}
+@media (max-width: 365px) {
+  header .bar .brand { font-size:15px; }
+  header .bar .brand:before { font-size:16px; margin-right:4px; }
+}
+.testNotes { margin: 30px 0 46px; }
+.testNotes h2,.yamStudy h2 { margin: 9px 0 16px; }
+.testGroups,.yamSteps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; margin:20px 0 30px; }
+.testGroups details,.coverageNote { padding:16px 19px; background:#fff; border:1px solid var(--line); border-radius:12px; }
+.testGroups summary,.coverageNote summary { font-weight:650; cursor:pointer; color:var(--green); }
+.testGroups dt { font-weight:650; margin-top:13px; }
+.testGroups dd { margin:3px 0; color:var(--dim); font-size:15px; }
+.yamStudy h1 { max-width:none; }
+.yamSteps { grid-template-columns:repeat(4,minmax(0,1fr)); padding:0; list-style:none; counter-reset:step; }
+.yamSteps li { counter-increment:step; border-top:2px solid var(--green); padding-top:14px; }
+.yamSteps li::before { content:counter(step); display:inline-grid; place-items:center; margin-right:9px; color:var(--green); background:var(--pale); border-radius:50%; height:26px; width:26px; font-weight:700; }
+.yamSteps p { color:var(--dim); margin:8px 0 0; }
+.yamStudy article { margin-top:26px; }
+@media(max-width:760px) {
+  .testGroups { grid-template-columns:1fr; }
+  .yamSteps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+.roomScrub { flex:1 1 0; display:flex; align-items:center; gap:10px; min-width:0; }
+.roomScrub input { flex:1 1 0; width:0; min-width:0; accent-color:var(--green); cursor:pointer; }
+.roomScrub button,.roomScrub select { padding:3px 10px; font-size:14px; height:32px; }
+.roomScrub button:disabled { cursor:default; opacity:.4; }
+.roomScrub output { font-size:14px; font-weight:650; font-variant-numeric:tabular-nums; }
+
+
+
+.sceneLinks { margin:12px 0; }
+.examplePicker { margin: 3px 0 14px; }
+.exampleTools { display:flex; align-items:center; gap:20px; }
+.examplePicker .refineLink { font-size:14px; white-space:nowrap; }
+.examplePicker .refineLink[aria-current] { font-weight:700; }
+.exampleStrip,.exampleStrip.cases {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px;
+  margin:8px 0 0; padding:3px; overflow:visible;
+}
+.exampleStrip a {
+  position:relative; overflow:hidden; border-radius:7px; display:block;
+  padding:0; border:0; height:clamp(47px,7vh,68px); background:#dbe6df;
+}
+.exampleStrip img { width:100%; height:100%; display:block; object-fit:cover; object-position:center 53%; }
+.exampleStrip a:not([aria-current]) img { opacity:.78; }
+.exampleStrip a[aria-current],.exampleStrip a.previewing,.exampleStrip a:hover {
+  outline:2px solid var(--green); outline-offset:1px;
+}
+.exampleStrip:has(.previewing) a[aria-current]:not(.previewing) { outline:none; }
+.exampleStrip a:hover img,.exampleStrip a.previewing img { opacity:1; }
+.exampleStrip span { font-size:12px; position:absolute; left:5px; bottom:4px; color:white; padding:1px 6px; border-radius:4px; background:rgba(14,30,27,.82); }
+.exampleTitle h1,.study .exampleTitle h1,.examples .exampleTitle h1 { font-size:clamp(25px,2.3vw,36px); margin:0; }
+.exampleTitle { margin-bottom:9px; }
+main:has(.examplePicker) { padding-top:15px; }
+main:has(.examplePicker) .subnav { margin-bottom:12px; }
+@media(max-width:760px) {
+  .exampleTools { flex-wrap:wrap; gap:4px; }
+  .exampleTools .roomScrub {flex-basis:100%;gap:5px;}
+  .exampleTools select {max-width:42%;padding:3px 5px;font-size:13px;}
+  .exampleTools .refineLink { font-size:12px; }
+  .exampleTools output { display:none; }
+  .exampleStrip,.exampleStrip.cases { gap:6px; }
+}
+
+.pipelineHero .accessNote, .study .accessNote {
+  font-size:14px; color:var(--dim); line-height:1.45; margin:9px 0 0; max-width:none;
+}
+.accessNote a { text-decoration:underline; text-underline-offset:3px; }
+.stageFlow {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(330px,1.28fr) minmax(0,1fr);
+  background:white; border:1px solid var(--line); border-radius:16px; overflow:hidden;
+  margin:18px 0; text-align:left;
+}
+.stageFlow > div { min-width:0; padding:clamp(14px,1.5vw,22px); }
+.stageFlow .k { margin:0 0 5px; line-height:1.4; }
+.stageFlow h2 { font-size:clamp(19px,1.5vw,23px); margin:0; line-height:1.2; letter-spacing:-.02em; }
+.stageFlow .stageEnd { background:#faf1e9; }
+.stageFlow .stageEnd .k { color:var(--rust); }
+.stageFlow .stageOut { background:#e7f3eb; }
+.stageFlow .stageOut .k { color:var(--green); }
+.stageFlow p { margin:10px 0 0; color:#405653; line-height:1.45; font-size:14px; }
+.stageFlow .stageSteps .k { display:flex; align-items:center; justify-content:space-between; }
+.stageSteps .k span { font-size:22px; line-height:.7; }
+.stageFlow ol { margin:13px 0 0; padding:0; list-style:none; counter-reset:flow; }
+.stageFlow li { position:relative; padding:0 0 14px 37px; margin:0; font-size:14px; line-height:1.42; color:var(--dim); }
+.stageFlow li:last-child { padding-bottom:0; }
+.stageFlow li::before {
+  counter-increment:flow; content:counter(flow); position:absolute; left:0; top:0;
+  width:26px; line-height:26px; color:white; text-align:center; border-radius:50%;
+  background:var(--green); font-size:13px; font-weight:650;
+}
+.stageFlow li:not(:last-child)::after { content:""; position:absolute; top:29px; bottom:3px; left:12px; border-left:1px solid #a6c8b7; }
+.stageFlow li strong { display:block; font-size:16px; color:var(--ink); margin-bottom:2px; }
+.stagePreview {
+  display:grid; gap:3px; margin-top:12px; border-radius:8px; overflow:hidden;
+  height:clamp(145px,14vw,210px); background:#192724; grid-template-rows:minmax(0,1fr);
+}
+.stageFrames { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); }
+.stagePreview img { width:100%; height:100%; min-height:0; min-width:0; display:block; object-fit:contain; }
+.stagePreview:is(:hover,:focus-visible) { outline:2px solid var(--green); outline-offset:2px; }
+@media(max-width:920px) {
+  .stageFlow { grid-template-columns:minmax(0,1fr) minmax(260px,1.2fr) minmax(0,1fr); }
+  .stageFlow li { padding-left:30px; }
+}
+@media(max-width:740px) {
+  .stageFlow { grid-template-columns:1fr; }
+  .stageSteps .k span { transform:rotate(90deg); }
+  .stagePreview { height:clamp(140px,45vw,220px); }
+}
+
+/* Read from a fixed setup through the paired trials to the measurement. */
+.study .testFlow {
+  display:grid; grid-template-columns:minmax(0,1fr) 38px minmax(0,2fr) 38px minmax(0,1fr);
+  align-items:stretch; margin:20px 0 24px;
+}
+.testFlow > div {
+  border:1px solid var(--line); border-radius:14px; padding:16px;
+  background:#fff; min-width:0;
+}
+.testFlow > .trialFork { background:#e8f3eb; border-color:#c9ded2; }
+.testFlow > span { align-self:center; text-align:center; font-size:26px; color:var(--green); }
+.testFlow .k { font-size:12px; margin:0; line-height:1.4; }
+.trialFork > div:last-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.trialFork .trialStep:first-child { padding-right:14px; }
+.trialFork .trialStep:last-child { padding-left:14px; border-left:1px solid #c4d9cd; }
+.trialStep svg { display:block; width:100%; height:clamp(72px,6.6vw,95px); margin:6px auto; }
+.trialStep h3,.trialCases h3 { margin:0 0 5px; font-size:17px; line-height:1.25; }
+.trialStep p,.trialCases p { font-size:14px; line-height:1.45; margin:0; color:#405653; }
+.trialConditions h2,.trialFinding h2 { font-size:clamp(22px,2vw,29px); margin:5px 0 12px; }
+.trialCases { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.trialCases > div { display:flex; flex-direction:column; padding:14px 16px; border-radius:10px; border:1px solid var(--line); background:white; }
+.trialCases i { width:11px; height:11px; display:inline-block; border-radius:50%; margin-right:9px; background:#126855; }
+.trialCases div:nth-child(2) i { background:#586a8b; }
+.trialCases div:nth-child(3) i { background:#ad4e27; }
+.trialCases strong { font-size:14px; display:block; margin-top:auto; padding-top:8px; }
+.trialConditions .fine { margin:10px 0 0; }
+.trialFinding { margin:26px 0 12px; border-top:1px solid var(--line); padding-top:24px; }
+.trialFinding p { max-width:88ch; margin:0 0 16px; }
+@media(max-width:940px) {
+  .study .testFlow { grid-template-columns:minmax(0,1fr) 26px minmax(0,2fr) 26px minmax(0,1fr); }
+  .testFlow > div { padding:12px; }
+  .testFlow > span { font-size:20px; }
+}
+@media(max-width:740px) {
+  .study .testFlow,.trialCases { grid-template-columns:minmax(0,1fr); }
+  .testFlow > span { transform:rotate(90deg); justify-self:center; line-height:28px; }
+  .trialStep h3,.trialCases h3 { font-size:16px; }
+  .trialFork .trialStep:first-child { padding-right:9px; }
+  .trialFork .trialStep:last-child { padding-left:9px; }
+  .trialStep svg { height:62px; margin:2px auto; }
+}
+
+main:has(.yamStudy) { padding-top:17px; }
+.yamStudy h1 { font-size:clamp(30px,2.8vw,41px); margin:5px 0; }
+.yamStudy .lead { margin:0 0 15px; }
+.yamActions,.yamRunHeading,.yamTransport,.yamSetup { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 18px; }
+.yamActions .viewBtn,.yamRunHeading .viewBtn { font-size:14px; padding:6px 13px; }
+.yamActions small { font-size:inherit; }
+.yamActions .fine { font-size:13px; max-width:58ch; }
+.yamPicker { margin:10px 0 14px; }
+.yamRunHeading { margin:0 0 10px; }
+.yamRunHeading h2 { font-size:clamp(20px,2vw,28px); margin:0; }
+.yamReplay { display:grid; grid-template-columns:minmax(0,2fr) minmax(295px,1fr); background:white; border:1px solid var(--line); border-radius:15px; overflow:hidden; }
+.yamPrimary { display:flex; flex-direction:column; justify-content:center; background:#172b29; }
+.yamFilm { position:relative; }
+.yamFilm video { display:block; width:100%; aspect-ratio:16/9; background:#1c302d; }
+.yamFilm > span { position:absolute; left:14px; top:12px; padding:4px 11px; pointer-events:none; color:#fff; background:#0f2421cc; font-size:13px; border-radius:5px; }
+.yamTransport { color:#d5e5e2; padding:11px 13px; font-size:14px; font-variant-numeric:tabular-nums; }
+.yamTransport .buttons,.yamAngles { gap:5px; }
+.yamTransport button,.yamAngles button { font-size:13px; padding:5px 10px; }
+.yamTransport button { background:#24403d; color:white; border-color:#48615f; }
+.yamTransport button:is(:hover,:focus-visible) { background:#39625d; }
+.yamTransport .inContact { color:#91eed0; }
+.yamInset { padding:15px; align-self:center; min-width:0; }
+.yamInset video { border-radius:8px; cursor:pointer; }
+.yamAngles { margin:0 0 10px; }
+.yamAngles button[aria-pressed="true"] { color:white; background:var(--green); }
+.yamMeasures { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 8px; }
+.yamMeasures span { color:var(--dim); font-size:13px; }
+.yamMeasures strong { display:block; font-variant-numeric:tabular-nums; color:var(--green); font-size:clamp(18px,1.7vw,25px); }
+.yamInset p,.yamSetup,.yamScope { font-size:14px; line-height:1.46; margin:0; }
+.yamSetup { border-radius:10px; background:#e6f1e9; padding:13px 18px; margin:14px 0 9px; }
+.yamSetup > div:first-child { flex:1 1 355px; }
+.yamScope { max-width:110ch; }
+@media(max-width:845px) {
+  .yamReplay { grid-template-columns:minmax(0,1fr); }
+  .yamInset { padding:13px; }
+  .yamPicker .exampleStrip span { bottom:3px; left:3px; font-size:10px; max-width:calc(100% - 5px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .yamTransport .buttons,.yamAngles { gap:4px; }
+  .yamTransport button,.yamAngles button { padding:4px 8px; }
+  .yamActions .viewBtn,.yamRunHeading .viewBtn { padding:5px 8px; font-size:13px; }
+}
 </style></head><body class="public">
-<header><div class="wrap bar"><div class="brand">BabyView <span>Real2Sim</span></div><nav aria-label="Real2Sim investigation"><a href="#overview">Overview</a><a href="#rooms">BabyView Rooms</a><a href="#blender">Reconstruct Blender</a><a href="#mujoco">Reconstruct MuJoCo</a><a href="#physics">Physics Test</a></nav><a class="backBook" href="../">← Research journal</a></div></header>
+<header><div class="wrap bar"><div class="brand">BabyView <span>Real2Sim</span></div><nav aria-label="Real2Sim investigation"><a href="#overview">Overview</a><a href="#rooms">BabyView Rooms</a><a href="#blender">Reconstruct Blender</a><a href="#mujoco">Reconstruct MuJoCo</a><a href="#physics">Physics Test</a><a href="#yam">YAM robot in MuJoCo</a></nav><a class="backBook" href="../">← Research journal</a></div></header>
 <main class="wrap" id="main"><noscript>Enable JavaScript to read the reconstruction study. BabyView redacted.</noscript></main>
 <footer class="wrap line fine"><span>BabyView footage and derived reconstructions are withheld.</span><a href="../">Research journal ↗</a></footer>
 <script>function checkIcon(kind) {
@@ -1992,25 +2168,31 @@ summary {
     '</svg>'
   );
 }
-function reconstructionSteps() {
-  return `<div class="threeTests">
-  <div><h3>1 · Use every clear angle</h3><p>Supply all distinct frames that passed face and sharpness checks. Use overlapping surfaces to connect the views. Mark any gaps in coverage.</p></div>
-  <div><h3>2 · Build a shared room</h3><p>Fit cameras, walls and supports in one coordinate system. Render several original camera positions to check scale, alignment and occlusion.</p></div>
-  <div><h3>3 · Refine each object</h3><p>Inspect enlarged crops from multiple angles. Adjust shape, material and support contact. Group the parts into one editable asset and compare before and after with identical cameras.</p></div>
-  </div>`;
-}
-
-function runNote() {
-  const note = window.localRunNote;
-  if (!note) return '';
-  const row = (label, text) => {
-    const line = document.createElement('div');
-    const title = document.createElement('strong');
-    title.textContent = label + ' · ';
-    line.append(title, document.createTextNode(text));
-    return line.outerHTML;
-  };
-  return `<aside class="runNote" aria-label="Latest Blender run">${row('Astra', note.usage)}${row('Saved', note.files)}${row('Batching', 'Test a small batch against matched solo runs. Keep batching only if camera fit, object detail and functional parts hold up. Include retries in usage per accepted room.')}</aside>`;
+function stageFlow(kind) {
+  const blender = kind === 'blender';
+  const {start='', end=''} = typeof stagePreviews === 'function' ? stagePreviews(blender) : {};
+  const steps = blender ? [
+    ['Fit the room', 'Astra matches corners across views to estimate cameras, scale and support surfaces.'],
+    ['Build separate objects', 'Astra writes Blender Python to model shapes, materials and poses.'],
+    ['Render and revise', 'Compare renders with the original frames. Correct silhouettes, gaps and misplaced objects.'],
+  ] : [
+    ['Export the scene', 'Python transfers meshes, poses and cameras. Choose one movable object and fix the rest.'],
+    ['Add physics', 'Give the target a collision shape, support, mass, inertia and friction. These values are estimates.'],
+    ['Test contact', 'Let the object settle. Compare a push with a near miss, then reload and replay both trials.'],
+  ];
+  return `<section class="stageFlow" aria-label="${blender?'BabyView to Blender':'Blender to MuJoCo'}">
+    <div class="stageEnd"><div class="k">Input</div>
+      <h2>${blender?'BabyView frames':'Blender scene'}</h2>${start}
+      <p>${blender?'Sharp, overlapping views of the same room, screened for faces.':'Editable geometry, object identities, transforms and camera poses.'}</p>
+    </div>
+    <div class="stageSteps"><div class="k">${blender?'Astra + Blender Python':'Python + MuJoCo'} <span aria-hidden="true">→</span></div>
+      <ol>${steps.map(([title,body])=>`<li><strong>${title}</strong><div>${body}</div></li>`).join('')}</ol>
+    </div>
+    <div class="stageEnd stageOut"><div class="k">Output</div>
+      <h2>${blender?'Editable Blender scene':'MuJoCo simulation'}</h2>${end}
+      <p>${blender?'One Blender file with separate objects, plus the build script and object inventory.':'An MJCF model with meshes, saved physics parameters, test trajectories and replay files.'}</p>
+    </div>
+  </section>`;
 }
 
 function mujocoTabs(examples) {
@@ -2020,186 +2202,7 @@ function mujocoTabs(examples) {
  </div>`;
 }
 
-function contactSummary(report) {
-  if (!report) return '';
-  const missed = report.peak_miss < 0.001 ? '&lt;0.001' : report.peak_miss.toFixed(3);
-  return `<div class="contactSummary">
-    <div><span>Push · mean final displacement</span><strong>${report.mean_push.toFixed(1)} mm</strong></div>
-    <div><span>Near miss · largest excursion</span><strong>${missed} mm</strong></div>
-    <div><span>Matching replays after reload</span><strong>${report.replayed} of ${report.trials}</strong></div>
-  </div>`;
-}
-
-function meanMotion(report) {
-  const [push, miss] = report.curves;
-  const high = Math.max(20, Math.ceil(Math.max(...push, ...miss) / 20) * 20);
-  const y = value => 182 - 154 * value / high;
-  const x = sample => 54 + 714 * sample / push.length;
-  const points = values => values.map((v, i) => `${x(i + 1)},${y(v)}`).join(' ');
-  const curveColors = ['#0f6856', '#ab502d'];
-  return `<section class="panel meanMotion" aria-label="Mean motion across rooms">
-    <div class="line"><h2>How far did the objects move?</h2><span class="fine">Mean of ${report.count} rooms · 20 Hz</span></div>
-    <div class="traceReadings">
-      <span>Push <strong data-readout></strong></span>
-      <span>Near miss <strong data-readout></strong></span>
-    </div>
-    <svg viewBox="0 0 800 220" role="img" aria-label="Mean distance from the settled position in millimeters over three seconds. Displacement increases during the push and stays near zero during the near miss.">
-      ${[0,.25,.5,.75,1].map(t=>`<path d="M54 ${y(high*t)}H768" stroke="#d4e2da"/><text x="40" text-anchor="end" y="${y(high*t)+5}">${high*t}</text>`).join('')}
-      ${[0,1,2,3].map(t=>`<text x="${54+714*t/3}" y="210" text-anchor="middle">${t} s</text>`).join('')}
-      ${report.curves.map((values,i)=>`<polyline points="${points(values)}" fill="none" stroke="${curveColors[i]}" stroke-width="4" stroke-linejoin="round"/>`).join('')}
-      <path data-cursor d="M0 16V190" stroke="#344d49" stroke-width="1.5" stroke-dasharray="4 3"/>
-      ${curveColors.map(c=>`<circle data-point r="6" stroke="white" stroke-width="2" fill="${c}"/>`).join('')}
-    </svg>
-    <div class="motionControls"><button type="button">Play trials</button>
-    <input type="range" min="1" max="${push.length}" value="${push.length}" step="1" aria-label="Trial time">
-    <output></output></div>
-    <p class="fine">The probe follows the same motion twice. Shifting its path sideways prevents contact in the control. Drag the time slider to compare both trials at the same instant.</p>
-  </section>`;
-}
-
-function bindMeanMotion() {
-  const panel = document.querySelector('.meanMotion');
-  if (!panel) return;
-  const slider = panel.querySelector('input');
-  const control = panel.querySelector('button');
-  const cursor = panel.querySelector('[data-cursor]');
-  const traces = [...panel.querySelectorAll('polyline')];
-  const dots = panel.querySelectorAll('[data-point]');
-  const readings = panel.querySelectorAll('[data-readout]');
-  const curves = window.localRunNote.matched.curves;
-  const last = Number(slider.max);
-  const hz = 20;
-  let request = null;
-  function draw() {
-    const index = slider.valueAsNumber - 1;
-    const time = (slider.valueAsNumber / hz).toFixed(2) + ' s';
-    panel.querySelector('output').value = time;
-    slider.setAttribute('aria-valuetext', time);
-    traces.forEach((line, i) => {
-      const pos = line.points.getItem(index);
-      cursor.setAttribute('transform', `translate(${pos.x} 0)`);
-      dots[i].setAttribute('cx', pos.x);
-      dots[i].setAttribute('cy', pos.y);
-      const distance = curves[i][index];
-      readings[i].textContent = (distance < 0.001 ? '<0.001' : distance.toFixed(1)) + ' mm';
-    });
-  }
-  function pause() {
-    if (request !== null) cancelAnimationFrame(request);
-    request = null;
-    control.textContent = 'Play trials';
-  }
-  control.onclick = () => {
-    if (request !== null) return pause();
-    if (slider.valueAsNumber === last) slider.value = slider.min;
-    const first = slider.valueAsNumber;
-    const start = performance.now();
-    control.textContent = 'Pause';
-    function advance(now) {
-      if (!panel.isConnected) return;
-      slider.valueAsNumber = Math.min(last, first + Math.floor((now - start) * hz / 1000));
-      draw();
-      if (slider.valueAsNumber === last) pause();
-      else request = requestAnimationFrame(advance);
-    }
-    advance(start);
-  };
-  slider.oninput = () => { pause(); draw(); };
-  draw();
-}
-
-function validationResults(qa) {
-  if (!qa) return '';
-  const bars = [
-    ['Matches the recorded view', qa.fit, qa.rooms],
-    ['Preserves the Blender scene', qa.transfer, qa.rooms],
-    ['Plausible original contact', qa.contact, qa.rooms],
-    ['Plausible collision shape', qa.proxy, qa.rooms],
-    ['Plausible revised approach', qa.revisedGrade, qa.revised],
-  ];
-  const x = t => 47 + t * 1.47, y = mm => 157 - mm * 2.55;
-  const curve = f => Array.from({length:61},(_,i)=>`${i?'L':'M'}${x(i*5)} ${y(f(i))}`).join(' ');
-  return `<section class="validation">
-    <h2>Do the simulations hold up?</h2>
-    <p>All ${qa.hold} objects stayed supported for five seconds. All ${qa.drop} landed after a 5 cm drop. The original probe paths cleared the surrounding meshes in only <b>${qa.clear} of ${qa.rooms} rooms</b>. Changing the approach cleared both paths in the other ${qa.revised} rooms.</p>
-    <div class="validationPair">
-      <div class="panel"><h3>Stanford Astra · Visual checks</h3>
-        <p class="fine">Rooms with a positive rating from sampled frames</p>
-        ${bars.filter(row=>row[2]).map(([label,n,total])=>`<div class="checkBar"><div class="line"><span>${label}</span><b>${n} / ${total}</b></div>
-          <div class="barSlots" aria-hidden="true">${Array.from({length:total},(_,i)=>`<i class="${i<n?'filled':''}"></i>`).join('')}</div></div>`).join('')}
-      </div>
-      <div class="panel"><h3>Drop test · Mean height above rest</h3>
-        <p class="fine">First contact at ${qa.impact} ms on average · ${qa.warnings} solver warnings</p>
-        <svg class="dropChart" viewBox="0 0 510 200" role="img" aria-label="Height in millimeters across the first 300 milliseconds of a 50 millimeter drop">
-          ${[0,25,50].map(h=>`<path d="M47 ${y(h)}H488" stroke="#c8d6d0"/><text x="38" y="${y(h)+5}" text-anchor="end">${h}</text>`).join('')}
-          ${[0,100,200,300].map(t=>`<text x="${x(t)}" y="188" text-anchor="middle">${t}</text>`).join('')}
-          <path d="M${x(qa.impact)} 20V166" stroke="#ab502d" stroke-width="2" stroke-dasharray="5 4"/>
-          <text x="${x(qa.impact)+8}" y="53" fill="#a74e2c">Contact</text>
-          <path d="${curve(i=>qa.dropMean[i])}" stroke="#0f6856" fill="none" stroke-width="3.5" stroke-linejoin="round"/>
-        </svg>
-        <p class="fine">Height in mm · elapsed time in ms. The sample interval is 5 ms.</p>
-      </div>
-    </div>
-    <p><b>What still needs work.</b> Astra flagged ${qa.rooms-qa.proxy} collision shapes. The probe clearance check tests a sphere against the surrounding mesh surfaces. Other room objects still have no simulated contact response, so the tests cannot establish that a robot could execute the same motions.</p>
-  </section>`;
-}
-
-function massSensitivity({sensitivity: s, count}) {
-  if (!s) return '';
-  const bars = (label, values, caption) => {
-    const maximum = Math.max(...values);
-    return `<div class="panel"><h3>${label}</h3><p class="fine">${caption}</p>
-      ${values.map((mm, i) => `<div class="responseRow">
-        <b>${[0.5, 1, 2][i]}×</b><span aria-hidden="true"><i style="width:${100 * mm / maximum}%"></i></span>
-        <span>${mm.toFixed(mm < 0.01 ? 3 : 2)} mm</span></div>`).join('')}</div>`;
-  };
-  return `<section class="validation sensitivity">
-    <h2>Does the push test detect a change in mass?</h2>
-    <p>We scaled each target’s mass and inertia together, keeping the contact shape fixed. A probe moving along a prescribed path gave the same displacement at all three settings. With a fixed force, the heaviest version moved less than the lightest in ${s.lower_motion_when_heavier} of ${count} rooms.</p>
-    <div class="validationPair">
-      ${bars('Prescribed push', s.mean_probe_mm, 'Mean final displacement · cleared paths')}
-      ${bars('Fixed force', s.force_median_mm, 'Median forward travel after 50 ms')}
-    </div>
-    <p class="fine">Rows show multiples of the nominal mass and inertia. Each chart has its own scale. The horizontal force acts at the center of mass and equals the object’s nominal weight at all three settings. These simulations test sensitivity. The actual masses remain unknown.</p>
-    <h3>Why separate collision geometry from mass?</h3>
-    <p>Doubling the collision grid resolution from 20 to 40 cells along the longest axis made ${s.mass_decreased} of ${count} objects lighter. The median mass fell by ${s.mass_drop_percent.toFixed(1)}% and the median sum of principal moments fell by ${s.median_inertia_trace_drop_percent.toFixed(1)}%. Finer boxes cover a thinner layer of the same surface.</p>
-    <p><b>Fix tested on ${s.locked} of ${count} objects.</b> Writing the original mass, center of mass and inertia directly into the body preserved all three after we rebuilt the collision shapes. Next, estimate these values from material and construction, then test nearby surfaces and moving objects together.</p>
-  </section>`;
-}
-
-function matchedSummary(stats) {
-  return `<p><b>How we chose the targets.</b> The first candidate settled in ${stats.first} of ${stats.count} rooms. We rejected ${stats.rejected} unstable candidates before testing contact. The results describe the stable choices.</p>
-  <p>Each target is a free rigid body on a rectangular approximation of its reconstructed support. Other objects stay fixed and provide visual context. The probe follows a prescribed path. Density and friction are uncalibrated test settings.</p>${massSensitivity(stats)}`;
-}
-
-function simulationExamples() {
-  const matched = window.localRunNote?.matched;
-  if (matched) return mujocoTabs(true) + `<section class="study simulationExamples">
-    <div class="k">Example Outputs · Blender → MuJoCo</div>
-    <h1>Five BabyView rooms in MuJoCo</h1>
-    <p class="lead">We tested one object per room. All five moved when pushed and stayed still within 0.001 mm in the near miss. A separate check caught two probe paths that passed through the scenery.</p>
-    <div id="localRoomAccess"></div>
-    ${validationResults(matched.qa)}
-    <h2>Original push and near-miss trials</h2>
-    ${contactSummary(matched)}
-    ${meanMotion(matched)}
-    <aside class="roomAccess"><h3>Room videos and replay files</h3>
-      <p>Open the current offline report on approved storage and choose <b>Reconstruct MuJoCo → Example Outputs</b>. The room numbers match the Blender examples.</p>
-      <p class="fine">Each room includes its four inputs, matching Blender and MuJoCo views, a moving camera and synchronized push and near-miss clips. The five simulation packages total ${matched.total_mb.toFixed(2)} MB.</p></aside>
-    ${matchedSummary(matched)}
-    <a href="#mujoco">See the method and planned extensions →</a>
-  </section>`;
-  const summary = window.localRunNote?.physics;
-  if (summary) return mujocoTabs(true) + `<section class="study simulationExamples">
-    <div class="k">MuJoCo · First room · Fixed parameters</div>
-    <h1>Did the objects move only on contact?</h1>
-    <p class="lead">We transferred one Blender room and tested two movable objects. The probe made contact on both pushes and stayed clear on both near misses.</p>
-    ${contactSummary(summary)}
-    <p>Each object rests on its own flat support. The rest of the room is visual context. These tests check contact and replay with assumed parameter values. They cannot establish the true mass or friction of either object.</p>
-    <aside class="runNote"><strong>Offline room review</strong> · Open the current offline report on approved storage and choose Reconstruct MuJoCo → Example Outputs for the three matched camera views, two synchronized comparisons and the simulation download. Room media stay offline.</aside>
-    <div id="deskPreview"></div>
-    <a class="btn" href="#physics">Inspect the separate public desk test →</a>
-  </section>`;
+function redactedExamples() {
   return mujocoTabs(true) + `<section class="study simulationExamples">
     <div class="k">Reconstruct MuJoCo · Example Outputs</div>
     <h1>From a reconstructed room to a contact test</h1>
@@ -2216,11 +2219,12 @@ function simulationExamples() {
 function plannedMuJoCo() {
   return mujocoTabs(false) + `<section class="planned worldPlan">
   <div class="k">Reconstruct MuJoCo · Overview</div>
-  <h1>One Blender scene, many physical worlds</h1>
-  <p class="lead">A camera can show the shape of an opaque bottle without revealing how much water it holds. Reconstruct the bottle once. Let its contents vary between worlds and stay consistent as the agent learns.</p>
-  <p><b>Current pilot</b> · Transfer the five original multi-view Blender scenes, let one object settle in each room and compare a push with a near miss. The simulation uses fixed test parameters. Sampling different worlds and testing with YAM are next steps.</p>
+  <h1>How does a Blender scene become a simulation?</h1>
+  ${stageFlow('mujoco')}
+  <p><b>Current pilot</b> · We let one object settle in each reconstructed room and compare a push with a near miss. The <a href="#yam">YAM pilot</a> tests how the arm interacts with objects under fixed physics settings. Sampling different physical worlds is a next step.</p>
   <a class="btn" href="#mujoco-examples">Example Outputs →</a>
-  <h2>Plan for generating worlds</h2>
+  <h2>Next step · One Blender scene, many physical worlds</h2>
+  <p class="lead">A camera can show the shape of an opaque bottle without revealing how much water it holds. Reconstruct the bottle once. Let its contents vary between worlds and stay consistent as the agent learns.</p>
   <div class="worldFlow" aria-label="Two stages from video to simulation">
     <section><div class="k">01 · Video → Blender</div><h2>Reconstruct once</h2>
     <p>Astra uses all screened views to build one coherent room. Save the scene and an object inventory with stable IDs, materials, functional parts and evidence.</p>
@@ -2291,8 +2295,7 @@ function stageArrow(label) {
   return `<div class="handoff"><svg aria-hidden="true" viewBox="0 0 24 32" width="23" height="31" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 0v28m-7-7 7 7 7-7"/></svg><span>${label}</span></div>`;
 }
 
-function mujocoStrip() {
-  const report = window.localRunNote?.matched;
+function simulationStrip(report) {
   const steps = [
     ['transfer', 'Transfer the scene', 'Export the Blender meshes and cameras to MuJoCo. Give one object a collision shape and a support.'],
     ['gravity', 'Check stability', 'Let gravity act for 1.5 seconds. If the object tips or slides, try another candidate.'],
@@ -2319,11 +2322,140 @@ function blenderTabs(examples) {
 }
 
 function parentTab(page) {
+  if (page.startsWith('yam-')) return 'yam';
   if (page === 'examples') return 'blender';
   if (page === 'mujoco-examples') return 'mujoco';
   return page;
 }
 
+// A schematic of the intervention and its control, with no study assets.
+function testDrawing(kind) {
+  const surface = '<path fill="#c9d9d1" d="M22 58h156v7H22z"/><path d="M22 58h156" stroke="#42645c" stroke-width="2"/>';
+  const block = (x,ghost=false) => `<rect x="${x}" y="32" width="36" height="25" rx="4" fill="${ghost?'none':'#abd8c7'}" stroke="#126855" stroke-width="2" ${ghost?'stroke-dasharray="4 4"':''}/>`;
+  const arrow = (x,y,w) => `<g transform="translate(${x} ${y})" stroke="#aa4b26" fill="none" stroke-width="3" stroke-linecap="round"><path d="M0 0h${w}m-7-6 7 6-7 6"/></g>`;
+  let art;
+  if (kind==='reset') {
+    art = surface+block(82)+'<path stroke="#aa4b26" stroke-width="3" d="M100 5v19l-6-6m6 6 6-6" fill="none"/><path d="M68 68h64" stroke="#aec5b9" stroke-width="2"/>';
+  } else if (kind==='coast') {
+    art = surface+block(40)+arrow(86,44,69);
+  } else if (kind==='tilt') {
+    art = `<path d="M28 18h136" stroke="#adc1b6" stroke-dasharray="4 4"/><g transform="translate(27 18) rotate(20) translate(-22 -58)">${surface}${block(56)}${arrow(103,44,46)}</g><text x="130" y="34" fill="#8f4022" font-size="14">20°</text>`;
+  } else if (kind==='measure') {
+    art = surface+block(33,true)+block(127)+arrow(76,44,42)+'<path d="M51 20h94m-94-5v10m94-10v10M98 16v8" stroke="#42645c" stroke-width="2"/>';
+  } else {
+    const y = kind==='miss'?14:51;
+    art = `<rect x="106" y="33" width="58" height="36" rx="18" fill="#dce8e3" stroke="#34584f" stroke-width="2"/><path d="M127 34v34m0-17h-20" stroke="#34584f" stroke-width="1.5"/><circle cx="30" cy="${y}" r="10" fill="#0f6856"/><path d="M46 ${y}h128" stroke="#0f6856" stroke-dasharray="5 4" stroke-width="2"/>${arrow(48,y,45)}`;
+  }
+  return `<svg viewBox="0 0 200 84" aria-hidden="true">${art}</svg>`;
+}
+
+function testFlow(setup, trials, measure) {
+  const step = ([kind,title,text]) => `<div class="trialStep">${testDrawing(kind)}<h3>${title}</h3><p>${text}</p></div>`;
+  return `<section class="testFlow" aria-label="Test procedure">
+    <div><div class="k">01 · Setup</div>${step(['reset',...setup])}</div>
+    <span aria-hidden="true">→</span>
+    <div class="trialFork"><div class="k">02 · Run both trials</div><div>${trials.map(step).join('')}</div></div>
+    <span aria-hidden="true">→</span>
+    <div><div class="k">03 · Measure</div>${step(['measure',...measure])}</div>
+  </section>`;
+}
+
+function deskProcedure() {
+  return testFlow(['Reset the desk','Start both runs with the mouse in the same pose. Use the same probe speed.'],
+    [['push','Direct push','Move the probe through the mouse’s starting position.'],
+     ['miss','Near miss','Shift the path 10.6 cm sideways so the probe misses.']],
+    ['Check displacement','Expect over 10 mm of travel on contact and under 2 mm in the control. Check nearby objects too.']);
+}
+
+function physicsNotes() {
+  const tests = [
+    ['Surface friction', [
+      ['Tilt and coast', 'Increase the incline until the object slips, then measure how far it coasts after a known release speed. Estimate friction from one test and predict the other.'],
+      ['Surface swap', 'Repeat on wood, tile and carpet. Inspect the effective friction at the contact before interpreting a difference in travel.'],
+      ['Pull the support', 'Accelerate a tray beneath a resting object. At what acceleration does the object start sliding relative to the tray?'],
+    ]],
+    ['Mass and balance', [
+      ['Slide or topple?', 'Increase horizontal force near the base, halfway up and near the rim. Predict whether the object slides or rotates about an edge first.'],
+      ['Empty or full?', 'Keep the outer shape fixed and change the contents. Measure lift force and motion under the same short force pulse.'],
+      ['Heavy top or heavy bottom?', 'Move a hidden weight vertically while holding total mass fixed. Compare the tilt angle at which the object overturns.'],
+    ]],
+    ['Impact and rotation', [
+      ['Drop and bounce', 'Release from several heights. Measure first rebound height and settling time. Reserve one height for prediction.'],
+      ['Spin and roll', 'Apply the same angular impulse and measure initial rotation and coast-down time. Separate inertia from resistance to motion.'],
+      ['Domino chain', 'Vary the spacing between identical blocks. Predict how many will fall and when the motion will stop.'],
+    ]],
+    ['Contact geometry and grasping', [
+      ['Stacking', 'Shift the top block toward an edge. Compare the first unstable placement with the predicted support boundary.'],
+      ['Containment', 'Lower a block into a cup, then tilt the cup. Check that it enters the opening, rests on the base and exits over the rim.'],
+      ['Grip and slip', 'Lift a known load with YAM. Reduce grip force until it slips. Repeat with a different payload or fingertip material.'],
+    ]],
+  ];
+  return `<section class="study testNotes" id="physicsNotes">
+    <div class="k">Research notes · Validation plan</div>
+    <h2>How do we know the materials make sense?</h2>
+    <p class="lead">Change one property at a time. Predict what should change in a second experiment before looking at its outcome.</p>
+    <div class="testGroups">${tests.map(([heading,rows],i)=>`<details ${i<2?'open':''}><summary>${heading}</summary>
+      <dl>${rows.map(([title,description])=>`<dt>${title}</dt><dd>${description}</dd>`).join('')}</dl></details>`).join('')}</div>
+    <h3>Three ways to check a prediction</h3>
+    <div class="threeTests"><div><h3>1 · Mechanics</h3><p>Compare motion with an idealized calculation. Inspect the largest errors and repeat at a smaller time step.</p></div>
+    <div><h3>2 · Measurements</h3><p>Weigh real objects and film them on two surfaces. Fit one condition, then predict an unseen angle, speed or object. Keep estimated and measured values separate.</p></div>
+    <div><h3>3 · Behavior</h3><p>Give an agent identical-looking containers with different hidden weights. Does it learn to probe them and remember which is heavy after a reset?</p></div></div>
+    <aside class="roomAccess"><div class="line"><strong>Next experiment · Can a robot use what it learns?</strong><a class="btn" href="#yam">YAM robot in MuJoCo →</a></div>
+    <p>Sample a container’s contents once per world. Compare a direct grasp with a short probe followed by a grasp. Score lift success and the number of actions needed.</p></aside>
+  </section>`;
+}
+
+function yamPage(preview = '') {
+  return `<section class="study yamStudy">
+    <div class="k">Embodied interaction · MuJoCo</div>
+    <h1>YAM robot in MuJoCo</h1>
+    <p class="lead">Where can YAM reach from a raised platform, and what happens when its fingers touch an object?</p>
+    <div id="yamStation">${preview}</div>
+    <article class="yamProtocol"><h2>How we place the arm</h2>
+      <p>The mount is an addition to the reconstructed room. A low riser on a support represents a child sitting on a stool, chair or at a table. A raised, externally supported tray represents a caregiver carrying the child to a new position, for example to reach a shelf. We model the change in reach. We do not simulate a child or caregiver.</p>
+      <ol class="yamSteps">
+        <li><strong>Position</strong><p>Move the base and set its height between trials. Lock it in place before the arm moves.</p></li>
+        <li><strong>Reach</strong><p>Solve for joint angles that bring the fingertips to the target. Joint actuators follow the planned motion.</p></li>
+        <li><strong>Interact</strong><p>Push on the near side, reach over an edge and pull back, or close both fingers around a narrow feature.</p></li>
+        <li><strong>Check</strong><p>Replay the same setup with a near miss. Measure finger contact and how far the object moves or rises.</p></li>
+      </ol>
+    </article>
+    <article><div class="k">Next experiment · Policy comparison</div><h2>Can Astra choose a better grasp?</h2>
+      <p>Give Astra a calibrated view, a target and a numbered set of candidate grasps. Astra chooses an approach, a contact point and a gripper orientation. A local controller checks reachability, plans a collision-free path and executes the motion.</p>
+      <ol class="yamSteps">${[
+        ['Reach','Move above the object and align the fingers.'],
+        ['Grasp','Approach slowly and close until both fingers make contact.'],
+        ['Lift','Raise the object 5 cm and hold it for 2 seconds.'],
+        ['Place','Lower it onto the support, release and withdraw.'],
+      ].map(([name,desc])=>`<li><strong>${name}</strong><p>${desc}</p></li>`).join('')}</ol>
+    </article>
+    <article><h2>Which policy works best?</h2>
+      <p>Use the same target, starting pose, physical parameters and action budget for every policy. Reset the scene between trials and keep failed attempts in the denominator.</p>
+      <div class="threeTests">
+        <div><h3>Scripted baseline</h3><p>Choose the highest reachable top-down grasp near the object’s center. Use a fixed approach and closing speed.</p></div>
+        <div><h3>Astra · One plan</h3><p>Let Astra rank the same candidates using the visible shape and nearby obstacles. Run the chosen grasp with the same controller.</p></div>
+        <div><h3>Astra · With feedback</h3><p>After a miss or slip, show the resulting view and contact summary. Allow one revised plan. Compare with a scripted retry under the same two-attempt limit.</p></div>
+      </div>
+      <h3>Score each step separately</h3>
+      <p>Record approach error, contact on both fingers, object lift height, slip during the hold, placement error and unintended contacts. Report first-attempt success separately from success after a retry.</p>
+      <p class="fine">A successful lift must hold the object at least 5 cm above its starting height for 2 seconds. Count brief pinches and failed lifts separately.</p>
+      <div class="buttons"><a href="#mujoco-examples">Review the scenes →</a><a href="#physics">Physics Test →</a></div>
+    </article>
+  </section>`;
+}
+
+// Keep the active destination visible on narrow screens and on deep links.
+function revealCurrentTab() {
+  const nav = document.querySelector('header nav');
+  const active = nav?.querySelector('a.on');
+  if (!active) return;
+  nav.querySelectorAll('a').forEach(a => a === active ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  if (nav.scrollWidth <= nav.clientWidth) return;
+  const link = active.getBoundingClientRect(), bounds = nav.getBoundingClientRect();
+  if (link.left < bounds.left || link.right > bounds.right) nav.scrollLeft += link.left - bounds.left - (bounds.width - link.width)/2;
+}
+window.addEventListener('hashchange', () => requestAnimationFrame(revealCurrentTab));
+window.addEventListener('load', revealCurrentTab);
 'use strict';
 // Public pages use method descriptions and the independent public physics test only.
 const main = document.getElementById('main');
@@ -2353,17 +2485,16 @@ function overview() {
  <p class="storyLead">Astra estimates camera poses and relative sizes, writes Blender Python, then checks its work against the input views.</p>
  <div id="story">${stages.map(([label, title, body]) => `<div class="storyStep"><span class="storyVisual">${redacted}</span><span class="storyLabel">${label}</span><strong>${title}</strong><span class="storyBody">${body}</span></div>`).join('')}</div>
  <div class="loopLine"><span><b>Render, compare, revise.</b> Keep each checkpoint so an edit that makes the match worse can be reversed.</span><a href="#examples">Inspect the evaluation protocol →</a></div></section>
- ${mujocoStrip()}
+ ${simulationStrip()}
  <figcaption>Public version · BabyView imagery and derived models are withheld.</figcaption></figure>
- ${runNote()}
- <article><h2>What would establish a good reconstruction?</h2><div class="threeTests"><div><h3>Room geometry</h3><p>Look for consistent wall corners, floor boundaries and support surfaces from more than one camera.</p></div><div><h3>Object shape</h3><p>Look at the side and back of a mesh. Can it explain occlusion, depth and contact with the surface below?</p></div><div><h3>Physical interaction</h3><p>Compare motion during a direct push with an otherwise identical near miss.</p><a href="#mujoco-examples">See the MuJoCo results →</a></div></div></article>`;
+ <article><h2>What would establish a good reconstruction?</h2><div class="threeTests"><div><h3>Room geometry</h3><p>Look for consistent wall corners, floor boundaries and support surfaces from more than one camera.</p></div><div><h3>Object shape</h3><p>Look at the side and back of a mesh. Can it explain occlusion, depth and contact with the surface below?</p></div><div><h3>Physical interaction</h3><p>Compare motion during a direct push with an otherwise identical near miss.</p><a href="#mujoco-examples">See the contact test →</a></div></div></article>`;
 }
 function rooms() {
   return `<section class="study"><div class="k">Selection · Screened RGB</div><h1>BabyView Rooms</h1>
  <p class="lead">We look for frames that overlap enough to establish a shared room layout while revealing new surfaces. We exclude visible or possible faces and prefer sharp images with clear edges.</p>
  <div class="privateSlot">${redacted}</div>
  <article><h2>How we select a sequence</h2>
- <p>Keep every distinct view that passes screening. Preserve the order of the frames so the model can track surfaces across changes in viewpoint. Even a small turn can reveal the far side of an object.</p>
+ <p>Start with a sharp frame. Match features across the clip and keep overlapping views that reveal new parts of the room. Review unmatched frames separately because they may show angles the matching procedure missed.</p>
  <p>Overlapping image footprints are a useful screening measure. They cannot prove that the room is complete. Even frames with no visible faces remain restricted.</p><a class="btn" href="#blender">Reconstruct Blender →</a></article></section>`;
 }
 function method() {
@@ -2371,7 +2502,7 @@ function method() {
     blenderTabs(false) +
     `<section class="study"><div class="k">Direct reconstruction · RGB to Blender</div>
  <h1>How does Astra build a room?</h1><p class="lead">Astra estimates the camera and room layout, writes Blender Python to build separate 3D objects, then renders the scene and revises it against the input frames.</p>
- ${reconstructionSteps()}
+ ${stageFlow('blender')}
  <article><h2>What changed during the object pass?</h2><p>Compare the same input with the room model and the revised asset from a fixed camera. Repeat from other recorded angles to check whether changing the silhouette improved the fit consistently.</p>
  <div class="pair triple">${proof(true, 'Reference view')}${proof(false, 'Room pass')}${proof(false, 'Object pass')}</div>
  <p>We use all available evidence for reconstruction. Hidden surfaces remain estimates, and an orbit can reveal gaps even when the recorded views look convincing.</p><a class="btn" href="#examples">Example Outputs →</a></article></section>`
@@ -2389,10 +2520,24 @@ function examples() {
  <article><div class="two"><div><h3>Compare matched views</h3><p>Measure edge agreement and average color error. Texture, lighting and shadows can affect both. Neither score establishes physical accuracy.</p></div><div><h3>Inspect new angles</h3><p>Hide walls temporarily to see whether the objects are solid. Surfaces outside the original field of view are estimates, and some of the room may be left open.</p></div></div></article></section>`
   );
 }
+function publicYam() {
+  const actions = [
+    ['Push', 'Press the near side and measure travel away from the arm.'],
+    ['Pull', 'Reach over an edge and draw the object toward the arm.'],
+    ['Grab attempt', 'Close the fingers on a narrow feature and measure how long the object stays lifted.'],
+  ];
+  return yamPage(`<section class="publicViews" aria-label="YAM interaction tests">
+    ${actions.map(([name,description])=>`<figure class="proof generated">
+      <div class="proofhead"><div class="k">MuJoCo replay</div><h3>${name}</h3></div>
+      <div class="blank">${redacted}</div><figcaption>${description}</figcaption>
+    </figure>`).join('')}
+  </section>`);
+}
 function physics() {
   return `<section class="study physicsStudy"><div class="k">Physics Test · Public tabletop benchmark · MuJoCo</div>
  <h1>Does an object move only when touched?</h1>
  <p class="lead">We reconstructed a desk from a <a href="https://github.com/anhao-zhang/gpt6-blender-reconstruction">public reference image</a>. A simulated probe pushes a computer mouse. In the control trial, the same motion is shifted sideways by 10.6 cm.</p>
+${deskProcedure()}
  <div class="panel pad"><h3>Final mouse displacement</h3>
  ${[
    ['Direct push', 50.222],
@@ -2405,10 +2550,13 @@ function physics() {
    .join('')}
  <div class="line fine"><span>0 mm</span><span>30 mm</span><span>60 mm</span></div></div>
  <article><h2>What does the test establish?</h2><p>In this simulation, the mouse moved about five centimeters when touched and stayed almost still during the near miss. Other objects moved less than 0.03 mm in either trial.</p>
- <p>The five movable assemblies use simplified collisions and estimated masses and friction. This test checks the behavior of one public benchmark. Object physics in reconstructed BabyView rooms remains an open question.</p><a href="#mujoco">See the MuJoCo plan →</a></article></section>`;
+ <p>The five movable assemblies use simplified collisions and estimated masses and friction. This test checks the behavior of one public benchmark. Object physics in reconstructed BabyView rooms remains an open question.</p><a href="#mujoco">See the MuJoCo plan →</a></article></section>` + physicsNotes();
 }
 function show() {
-  const h = location.hash.slice(1);
+  const route = location.hash.slice(1);
+  const h = route.startsWith('yam-') ? 'yam'
+    : route.startsWith('mujoco-room-') || route==='mujoco-refinement' ? 'mujoco-examples'
+    : route==='refined' ? 'examples' : route;
   const section =
     h === 'examples' || h.startsWith('example-')
       ? 'examples'
@@ -2417,13 +2565,12 @@ function show() {
         : ['single', 'multi', 'quality', 'astra'].includes(h)
           ? 'blender'
           : h;
-  const pages = { overview, rooms, blender: method, examples, mujoco: plannedMuJoCo, 'mujoco-examples': simulationExamples, physics };
+  const pages = { overview, rooms, blender: method, examples, mujoco: plannedMuJoCo, 'mujoco-examples': redactedExamples, physics, yam: publicYam };
   const page = Object.hasOwn(pages, section) ? section : 'overview';
   document
     .querySelectorAll('header nav a')
     .forEach((a) => a.classList.toggle('on', a.hash === '#' + parentTab(page)));
   main.innerHTML = pages[page]();
-  bindMeanMotion();
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', show);
