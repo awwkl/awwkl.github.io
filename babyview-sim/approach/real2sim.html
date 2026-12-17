@@ -392,9 +392,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#from-a-recording-to-a-scene" id="toc-from-a-recording-to-a-scene" class="nav-link active" data-scroll-target="#from-a-recording-to-a-scene"><span class="header-section-number">3.1</span> From a recording to a scene</a></li>
-  <li><a href="#put-yam-in-the-scene" id="toc-put-yam-in-the-scene" class="nav-link" data-scroll-target="#put-yam-in-the-scene"><span class="header-section-number">3.2</span> Put YAM in the scene</a></li>
-  <li><a href="#check-the-reconstruction" id="toc-check-the-reconstruction" class="nav-link" data-scroll-target="#check-the-reconstruction"><span class="header-section-number">3.3</span> Check the reconstruction</a></li>
+  <li><a href="#reconstruct-the-scene-once" id="toc-reconstruct-the-scene-once" class="nav-link active" data-scroll-target="#reconstruct-the-scene-once"><span class="header-section-number">3.1</span> Reconstruct the scene once</a></li>
+  <li><a href="#generate-many-physical-worlds" id="toc-generate-many-physical-worlds" class="nav-link" data-scroll-target="#generate-many-physical-worlds"><span class="header-section-number">3.2</span> Generate many physical worlds</a></li>
+  <li><a href="#first-test-with-yam" id="toc-first-test-with-yam" class="nav-link" data-scroll-target="#first-test-with-yam"><span class="header-section-number">3.3</span> First test with YAM</a></li>
   </ul>
 </nav>
     </div>
@@ -420,25 +420,21 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Can we turn a short BabyView recording into a scene where YAM can try a different action?</strong> Start with a few movable toys on a single surface in MuJoCo. A useful first scene lets the robot reproduce an observed interaction and explore alternatives.</p>
-<section id="from-a-recording-to-a-scene" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="from-a-recording-to-a-scene"><span class="header-section-number">3.1</span> From a recording to a scene</h2>
-<p>We propose an agent that builds a scene, inspects the simulation, and revises it. The reconstruction method is still open.</p>
-<ol type="1">
-<li><strong>Select a play area.</strong> Find clear views of the toys at rest. Set aside a later interaction for validation. Use the <a href="../notes/babyview-audit.html">clip audit</a> to check visibility, camera motion, and coverage.</li>
-<li><strong>Build the scene.</strong> Estimate the support surface, object sizes, and relative poses. Retrieve or generate separate assets for movable toys. Record which properties we observed and which we assumed, especially scale, mass, and friction.</li>
-<li><strong>Check and revise.</strong> Load the scene in MuJoCo. Render it from the estimated camera poses, compare object positions with the recording, and let the scene settle under gravity. Correct floating, overlapping, or unstable objects.</li>
-</ol>
+<p><strong>Can experience in a small set of reconstructed homes teach a robot physical skills that transfer to new environments?</strong> We want to vary the physics a developing agent encounters while holding the rooms and objects it sees constant. The same environments will support both intrinsic exploration and learning guided by children’s interactions.</p>
+<section id="reconstruct-the-scene-once" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="reconstruct-the-scene-once"><span class="header-section-number">3.1</span> Reconstruct the scene once</h2>
+<p><strong>Video → Blender.</strong> Give Astra every distinct, sharp view that passes screening. Use the <a href="../notes/babyview-audit.html">clip audit</a> to check coverage. Build one coherent estimate of the room, then refine individual objects against several camera views. Preserve functional geometry such as the inside of a cup, a removable lid or the gap around a drawer.</p>
+<p>Give each object a stable ID and record its material, construction, parts, supports and likely mobility. A stationary object might still be loose. Distinguish observed motion from a prediction based on its shape or attachments.</p>
 </section>
-<section id="put-yam-in-the-scene" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="put-yam-in-the-scene"><span class="header-section-number">3.2</span> Put YAM in the scene</h2>
-<p>Use the existing YAM MuJoCo setup in CCWM as the starting point. Position the robot relative to the reconstructed surface so its gripper can reach the toys. Keep their relative layout and scale fixed where possible. Record any changes needed for reachability.</p>
-<p>The first check can use a synthetic block scene. Save the starting state and replay one push and one near miss. The gripper should move a block through contact, and the block should remain still when the gripper misses.</p>
+<section id="generate-many-physical-worlds" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="generate-many-physical-worlds"><span class="header-section-number">3.2</span> Generate many physical worlds</h2>
+<p><strong>Blender → MuJoCo.</strong> An opaque bottle may be empty or full. The same visible shape is compatible with different masses, centers of mass and inertias. We plan to use Python to sample the hidden state and derive these properties together. The Blender geometry and appearance stay fixed.</p>
+<p>By default, sample each world once. The agent should encounter the same bottle across repeated pushes, resets and revisits. Comparing this with episode-level randomization lets us ask whether curiosity rewards learning persistent properties or responding to artificial unpredictability.</p>
 </section>
-<section id="check-the-reconstruction" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="check-the-reconstruction"><span class="header-section-number">3.3</span> Check the reconstruction</h2>
-<p>Return to the held-out interaction. Ask YAM to push from a comparable point and direction. Let MuJoCo determine the outcome. Check which objects move, in what order, and in which direction. Vary uncertain physics parameters to see which conclusions hold.</p>
-<p>The output for both policy studies is a resettable YAM scene with a common controller, camera configuration, and record of each object’s initial state. See the <a href="../notes/pipeline-stages.html">full pipeline</a>, <a href="../notes/simfoundry.html#public-sample">public SimFoundry test</a>, and <a href="../notes/fidelity-and-challenges.html#fidelity-test">fidelity study</a>.</p>
+<section id="first-test-with-yam" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="first-test-with-yam"><span class="header-section-number">3.3</span> First test with YAM</h2>
+<p>Start with one stable nominal scene, a reachable object and a support surface. Use the existing YAM controller in CCWM. Check that a push moves the object and a near miss leaves it at rest. Record any changes needed for reachability. Then vary the seed, replay saved worlds and measure which outcomes change.</p>
+<p>See the <a href="../notes/pipeline-stages.html#world-generation">physical world generation plan</a>, <a href="../notes/simfoundry.html#public-sample">public SimFoundry test</a> and <a href="../notes/fidelity-and-challenges.html#fidelity-test">fidelity study</a>.</p>
 
 
 </section>

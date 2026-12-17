@@ -781,6 +781,7 @@ thead {
   margin: 0;
 }
 .threeTests,
+.simSteps,
 #selection-goals {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -795,6 +796,12 @@ thead {
   min-height: 42px;
   font-size: 13px;
   font-weight: 600;
+}
+.simStrip {
+  padding: 16px 20px 13px;
+  border: 1px solid #b6d2c5;
+  background: #f1f6f2;
+  border-radius: 16px;
 }
 .buildStrip {
   padding: 18px 20px 13px;
@@ -1033,6 +1040,7 @@ thead {
   .storyStep strong {
     font-size: 15px;
   }
+  .simStrip,
   .buildStrip {
     padding: 14px;
   }
@@ -1045,6 +1053,7 @@ thead {
 }
 @media (max-width: 820px) {
   .threeTests,
+  .simSteps,
   #selection-goals,
   #story {
     grid-template-columns: 1fr;
@@ -1091,6 +1100,7 @@ thead {
     line-height: 19px;
     font-size: 17px;
   }
+  .simStrip,
   .buildStrip {
     padding: 12px;
   }
@@ -1780,12 +1790,196 @@ summary {
   font-size: 12px;
   margin: 6px 0 10px;
 }
+
+/* The physics plan is shared by the data-free and offline viewers. */
+.runNote {
+  border-left: 3px solid var(--green);
+  padding: 2px 14px;
+  margin: 14px 0 20px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted, #51655e);
+}
+.runNote strong { color: var(--ink); }
+.worldPlan p, .worldPlan li { max-width: 78ch; }
+.worldPlan article { margin-top: 32px; }
+.worldPlan article p, .worldPlan li { line-height: 1.62; }
+.worldPlan details { border-top: 1px solid var(--line); padding: 14px 0; margin: 0; }
+.worldPlan summary { font-size: 17px; font-weight: 650; }
+.worldPlan details p { margin: 12px 0 0; }
+.worldFlow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin: 25px 0 15px;
+}
+.worldFlow section, .worldExample {
+  padding: clamp(16px, 2.3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+.worldFlow section { height: 100%; font-size: 15px; }
+.worldFlow section:last-child { background: #eaf6ef; }
+.worldFlow > span { color: var(--green); font-size: 28px; }
+.worldFlow h2, .worldExample h2 { margin: 8px 0 12px; }
+.worldRows {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  text-align: center;
+  align-items: center;
+  margin: 20px 0;
+  font-size: 15px;
+}
+.worldRows b { text-align: left; margin-right: 6px; }
+.worldRows span:not(:first-child) {
+  padding: 10px 2px;
+  color: #145640;
+  background: #def1e7;
+  border-radius: 5px;
+}
+.worldRows span:nth-last-child(-n+3) { color: #704024; background: #f9e9d6; }
+.worldExample p:last-child { margin-bottom: 0; }
+@media (max-width: 700px) {
+  .worldFlow { grid-template-columns: 1fr; gap: 6px; }
+  .worldFlow > span { justify-self: center; transform: rotate(90deg); line-height: 1; }
+  .worldRows { font-size: 12px; gap: 3px; }
+  .worldRows small { font-size: 11px; }
+  .worldRows span:not(:first-child) { display: grid; align-items: center; height: 100%; }
+}
+.contactSummary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.contactSummary > div {
+  padding: 15px 20px;
+  background: white;
+  color: var(--dim);
+  font-size: 14px;
+}
+.contactSummary strong {
+  display: block;
+  color: var(--green);
+  font-size: clamp(22px, 2.25vw, 31px);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.simulationExamples code { overflow-wrap: anywhere; }
+.simulationExamples .pair { margin: 20px 0; }
+.simulationExamples .blank { min-height: 130px; aspect-ratio: 3 / 1; }
+.simulationExamples article { margin-top: 28px; }
+.meanMotion h2, .roomAccess h3 { margin: 0; }
+.meanMotion .fine, .roomAccess p { margin: 7px 0 0; }
+.meanMotion svg { width: 100%; height: auto; max-height: 310px; }
+.meanMotion svg text { font-size: 15px; fill: var(--dim); }
+.traceReadings, .motionControls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.traceReadings { flex-wrap: wrap; gap: 6px 25px; font-size: 15px; }
+.traceReadings span { display: flex; align-items: center; gap: 6px; color: var(--green); }
+.traceReadings span + span { color: #ab502d; }
+.traceReadings span::before {
+  content: '';
+  width: 20px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 3px;
+}
+.motionControls input { flex: 1; min-width: 0; accent-color: var(--green); cursor: pointer; }
+.motionControls output { min-width: 6ch; text-align: right; }
+.motionControls button { min-width: 105px; color: white; background: var(--green); }
+.roomAccess { margin: 20px 0; padding: 16px 20px; border-radius: 12px; background: #eaf2ed; }
+@media (max-width: 620px) {
+  .meanMotion svg text { font-size: 24px; }
+  .motionControls { gap: 6px; font-size: 13px; }
+  .motionControls button { font-size: 13px; padding: 7px; min-width: 80px; }
+  .traceReadings { font-size: 13px; }
+  .roomAccess { padding: 12px; }
+}
+/* Simulation checks and local, in-memory media review. */
+.validation { margin: 26px 0 32px; }
+.validationPair, .localMovies, .localTriple, .localInputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.validationPair { align-items: stretch; }
+.validationPair h3, .roomTests h3 { margin-bottom: 6px; }
+.validationPair .fine { margin-top: 0; }
+.checkBar { margin-top: 10px; font-size: 14px; }
+.barSlots { display: flex; gap: 4px; margin-top: 5px; }
+.barSlots i { background: #e7ece8; flex: 1; height: 7px; border-radius: 3px; }
+.barSlots .filled { background: #187961; }
+.dropChart { width: 100%; margin: 16px 0 8px; font-size: 15px; }
+.roomAccess [role='status']:empty { display: none; }
+.roomAccess button { cursor: pointer; }
+.localPicks { margin: 12px 0 24px; }
+.localPicks [aria-pressed='true'] { background: var(--green); color: white; }
+.localPicks [data-close] { margin-left: auto; }
+.localRooms { padding-bottom: 8px; }
+.localRooms:empty { display: none; }
+.localRooms:not(:empty) { border-bottom: 2px solid var(--line); }
+.localRooms figure { margin: 0; }
+.localMovies { grid-template-columns: minmax(0,1fr) minmax(0,2.25fr); }
+.localTriple { grid-template-columns: repeat(3,minmax(0,1fr)); margin-block: 14px; }
+.localInputs { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.localRooms img, .roomTests video, .localMovies video {
+  width: 100%; display:block; background: #172c2a; border-radius: 10px;
+  object-fit:contain; max-height: 65vh;
+}
+.localRooms figcaption { font-size: 14px; margin: 0 0 6px; font-weight: 600; }
+.roomTests { border-top: 1px solid var(--line); margin-top: 24px; padding: 22px 0; }
+.roomTests video { max-width: 1050px; margin: 14px auto; }
+.qualityBadges { display: flex; gap: 8px; flex-wrap: wrap; }
+.qualityBadges span { background:#daefe5; border-radius:6px; padding:6px 10px; color:#105341; font-size: 14px; font-weight:600; }
+.qualityBadges .caution { background:#f9e8d9; color:#85381a; }
+@media (max-width:780px) {
+  .localMovies, .validationPair { grid-template-columns: minmax(0,1fr); }
+  .localInputs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .localTriple { gap: 5px; }
+  .localRooms figcaption { font-size: 12px; }
+  .localPicks [data-close] { margin-left: 0; }
+  .dropChart { font-size: 21px; }
+}
+
+.sensitivity .responseRow {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr) 5.8em;
+  align-items: center;
+  gap: .4em;
+  margin: 12px 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.responseRow b { text-align: left; }
+.responseRow span:first-of-type { background: #e7eeeb; border-radius: 4px; }
+.responseRow i { display: block; height: 11px; border-radius: 4px; background: #126957; }
+.sensitivity .panel:last-child i { background: #a64d28; }
+
+.backBook { font-size: 14px; font-weight: 650; white-space: nowrap; }
 </style></head><body class="public">
-<header><div class="wrap bar"><div class="brand">BabyView <span>Real2Sim</span></div><nav aria-label="Real2Sim investigation"><a href="#overview">Overview</a><a href="#rooms">BabyView Rooms</a><a href="#blender">Reconstruct Blender</a><a href="#mujoco">Reconstruct MuJoCo</a><a href="#physics">Physics Test</a></nav><small>PUBLIC · 02</small></div></header>
+<header><div class="wrap bar"><div class="brand">BabyView <span>Real2Sim</span></div><nav aria-label="Real2Sim investigation"><a href="#overview">Overview</a><a href="#rooms">BabyView Rooms</a><a href="#blender">Reconstruct Blender</a><a href="#mujoco">Reconstruct MuJoCo</a><a href="#physics">Physics Test</a></nav><a class="backBook" href="../">← Research journal</a></div></header>
 <main class="wrap" id="main"><noscript>Enable JavaScript to read the reconstruction study. BabyView redacted.</noscript></main>
 <footer class="wrap line fine"><span>BabyView footage and derived reconstructions are withheld.</span><a href="../">Research journal ↗</a></footer>
 <script>function checkIcon(kind) {
   const icons = {
+    transfer: '<path d="m4 13 12-7 12 7v14l-12 7-12-7z" fill="#e6f3ec"/><path d="m4 13 12 7 12-7M16 20v14M10 10l12 7v7"/><path d="M27 33h16m-6-6 6 6-6 6" stroke-width="2.6"/>',
+    gravity: '<path d="M6 38h35M10 42h27"/><rect x="14" y="19" width="19" height="16" rx="2" fill="#bfdfcf"/><path d="M23.5 2v12m-5-5 5 5 5-5" stroke-width="2.6"/>',
+    push: '<rect x="29" y="9" width="13" height="17" rx="2" fill="#bfdfcf"/><circle cx="8" cy="18" r="5" fill="#eeb893" stroke="#9c4c2e"/><path d="M15 18h11m-4-4 4 4-4 4"/><circle cx="8" cy="35" r="5" fill="#fff"/><path d="M15 35h27" stroke-dasharray="3 4"/><path d="m37 30 5 5-5 5"/>',
     coverage:
       '<path d="M4 15h26v21H4z" fill="#fff"/><path d="M17 7h26v22H17z" fill="#bfdfcf" fill-opacity=".85"/><path d="m7 31 7-7 5 4 8-9 5 5 5-4 4 4"/><circle cx="25" cy="14" r="2.5"/>',
     face: '<circle cx="23" cy="22" r="18" fill="#fff"/><path d="M18 20v1m10-1v1M18 28q5 5 10 0M10 9l26 26" stroke-width="3"/>',
@@ -1798,18 +1992,290 @@ summary {
     '</svg>'
   );
 }
-function plannedMuJoCo() {
-  return `<section class="planned"><div class="k">Reconstruct MuJoCo · Planned</div><h1>From a Blender room to a simulated environment</h1>
-<p>The BabyView runs currently produce editable visual scenes. This step will turn a room into a MuJoCo model with fixed surfaces, movable objects and working contacts.</p>
-<div class="threeTests"><div><h3>1 · Prepare the room</h3><p>Choose a scale and gravity direction. Separate the static floor, walls and support surfaces from the objects a robot can move.</p></div><div><h3>2 · Add physics</h3><p>Build contact shapes and joints. Mark any assumed masses, friction and joint limits for testing.</p></div><div><h3>3 · Check the export</h3><p>Load the scene in MuJoCo. Look for floating objects and intersections, then run contact and near-miss tests.</p></div></div>
-<div class="buttons"><a class="btn" href="#blender">View the Blender comparison</a><a href="#physics">Explore our first object physics test →</a></div>
-</section>`;
+function reconstructionSteps() {
+  return `<div class="threeTests">
+  <div><h3>1 · Use every clear angle</h3><p>Supply all distinct frames that passed face and sharpness checks. Use overlapping surfaces to connect the views. Mark any gaps in coverage.</p></div>
+  <div><h3>2 · Build a shared room</h3><p>Fit cameras, walls and supports in one coordinate system. Render several original camera positions to check scale, alignment and occlusion.</p></div>
+  <div><h3>3 · Refine each object</h3><p>Inspect enlarged crops from multiple angles. Adjust shape, material and support contact. Group the parts into one editable asset and compare before and after with identical cameras.</p></div>
+  </div>`;
 }
+
+function runNote() {
+  const note = window.localRunNote;
+  if (!note) return '';
+  const row = (label, text) => {
+    const line = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = label + ' · ';
+    line.append(title, document.createTextNode(text));
+    return line.outerHTML;
+  };
+  return `<aside class="runNote" aria-label="Latest Blender run">${row('Astra', note.usage)}${row('Saved', note.files)}${row('Batching', 'Test a small batch against matched solo runs. Keep batching only if camera fit, object detail and functional parts hold up. Include retries in usage per accepted room.')}</aside>`;
+}
+
+function mujocoTabs(examples) {
+  return `<div class="subnav" role="navigation" aria-label="Reconstruct MuJoCo">
+ <a href="#mujoco" ${!examples ? 'aria-current="page"' : ''}>Overview</a>
+ <a href="#mujoco-examples" ${examples ? 'aria-current="page"' : ''}>Example Outputs</a>
+ </div>`;
+}
+
+function contactSummary(report) {
+  if (!report) return '';
+  const missed = report.peak_miss < 0.001 ? '&lt;0.001' : report.peak_miss.toFixed(3);
+  return `<div class="contactSummary">
+    <div><span>Push · mean final displacement</span><strong>${report.mean_push.toFixed(1)} mm</strong></div>
+    <div><span>Near miss · largest excursion</span><strong>${missed} mm</strong></div>
+    <div><span>Matching replays after reload</span><strong>${report.replayed} of ${report.trials}</strong></div>
+  </div>`;
+}
+
+function meanMotion(report) {
+  const [push, miss] = report.curves;
+  const high = Math.max(20, Math.ceil(Math.max(...push, ...miss) / 20) * 20);
+  const y = value => 182 - 154 * value / high;
+  const x = sample => 54 + 714 * sample / push.length;
+  const points = values => values.map((v, i) => `${x(i + 1)},${y(v)}`).join(' ');
+  const curveColors = ['#0f6856', '#ab502d'];
+  return `<section class="panel meanMotion" aria-label="Mean motion across rooms">
+    <div class="line"><h2>How far did the objects move?</h2><span class="fine">Mean of ${report.count} rooms · 20 Hz</span></div>
+    <div class="traceReadings">
+      <span>Push <strong data-readout></strong></span>
+      <span>Near miss <strong data-readout></strong></span>
+    </div>
+    <svg viewBox="0 0 800 220" role="img" aria-label="Mean distance from the settled position in millimeters over three seconds. Displacement increases during the push and stays near zero during the near miss.">
+      ${[0,.25,.5,.75,1].map(t=>`<path d="M54 ${y(high*t)}H768" stroke="#d4e2da"/><text x="40" text-anchor="end" y="${y(high*t)+5}">${high*t}</text>`).join('')}
+      ${[0,1,2,3].map(t=>`<text x="${54+714*t/3}" y="210" text-anchor="middle">${t} s</text>`).join('')}
+      ${report.curves.map((values,i)=>`<polyline points="${points(values)}" fill="none" stroke="${curveColors[i]}" stroke-width="4" stroke-linejoin="round"/>`).join('')}
+      <path data-cursor d="M0 16V190" stroke="#344d49" stroke-width="1.5" stroke-dasharray="4 3"/>
+      ${curveColors.map(c=>`<circle data-point r="6" stroke="white" stroke-width="2" fill="${c}"/>`).join('')}
+    </svg>
+    <div class="motionControls"><button type="button">Play trials</button>
+    <input type="range" min="1" max="${push.length}" value="${push.length}" step="1" aria-label="Trial time">
+    <output></output></div>
+    <p class="fine">The probe follows the same motion twice. Shifting its path sideways prevents contact in the control. Drag the time slider to compare both trials at the same instant.</p>
+  </section>`;
+}
+
+function bindMeanMotion() {
+  const panel = document.querySelector('.meanMotion');
+  if (!panel) return;
+  const slider = panel.querySelector('input');
+  const control = panel.querySelector('button');
+  const cursor = panel.querySelector('[data-cursor]');
+  const traces = [...panel.querySelectorAll('polyline')];
+  const dots = panel.querySelectorAll('[data-point]');
+  const readings = panel.querySelectorAll('[data-readout]');
+  const curves = window.localRunNote.matched.curves;
+  const last = Number(slider.max);
+  const hz = 20;
+  let request = null;
+  function draw() {
+    const index = slider.valueAsNumber - 1;
+    const time = (slider.valueAsNumber / hz).toFixed(2) + ' s';
+    panel.querySelector('output').value = time;
+    slider.setAttribute('aria-valuetext', time);
+    traces.forEach((line, i) => {
+      const pos = line.points.getItem(index);
+      cursor.setAttribute('transform', `translate(${pos.x} 0)`);
+      dots[i].setAttribute('cx', pos.x);
+      dots[i].setAttribute('cy', pos.y);
+      const distance = curves[i][index];
+      readings[i].textContent = (distance < 0.001 ? '<0.001' : distance.toFixed(1)) + ' mm';
+    });
+  }
+  function pause() {
+    if (request !== null) cancelAnimationFrame(request);
+    request = null;
+    control.textContent = 'Play trials';
+  }
+  control.onclick = () => {
+    if (request !== null) return pause();
+    if (slider.valueAsNumber === last) slider.value = slider.min;
+    const first = slider.valueAsNumber;
+    const start = performance.now();
+    control.textContent = 'Pause';
+    function advance(now) {
+      if (!panel.isConnected) return;
+      slider.valueAsNumber = Math.min(last, first + Math.floor((now - start) * hz / 1000));
+      draw();
+      if (slider.valueAsNumber === last) pause();
+      else request = requestAnimationFrame(advance);
+    }
+    advance(start);
+  };
+  slider.oninput = () => { pause(); draw(); };
+  draw();
+}
+
+function validationResults(qa) {
+  if (!qa) return '';
+  const bars = [
+    ['Matches the recorded view', qa.fit, qa.rooms],
+    ['Preserves the Blender scene', qa.transfer, qa.rooms],
+    ['Plausible original contact', qa.contact, qa.rooms],
+    ['Plausible collision shape', qa.proxy, qa.rooms],
+    ['Plausible revised approach', qa.revisedGrade, qa.revised],
+  ];
+  const x = t => 47 + t * 1.47, y = mm => 157 - mm * 2.55;
+  const curve = f => Array.from({length:61},(_,i)=>`${i?'L':'M'}${x(i*5)} ${y(f(i))}`).join(' ');
+  return `<section class="validation">
+    <h2>Do the simulations hold up?</h2>
+    <p>All ${qa.hold} objects stayed supported for five seconds. All ${qa.drop} landed after a 5 cm drop. The original probe paths cleared the surrounding meshes in only <b>${qa.clear} of ${qa.rooms} rooms</b>. Changing the approach cleared both paths in the other ${qa.revised} rooms.</p>
+    <div class="validationPair">
+      <div class="panel"><h3>Stanford Astra · Visual checks</h3>
+        <p class="fine">Rooms with a positive rating from sampled frames</p>
+        ${bars.filter(row=>row[2]).map(([label,n,total])=>`<div class="checkBar"><div class="line"><span>${label}</span><b>${n} / ${total}</b></div>
+          <div class="barSlots" aria-hidden="true">${Array.from({length:total},(_,i)=>`<i class="${i<n?'filled':''}"></i>`).join('')}</div></div>`).join('')}
+      </div>
+      <div class="panel"><h3>Drop test · Mean height above rest</h3>
+        <p class="fine">First contact at ${qa.impact} ms on average · ${qa.warnings} solver warnings</p>
+        <svg class="dropChart" viewBox="0 0 510 200" role="img" aria-label="Height in millimeters across the first 300 milliseconds of a 50 millimeter drop">
+          ${[0,25,50].map(h=>`<path d="M47 ${y(h)}H488" stroke="#c8d6d0"/><text x="38" y="${y(h)+5}" text-anchor="end">${h}</text>`).join('')}
+          ${[0,100,200,300].map(t=>`<text x="${x(t)}" y="188" text-anchor="middle">${t}</text>`).join('')}
+          <path d="M${x(qa.impact)} 20V166" stroke="#ab502d" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="${x(qa.impact)+8}" y="53" fill="#a74e2c">Contact</text>
+          <path d="${curve(i=>qa.dropMean[i])}" stroke="#0f6856" fill="none" stroke-width="3.5" stroke-linejoin="round"/>
+        </svg>
+        <p class="fine">Height in mm · elapsed time in ms. The sample interval is 5 ms.</p>
+      </div>
+    </div>
+    <p><b>What still needs work.</b> Astra flagged ${qa.rooms-qa.proxy} collision shapes. The probe clearance check tests a sphere against the surrounding mesh surfaces. Other room objects still have no simulated contact response, so the tests cannot establish that a robot could execute the same motions.</p>
+  </section>`;
+}
+
+function massSensitivity({sensitivity: s, count}) {
+  if (!s) return '';
+  const bars = (label, values, caption) => {
+    const maximum = Math.max(...values);
+    return `<div class="panel"><h3>${label}</h3><p class="fine">${caption}</p>
+      ${values.map((mm, i) => `<div class="responseRow">
+        <b>${[0.5, 1, 2][i]}×</b><span aria-hidden="true"><i style="width:${100 * mm / maximum}%"></i></span>
+        <span>${mm.toFixed(mm < 0.01 ? 3 : 2)} mm</span></div>`).join('')}</div>`;
+  };
+  return `<section class="validation sensitivity">
+    <h2>Does the push test detect a change in mass?</h2>
+    <p>We scaled each target’s mass and inertia together, keeping the contact shape fixed. A probe moving along a prescribed path gave the same displacement at all three settings. With a fixed force, the heaviest version moved less than the lightest in ${s.lower_motion_when_heavier} of ${count} rooms.</p>
+    <div class="validationPair">
+      ${bars('Prescribed push', s.mean_probe_mm, 'Mean final displacement · cleared paths')}
+      ${bars('Fixed force', s.force_median_mm, 'Median forward travel after 50 ms')}
+    </div>
+    <p class="fine">Rows show multiples of the nominal mass and inertia. Each chart has its own scale. The horizontal force acts at the center of mass and equals the object’s nominal weight at all three settings. These simulations test sensitivity. The actual masses remain unknown.</p>
+    <h3>Why separate collision geometry from mass?</h3>
+    <p>Doubling the collision grid resolution from 20 to 40 cells along the longest axis made ${s.mass_decreased} of ${count} objects lighter. The median mass fell by ${s.mass_drop_percent.toFixed(1)}% and the median sum of principal moments fell by ${s.median_inertia_trace_drop_percent.toFixed(1)}%. Finer boxes cover a thinner layer of the same surface.</p>
+    <p><b>Fix tested on ${s.locked} of ${count} objects.</b> Writing the original mass, center of mass and inertia directly into the body preserved all three after we rebuilt the collision shapes. Next, estimate these values from material and construction, then test nearby surfaces and moving objects together.</p>
+  </section>`;
+}
+
+function matchedSummary(stats) {
+  return `<p><b>How we chose the targets.</b> The first candidate settled in ${stats.first} of ${stats.count} rooms. We rejected ${stats.rejected} unstable candidates before testing contact. The results describe the stable choices.</p>
+  <p>Each target is a free rigid body on a rectangular approximation of its reconstructed support. Other objects stay fixed and provide visual context. The probe follows a prescribed path. Density and friction are uncalibrated test settings.</p>${massSensitivity(stats)}`;
+}
+
+function simulationExamples() {
+  const matched = window.localRunNote?.matched;
+  if (matched) return mujocoTabs(true) + `<section class="study simulationExamples">
+    <div class="k">Example Outputs · Blender → MuJoCo</div>
+    <h1>Five BabyView rooms in MuJoCo</h1>
+    <p class="lead">We tested one object per room. All five moved when pushed and stayed still within 0.001 mm in the near miss. A separate check caught two probe paths that passed through the scenery.</p>
+    <div id="localRoomAccess"></div>
+    ${validationResults(matched.qa)}
+    <h2>Original push and near-miss trials</h2>
+    ${contactSummary(matched)}
+    ${meanMotion(matched)}
+    <aside class="roomAccess"><h3>Room videos and replay files</h3>
+      <p>Open the current offline report on approved storage and choose <b>Reconstruct MuJoCo → Example Outputs</b>. The room numbers match the Blender examples.</p>
+      <p class="fine">Each room includes its four inputs, matching Blender and MuJoCo views, a moving camera and synchronized push and near-miss clips. The five simulation packages total ${matched.total_mb.toFixed(2)} MB.</p></aside>
+    ${matchedSummary(matched)}
+    <a href="#mujoco">See the method and planned extensions →</a>
+  </section>`;
+  const summary = window.localRunNote?.physics;
+  if (summary) return mujocoTabs(true) + `<section class="study simulationExamples">
+    <div class="k">MuJoCo · First room · Fixed parameters</div>
+    <h1>Did the objects move only on contact?</h1>
+    <p class="lead">We transferred one Blender room and tested two movable objects. The probe made contact on both pushes and stayed clear on both near misses.</p>
+    ${contactSummary(summary)}
+    <p>Each object rests on its own flat support. The rest of the room is visual context. These tests check contact and replay with assumed parameter values. They cannot establish the true mass or friction of either object.</p>
+    <aside class="runNote"><strong>Offline room review</strong> · Open the current offline report on approved storage and choose Reconstruct MuJoCo → Example Outputs for the three matched camera views, two synchronized comparisons and the simulation download. Room media stay offline.</aside>
+    <div id="deskPreview"></div>
+    <a class="btn" href="#physics">Inspect the separate public desk test →</a>
+  </section>`;
+  return mujocoTabs(true) + `<section class="study simulationExamples">
+    <div class="k">Reconstruct MuJoCo · Example Outputs</div>
+    <h1>From a reconstructed room to a contact test</h1>
+    <p class="lead">Compare the same camera in Blender and MuJoCo. Then move a probe along two paths. One touches an object and the other passes beside it.</p>
+    <div class="pair">
+      <figure class="proof generated"><div class="proofhead"><div class="k">Room view</div><h3>After settling under gravity</h3></div><div class="blank"><span class="redacted">BabyView redacted</span></div></figure>
+      <figure class="proof generated"><div class="proofhead"><div class="k">Motion comparison</div><h3>Push and near miss</h3></div><div class="blank"><span class="redacted">BabyView redacted</span></div></figure>
+    </div>
+    <p>The offline review contains the original views, simulation movies and downloadable model. The separate public tabletop test illustrates the same contact check.</p>
+    <a class="btn" href="#physics">See the public physics test →</a>
+  </section>`;
+}
+
+function plannedMuJoCo() {
+  return mujocoTabs(false) + `<section class="planned worldPlan">
+  <div class="k">Reconstruct MuJoCo · Overview</div>
+  <h1>One Blender scene, many physical worlds</h1>
+  <p class="lead">A camera can show the shape of an opaque bottle without revealing how much water it holds. Reconstruct the bottle once. Let its contents vary between worlds and stay consistent as the agent learns.</p>
+  <p><b>Current pilot</b> · Transfer the five original multi-view Blender scenes, let one object settle in each room and compare a push with a near miss. The simulation uses fixed test parameters. Sampling different worlds and testing with YAM are next steps.</p>
+  <a class="btn" href="#mujoco-examples">Example Outputs →</a>
+  <h2>Plan for generating worlds</h2>
+  <div class="worldFlow" aria-label="Two stages from video to simulation">
+    <section><div class="k">01 · Video → Blender</div><h2>Reconstruct once</h2>
+    <p>Astra uses all screened views to build one coherent room. Save the scene and an object inventory with stable IDs, materials, functional parts and evidence.</p>
+    <b>Fixed across worlds</b> · Geometry, appearance, placement and joints</section>
+    <span aria-hidden="true">→</span>
+    <section><div class="k">02 · Blender → MuJoCo</div><h2>Sample the physics</h2>
+    <p>Python combines the inventory with reusable physical priors. For each seed, it samples the unknowns, derives the dynamics, compiles MJCF and checks the world.</p>
+    <b>Saved per world</b> · Seed, parameters, provenance and test results</section>
+  </div>
+  <div class="worldExample">
+    <div class="k">Illustration · Same bottle, different contents</div>
+    <h2>What persists when an episode resets?</h2>
+    <div class="worldRows">
+      <span></span><small>First visit</small><small>After reset</small><small>After reload</small>
+      <b>World A</b><span>Empty</span><span>Empty</span><span>Empty</span>
+      <b>World B</b><span>Partly full</span><span>Partly full</span><span>Partly full</span>
+    </div>
+    <p>Sample once per object per world. Repeated touches, ordinary resets, revisits and checkpoint restores keep the same physical properties. A curious agent can learn how its world works without being rewarded for unpredictable changes we introduced.</p>
+  </div>
+  <article><h2>What should move?</h2>
+    <p>A still object could be anchored, loose or attached by a joint. Astra will first look for motion relative to the support after accounting for camera motion. When there is none, it will use shape, seams, handles and attachment points to predict how the object works.</p>
+    <div class="threeTests"><div><h3>Fixed</h3><p>A built-in counter joins the wall. Keep the support fixed and model the objects on top separately.</p></div><div><h3>Free</h3><p>A cup can slide, tip or lift. Keep its handle and body together, and leave the interior open.</p></div><div><h3>Articulated</h3><p>A drawer slides relative to a cabinet. Record its parent, joint location, axis and plausible travel.</p></div></div>
+    <p>Record the evidence and any ambiguity beside the object ID. Keep the best-supported structure fixed by default. Alternative geometry and articulation belong in a separate experiment.</p>
+  </article>
+  <article><h2>How we will generate and check each world</h2>
+    <details open><summary>1 · Choose a physical prior</summary>
+      <p>Condition each distribution on category, material, size, construction, function, context and observed interactions. Prefer evidence from the clip, then manufacturer specifications, comparable measurements, physical calculations and finally model estimates. Label the source of each quantity.</p>
+      <p>Use real variation between products and uncertainty about this particular object as separate inputs. Strong observations narrow uncertainty. Preserve directly observed facts. Reuse category priors across rooms.</p></details>
+    <details><summary>2 · Sample causes and derive related properties</summary>
+      <p>For wooden blocks, sample the set’s density and a smaller variation per block. Derive mass from density and volume, then compute inertia from shape and mass. For a hollow cup use only the material in its walls and base.</p>
+      <p>For an opaque bottle, first choose empty, partly full or full, then sample the fill fraction within that state. Derive total mass, center of mass and inertia together. Record the rigid-body approximation to the contents.</p></details>
+    <details><summary>3 · Build contacts and joints</summary>
+      <p>Use separate visual and collision shapes. Preserve concavities in containers and clearances around moving parts. Assign mass and inertia once per body. Model friction for the pair of contacting materials, so the same cup can slide differently on wood and tile.</p>
+      <p>Check the effective sliding, torsional and rolling friction, contact compliance and damping, joint limits and resistance. Calibrate bounce and contact response in simulation.</p></details>
+    <details><summary>4 · Choose a sampling mode</summary>
+      <ul><li><b>Nominal</b> uses central estimates for the first working scene.</li><li><b>Persistent</b> samples once and preserves the world throughout training. This is the default randomized mode.</li><li><b>Episode randomized</b> resamples at episode boundaries for a controlled comparison.</li><li><b>Replay</b> restores the exact saved values, including latent states.</li></ul></details>
+    <details><summary>5 · Validate and save the result</summary>
+      <p>Check mass, inertia, densities, overlaps, drift, unstable contacts and joint constraints. Run drops, slides, pushes and near misses, stacking, rolling, opening and placement inside containers as appropriate. Verify that resets preserve parameters and different seeds give plausible variation.</p>
+      <p>Each manifest records scene and object IDs, seed, prior version and distributions, latent states, sampled and derived properties, provenance and test outcomes. Compare prediction intervals with independent measurements when available.</p></details>
+  </article>
+  <article><h2>Implementation order</h2><ol>
+    <li>Finish one functional Blender scene and its semantic inventory.</li>
+    <li>Check stability and contact with a simple probe, then extend the test to YAM.</li>
+    <li>Add the reusable prior library, seeded sampling, persistence and replay.</li>
+    <li>Extend group variation, material pairs, automated tests and empirical calibration.</li></ol>
+    <p><b>Scaling target</b> · Once the scene and its priors are ready, generate 1,000 worlds with zero additional Astra calls. Reserve Astra for missing knowledge or structural failures that need interpretation.</p>
+    <div class="buttons"><a class="btn" href="#blender">Back to Blender</a><a href="#physics">Explore the public physics test →</a></div>
+  </article></section>`;
+}
+
 
 function selectionStrip(link) {
   return `<section class="selectionStrip"><div class="stageTitle"><span class="stageN">1</span><h2>Selection</h2><a href="#rooms">${link}</a></div>
 <div id="selection-goals">${[
-    ['coverage', 'Room coverage', 'Capture enough overlapping views to reconstruct the whole room.'],
+    ['coverage', 'Room coverage', 'Use every clear angle to cover as much of the room as possible.'],
     ['face', 'No faces', 'Exclude visible or possible faces, including reflections. Hands are fine.'],
     ['sharp', 'Low blur', 'Keep sharp edges and clear object details. Skip motion blur and poor focus.'],
   ]
@@ -1818,14 +2284,44 @@ function selectionStrip(link) {
         `<div class="gate">${checkIcon(k)}<div><h3>${title}</h3><p>${body}</p></div></div>`,
     )
     .join('')}</div></section>
-<div class="handoff"><svg viewBox="0 0 24 32" width="23" height="31" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 0v28m-7-7 7 7 7-7"/></svg><span>Overlapping RGB views of one scene</span></div>
-`;
+${stageArrow('All distinct screened views of one scene')}`;
 }
+
+function stageArrow(label) {
+  return `<div class="handoff"><svg aria-hidden="true" viewBox="0 0 24 32" width="23" height="31" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 0v28m-7-7 7 7 7-7"/></svg><span>${label}</span></div>`;
+}
+
+function mujocoStrip() {
+  const report = window.localRunNote?.matched;
+  const steps = [
+    ['transfer', 'Transfer the scene', 'Export the Blender meshes and cameras to MuJoCo. Give one object a collision shape and a support.'],
+    ['gravity', 'Check stability', 'Let gravity act for 1.5 seconds. If the object tips or slides, try another candidate.'],
+    ['push', 'Test contact', 'Push the object, then repeat with the probe shifted to miss. Reload the model and replay both trials.'],
+  ];
+  return `${stageArrow('Blender scene and object inventory')}
+    <section class="simStrip" aria-labelledby="simStageTitle">
+      <div class="stageTitle"><span class="stageN">3</span><h2 id="simStageTitle">Simulate in MuJoCo</h2><a href="#mujoco">Method →</a></div>
+      <div class="simSteps">${steps.map(([kind,title,text]) =>
+        `<div class="gate">${checkIcon(kind)}<div><h3>${title}</h3><p>${text}</p></div></div>`
+      ).join('')}</div>
+      <div class="loopLine"><span>${report
+        ? `<b>${report.count} rooms</b> · One object per room · ${report.replayed} of ${report.trials} trials matched on replay`
+        : 'Use fixed test parameters for the first pass. Mass and friction are estimates.'}</span>
+        <a href="#mujoco-examples">Example Outputs →</a></div>
+    </section>`;
+}
+
 function blenderTabs(examples) {
   return `<div class="subnav" role="navigation" aria-label="Reconstruct Blender">
  <a href="#blender" ${!examples ? 'aria-current="page"' : ''}>Overview</a>
  <a href="#examples" ${examples ? 'aria-current="page"' : ''}>Example Outputs</a>
  </div>`;
+}
+
+function parentTab(page) {
+  if (page === 'examples') return 'blender';
+  if (page === 'mujoco-examples') return 'mujoco';
+  return page;
 }
 
 'use strict';
@@ -1835,8 +2331,8 @@ const redacted = '<span class="redacted">BabyView redacted</span>';
 const stages = [
   ['Input · BabyView', 'Read the room', 'Match surfaces and objects across overlapping views.'],
   ['Blender geometry', 'Build in 3D', 'Write Python to place walls, furniture, objects and cameras.'],
-  ['Blender · First pass', 'Render and compare', 'Check the render against the original camera image.'],
-  ['Blender · Revised', 'Refine the fit', 'Adjust the model and compare the same view again.'],
+  ['Blender · First pass', 'Render and compare', 'Compare room boundaries across the fitted cameras.'],
+  ['Blender · Revised', 'Refine the objects', 'Check silhouettes, materials and support contact across views.'],
   [
     'Blender · Orbit',
     'Check a new angle',
@@ -1848,24 +2344,26 @@ function proof(input, title) {
 }
 function overview() {
   return `<section class="hero pipelineHero"><div><div class="k">Investigation 02 · Overall pipeline</div>
- <h1>From BabyView frames to 3D scenes</h1>
- <p>Which views let Astra recover room layout and individual objects? We compare reconstructions from one image and several overlapping frames.</p></div>
+ <h1>From BabyView frames to simulation</h1>
+ <p>How well can we reconstruct a room from video, and do its objects respond to contact? We build the scene in Blender and test it in MuJoCo.</p></div>
  <a class="btn" href="#blender">Explore the method →</a></section>
  <figure id="pipeline" aria-label="Overall pipeline">
  ${selectionStrip('Frame selection ↗')}
- <section class="buildStrip"><div class="stageTitle"><span class="stageN">2</span><h2>Reconstruct</h2></div>
- <p class="storyLead">Astra estimates camera poses and relative sizes, writes Blender Python, then checks its work against the original view.</p>
+ <section class="buildStrip"><div class="stageTitle"><span class="stageN">2</span><h2>Reconstruct in Blender</h2></div>
+ <p class="storyLead">Astra estimates camera poses and relative sizes, writes Blender Python, then checks its work against the input views.</p>
  <div id="story">${stages.map(([label, title, body]) => `<div class="storyStep"><span class="storyVisual">${redacted}</span><span class="storyLabel">${label}</span><strong>${title}</strong><span class="storyBody">${body}</span></div>`).join('')}</div>
  <div class="loopLine"><span><b>Render, compare, revise.</b> Keep each checkpoint so an edit that makes the match worse can be reversed.</span><a href="#examples">Inspect the evaluation protocol →</a></div></section>
+ ${mujocoStrip()}
  <figcaption>Public version · BabyView imagery and derived models are withheld.</figcaption></figure>
- <article><h2>What would establish a good reconstruction?</h2><div class="threeTests"><div><h3>Room geometry</h3><p>Look for consistent wall corners, floor boundaries and support surfaces from more than one camera.</p></div><div><h3>Object shape</h3><p>Look at the side and back of a mesh. Can it explain occlusion, depth and contact with the surface below?</p></div><div><h3>Physical interaction</h3><p>Test whether separate objects respond to contact in simulation. Start with a known scene and a near-miss control.</p><a href="#physics">See the public test →</a></div></div></article>`;
+ ${runNote()}
+ <article><h2>What would establish a good reconstruction?</h2><div class="threeTests"><div><h3>Room geometry</h3><p>Look for consistent wall corners, floor boundaries and support surfaces from more than one camera.</p></div><div><h3>Object shape</h3><p>Look at the side and back of a mesh. Can it explain occlusion, depth and contact with the surface below?</p></div><div><h3>Physical interaction</h3><p>Compare motion during a direct push with an otherwise identical near miss.</p><a href="#mujoco-examples">See the MuJoCo results →</a></div></div></article>`;
 }
 function rooms() {
   return `<section class="study"><div class="k">Selection · Screened RGB</div><h1>BabyView Rooms</h1>
  <p class="lead">We look for frames that overlap enough to establish a shared room layout while revealing new surfaces. We exclude visible or possible faces and prefer sharp images with clear edges.</p>
  <div class="privateSlot">${redacted}</div>
  <article><h2>How we select a sequence</h2>
- <p>Begin with a sharp frame that shares many visual features with other views. Add another view when it reveals a new part of the room or changes the viewpoint enough to help estimate depth. A small camera turn can uncover the far side of an object.</p>
+ <p>Keep every distinct view that passes screening. Preserve the order of the frames so the model can track surfaces across changes in viewpoint. Even a small turn can reveal the far side of an object.</p>
  <p>Overlapping image footprints are a useful screening measure. They cannot prove that the room is complete. Even frames with no visible faces remain restricted.</p><a class="btn" href="#blender">Reconstruct Blender →</a></article></section>`;
 }
 function method() {
@@ -1873,10 +2371,10 @@ function method() {
     blenderTabs(false) +
     `<section class="study"><div class="k">Direct reconstruction · RGB to Blender</div>
  <h1>How does Astra build a room?</h1><p class="lead">Astra estimates the camera and room layout, writes Blender Python to build separate 3D objects, then renders the scene and revises it against the input frames.</p>
- <h3>One scene, two reconstructions</h3><p>Both runs share the first frame. Only one receives three additional views. We compare both outputs with the same original camera image.</p>
- <div class="pair triple">${proof(true, 'Original camera frame')}${proof(false, 'Built from 1 frame')}${proof(false, 'Built from 4 frames')}</div>
- <article><h2>What can we learn from the extra views?</h2><p>A single image leaves many possible shapes and distances consistent with the same outline. Another angle can constrain how deep an object is, where it meets a surface and which parts are hidden.</p>
- <p>Astra uses procedural geometry and materials. A render from a camera that was used to build the scene measures how well that view fits. Testing a held-out camera would provide stronger evidence.</p><a class="btn" href="#examples">Example Outputs →</a></article></section>`
+ ${reconstructionSteps()}
+ <article><h2>What changed during the object pass?</h2><p>Compare the same input with the room model and the revised asset from a fixed camera. Repeat from other recorded angles to check whether changing the silhouette improved the fit consistently.</p>
+ <div class="pair triple">${proof(true, 'Reference view')}${proof(false, 'Room pass')}${proof(false, 'Object pass')}</div>
+ <p>We use all available evidence for reconstruction. Hidden surfaces remain estimates, and an orbit can reveal gaps even when the recorded views look convincing.</p><a class="btn" href="#examples">Example Outputs →</a></article></section>`
   );
 }
 function examples() {
@@ -1919,12 +2417,13 @@ function show() {
         : ['single', 'multi', 'quality', 'astra'].includes(h)
           ? 'blender'
           : h;
-  const pages = { overview, rooms, blender: method, examples, mujoco: plannedMuJoCo, physics };
+  const pages = { overview, rooms, blender: method, examples, mujoco: plannedMuJoCo, 'mujoco-examples': simulationExamples, physics };
   const page = Object.hasOwn(pages, section) ? section : 'overview';
   document
     .querySelectorAll('header nav a')
-    .forEach((a) => a.classList.toggle('on', a.hash === '#' + (page === 'examples' ? 'blender' : page)));
+    .forEach((a) => a.classList.toggle('on', a.hash === '#' + parentTab(page)));
   main.innerHTML = pages[page]();
+  bindMeanMotion();
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', show);

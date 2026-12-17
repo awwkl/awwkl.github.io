@@ -395,20 +395,26 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#system-components" id="toc-system-components" class="nav-link active" data-scroll-target="#system-components">System components</a></li>
   <li><a href="#first-simulation" id="toc-first-simulation" class="nav-link" data-scroll-target="#first-simulation">First simulation</a></li>
   <li><a href="#end-to-end-loop-with-reconstruction" id="toc-end-to-end-loop-with-reconstruction" class="nav-link" data-scroll-target="#end-to-end-loop-with-reconstruction">End-to-end loop with reconstruction</a></li>
-  <li><a href="#candidate-tools" id="toc-candidate-tools" class="nav-link" data-scroll-target="#candidate-tools">Candidate tools</a></li>
-  <li><a href="#full-pipeline-stages" id="toc-full-pipeline-stages" class="nav-link" data-scroll-target="#full-pipeline-stages">Full pipeline stages</a>
+  <li><a href="#related-tools-and-baselines" id="toc-related-tools-and-baselines" class="nav-link" data-scroll-target="#related-tools-and-baselines">Related tools and baselines</a></li>
+  <li><a href="#world-generation" id="toc-world-generation" class="nav-link" data-scroll-target="#world-generation">One reconstruction, many physical worlds</a>
   <ul class="collapse">
-  <li><a href="#stage-1-select-reconstructable-recording-segments" id="toc-stage-1-select-reconstructable-recording-segments" class="nav-link" data-scroll-target="#stage-1-select-reconstructable-recording-segments">Stage 1: Select reconstructable recording segments</a></li>
-  <li><a href="#stage-2-recover-camera-motion-and-scene-geometry" id="toc-stage-2-recover-camera-motion-and-scene-geometry" class="nav-link" data-scroll-target="#stage-2-recover-camera-motion-and-scene-geometry">Stage 2: Recover camera motion and scene geometry</a></li>
-  <li><a href="#stage-3-identify-static-and-dynamic-components" id="toc-stage-3-identify-static-and-dynamic-components" class="nav-link" data-scroll-target="#stage-3-identify-static-and-dynamic-components">Stage 3: Identify static and dynamic components</a></li>
-  <li><a href="#stage-4-recover-the-room-layout" id="toc-stage-4-recover-the-room-layout" class="nav-link" data-scroll-target="#stage-4-recover-the-room-layout">Stage 4: Recover the room layout</a></li>
-  <li><a href="#stage-5-reconstruct-individual-objects" id="toc-stage-5-reconstruct-individual-objects" class="nav-link" data-scroll-target="#stage-5-reconstruct-individual-objects">Stage 5: Reconstruct individual objects</a></li>
-  <li><a href="#stage-6-infer-physical-affordances" id="toc-stage-6-infer-physical-affordances" class="nav-link" data-scroll-target="#stage-6-infer-physical-affordances">Stage 6: Infer physical affordances</a></li>
-  <li><a href="#stage-7-compile-a-physics-environment" id="toc-stage-7-compile-a-physics-environment" class="nav-link" data-scroll-target="#stage-7-compile-a-physics-environment">Stage 7: Compile a physics environment</a></li>
-  <li><a href="#stage-8-place-yam-in-the-scene" id="toc-stage-8-place-yam-in-the-scene" class="nav-link" data-scroll-target="#stage-8-place-yam-in-the-scene">Stage 8: Place YAM in the scene</a></li>
-  <li><a href="#stage-9-validate-reconstructed-experiences" id="toc-stage-9-validate-reconstructed-experiences" class="nav-link" data-scroll-target="#stage-9-validate-reconstructed-experiences">Stage 9: Validate reconstructed experiences</a></li>
-  <li><a href="#stage-10-generate-counterfactual-experience" id="toc-stage-10-generate-counterfactual-experience" class="nav-link" data-scroll-target="#stage-10-generate-counterfactual-experience">Stage 10: Generate counterfactual experience</a></li>
+  <li><a href="#separate-the-five-artifacts" id="toc-separate-the-five-artifacts" class="nav-link" data-scroll-target="#separate-the-five-artifacts">Separate the five artifacts</a></li>
   </ul></li>
+  <li><a href="#stage-1-video-to-blender" id="toc-stage-1-video-to-blender" class="nav-link" data-scroll-target="#stage-1-video-to-blender">Stage 1 · Video to Blender</a>
+  <ul class="collapse">
+  <li><a href="#preserve-what-objects-can-do" id="toc-preserve-what-objects-can-do" class="nav-link" data-scroll-target="#preserve-what-objects-can-do">Preserve what objects can do</a></li>
+  <li><a href="#keep-annotations-lightweight" id="toc-keep-annotations-lightweight" class="nav-link" data-scroll-target="#keep-annotations-lightweight">Keep annotations lightweight</a></li>
+  </ul></li>
+  <li><a href="#stage-2-blender-to-mujoco" id="toc-stage-2-blender-to-mujoco" class="nav-link" data-scroll-target="#stage-2-blender-to-mujoco">Stage 2 · Blender to MuJoCo</a>
+  <ul class="collapse">
+  <li><a href="#build-reusable-priors" id="toc-build-reusable-priors" class="nav-link" data-scroll-target="#build-reusable-priors">Build reusable priors</a></li>
+  <li><a href="#sample-the-physical-causes" id="toc-sample-the-physical-causes" class="nav-link" data-scroll-target="#sample-the-physical-causes">Sample the physical causes</a></li>
+  <li><a href="#preserve-shared-structure" id="toc-preserve-shared-structure" class="nav-link" data-scroll-target="#preserve-shared-structure">Preserve shared structure</a></li>
+  <li><a href="#compile-contact-geometry-and-dynamics" id="toc-compile-contact-geometry-and-dynamics" class="nav-link" data-scroll-target="#compile-contact-geometry-and-dynamics">Compile contact geometry and dynamics</a></li>
+  <li><a href="#make-world-identity-persistent" id="toc-make-world-identity-persistent" class="nav-link" data-scroll-target="#make-world-identity-persistent">Make world identity persistent</a></li>
+  </ul></li>
+  <li><a href="#validation-and-experiments" id="toc-validation-and-experiments" class="nav-link" data-scroll-target="#validation-and-experiments">Validation and experiments</a></li>
+  <li><a href="#implementation-order" id="toc-implementation-order" class="nav-link" data-scroll-target="#implementation-order">Implementation order</a></li>
   </ul>
 </nav>
     </div>
@@ -524,15 +530,15 @@ ul.task-list li input[type="checkbox"] {
 <section id="end-to-end-loop-with-reconstruction" class="level2">
 <h2 class="anchored" data-anchor-id="end-to-end-loop-with-reconstruction">End-to-end loop with reconstruction</h2>
 <ol type="1">
-<li>Select a BabyView play area and reserve a separate interaction to validate the reconstruction.</li>
-<li>Build and check the scene with YAM in MuJoCo.</li>
+<li>Reconstruct one coherent play area in Blender using every usable view.</li>
+<li>Generate and validate persistent physical worlds in MuJoCo with YAM.</li>
 <li>Train <a href="../approach/curiosity-policies.html">curiosity policies</a> using intrinsic objectives. In parallel, train policies with <a href="../approach/child-behavior.html">guidance from observed interactions</a>.</li>
 <li>Apply the same <a href="../04-experiments.html">evaluation and transfer tests</a> to both.</li>
 </ol>
 <p>The crucial scientific advantage is that the data-generation process becomes experimentally controllable.</p>
 </section>
-<section id="candidate-tools" class="level2">
-<h2 class="anchored" data-anchor-id="candidate-tools">Candidate tools</h2>
+<section id="related-tools-and-baselines" class="level2">
+<h2 class="anchored" data-anchor-id="related-tools-and-baselines">Related tools and baselines</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -619,52 +625,208 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Gap: no tool <em>identifies</em> physics (mass, friction). SimFoundry and similar methods assign plausible values from semantic priors; see <a href="../notes/what-is-real2sim.html#physical-system-identification">Physical system identification</a>.</p>
+<p>See <a href="../notes/what-is-real2sim.html#physical-system-identification">Physical system identification</a> for the distinction between estimating dynamics from evidence and sampling plausible values.</p>
 </section>
-<section id="full-pipeline-stages" class="level2">
-<h2 class="anchored" data-anchor-id="full-pipeline-stages">Full pipeline stages</h2>
-<section id="stage-1-select-reconstructable-recording-segments" class="level3">
-<h3 class="anchored" data-anchor-id="stage-1-select-reconstructable-recording-segments">Stage 1: Select reconstructable recording segments</h3>
-<p>Use the <a href="../notes/babyview-audit.html">clip audit</a> to find segments with enough coverage of a local area. Adjacent intervals can provide complementary views. Check that the layout stayed fixed before combining them. Reserve a separate interaction for validation.</p>
+<section id="world-generation" class="level2">
+<h2 class="anchored" data-anchor-id="world-generation">One reconstruction, many physical worlds</h2>
+<p><strong>Research plan.</strong> We want to learn how much physical intelligence can emerge from repeated exploration with a limited, developmentally realistic set of rooms and objects. Holding appearance fixed while varying physics lets us test what agents learn about objects beyond their appearance.</p>
+<p>A useful example is an opaque bottle. The video may constrain its dimensions and pose without showing its contents. We can keep one editable visual asset and give different simulated agents experience with an empty, partly filled or full bottle. Within each agent’s world, the contents stay consistent across interactions unless the task explicitly changes them.</p>
+<section id="separate-the-five-artifacts" class="level3">
+<h3 class="anchored" data-anchor-id="separate-the-five-artifacts">Separate the five artifacts</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Artifact</th>
+<th>What it contains</th>
+<th>When it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Blender scene</td>
+<td>One coherent room, cameras, meshes, visible materials, object transforms and functional parts</td>
+<td>New visual evidence or a geometry correction</td>
+</tr>
+<tr class="even">
+<td>Semantic inventory</td>
+<td>Stable IDs, object and part relationships, observed evidence and unresolved assumptions</td>
+<td>A structural or semantic correction</td>
+</tr>
+<tr class="odd">
+<td>Physical prior library</td>
+<td>Versioned distributions, units, bounds, correlations, applicability and provenance</td>
+<td>Better evidence or a missing category</td>
+</tr>
+<tr class="even">
+<td>MuJoCo generator</td>
+<td>Python for seeded sampling, collision construction, MJCF compilation and validation</td>
+<td>Changes to the simulation method</td>
+</tr>
+<tr class="odd">
+<td>World manifest</td>
+<td>Seeds, draws, derived properties and validation results for one realization</td>
+<td>A new world, with prior manifests retained for replay</td>
+</tr>
+</tbody>
+</table>
+<p>The target is <strong>1,000 new realizations with zero additional Astra calls</strong> once a scene and its priors are ready. This is a design goal. Cache object specifications, assets and collision shapes. Track inference use, wall time, failure rates and retries by stage to check where scaling costs arise.</p>
 </section>
-<section id="stage-2-recover-camera-motion-and-scene-geometry" class="level3">
-<h3 class="anchored" data-anchor-id="stage-2-recover-camera-motion-and-scene-geometry">Stage 2: Recover camera motion and scene geometry</h3>
-<p>Use visual reconstruction, depth estimation, and possibly the inertial data to estimate camera trajectories and environment geometry.</p>
 </section>
-<section id="stage-3-identify-static-and-dynamic-components" class="level3">
-<h3 class="anchored" data-anchor-id="stage-3-identify-static-and-dynamic-components">Stage 3: Identify static and dynamic components</h3>
-<p>Separate persistent structures, movable objects, people, and other dynamic elements.</p>
+<section id="stage-1-video-to-blender" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1-video-to-blender">Stage 1 · Video to Blender</h2>
+<p>Use the <a href="../notes/babyview-audit.html">clip audit</a> to assess sharpness, face screening, camera movement and room coverage. Supply all distinct usable observations and their capture order. Connect views through shared features. Check that the layout is consistent before combining adjacent recording intervals.</p>
+<p>Astra will infer camera poses, a shared metric scale, object boundaries and the layout of walls, floors, supports and furniture. Save the best-supported interpretation. Compare renders from multiple recorded viewpoints, then revisit individual objects in enlarged crops. Check identity, shape, dimensions, orientation, color, texture, relative placement, overlap and contact. Mark any hidden surfaces, inferred attachments and uncertain scale. Preserve checkpoints for correcting mistakes.</p>
+<section id="preserve-what-objects-can-do" class="level3">
+<h3 class="anchored" data-anchor-id="preserve-what-objects-can-do">Preserve what objects can do</h3>
+<ul>
+<li>Model a cup or bowl with a usable interior. Keep a removable lid separate.</li>
+<li>Separate drawers from cabinets and doors from frames. Locate plausible slide axes and hinge pivots.</li>
+<li>Give a toy vehicle independently rotatable wheels. Keep blocks separate from each other and from the table.</li>
+</ul>
+<p><strong>Predict mobility explicitly.</strong> A stationary object provides limited evidence about how it could move. Check for motion relative to its support after accounting for camera movement. When direct evidence is missing, use seams, handles, attachment points and likely function to predict fixed, free or articulated behavior. Record confidence, supporting views and any important alternative. Carry one reviewed structure into simulation. Treat alternate geometry or articulation as a separate future study.</p>
 </section>
-<section id="stage-4-recover-the-room-layout" class="level3">
-<h3 class="anchored" data-anchor-id="stage-4-recover-the-room-layout">Stage 4: Recover the room layout</h3>
-<p>Estimate floors, walls, supporting surfaces, furniture placement, room connectivity, and navigable regions.</p>
+<section id="keep-annotations-lightweight" class="level3">
+<h3 class="anchored" data-anchor-id="keep-annotations-lightweight">Keep annotations lightweight</h3>
+<p>Store Blender custom properties or a JSON sidecar keyed by persistent object ID. Include category, likely physical material, construction (solid, hollow, shell or composite), mobility, parent and child parts, support, joint type and location, manufactured-set membership, observed interactions and unresolved ambiguity. Keep visual appearance separate from physical material identity. Defer numerical physics to the next stage.</p>
 </section>
-<section id="stage-5-reconstruct-individual-objects" class="level3">
-<h3 class="anchored" data-anchor-id="stage-5-reconstruct-individual-objects">Stage 5: Reconstruct individual objects</h3>
-<p>Combine asset retrieval with generative 3D reconstruction. Standard furniture and common household objects may be better served by existing asset libraries; unusual toys and objects could be reconstructed with image-to-3D models.</p>
 </section>
-<section id="stage-6-infer-physical-affordances" class="level3">
-<h3 class="anchored" data-anchor-id="stage-6-infer-physical-affordances">Stage 6: Infer physical affordances</h3>
-<p>Decide which objects are movable, which are fixed, which have articulated parts, and which surfaces can support objects. Observed interaction trajectories may give extra evidence about object properties.</p>
+<section id="stage-2-blender-to-mujoco" class="level2">
+<h2 class="anchored" data-anchor-id="stage-2-blender-to-mujoco">Stage 2 · Blender to MuJoCo</h2>
+<section id="build-reusable-priors" class="level3">
+<h3 class="anchored" data-anchor-id="build-reusable-priors">Build reusable priors</h3>
+<p>We plan to estimate a distribution for each unknown property, conditioned on the particular object.</p>
+<p><strong>P</strong>(physical properties ∣ geometry, material, category, construction, role, observations, context)</p>
+<p>Separate <em>aleatoric variation</em> between real objects from <em>epistemic uncertainty</em> about this object. A visible fill line can narrow uncertainty about contents. A distribution for a category may still be broad. Keep known facts fixed and retain plausible variability where evidence is incomplete.</p>
+<p>Use the following order of evidence.</p>
+<ol type="1">
+<li>An informative physical interaction in the recording.</li>
+<li>Reliable manufacturer specifications for an identified product.</li>
+<li>Empirical measurements of comparable objects.</li>
+<li>Material properties and physical calculations.</li>
+<li>A clearly labeled Astra estimate when better evidence is missing.</li>
+</ol>
+<p>Record whether each value is measured, retrieved, calculated or model-estimated, with source, units and assumptions. Reuse a prior across scenes when the category, material and construction fit. Condition it on dimensions and context. Ask Astra for a new prior only when an appropriate one is missing.</p>
+<p>Potential resources to assess include the <a href="https://ycb-benchmarks.s3.amazonaws.com/index.html">YCB Object and Model Set</a>, <a href="https://emma.stanford.edu/downloads.html">Stanford EMMa</a>, <a href="https://www.amazon.science/code-and-datasets/amazon-berkeley-objects-abo-dataset">Amazon Berkeley Objects</a> and VisPhysQuant. Verify which quantities each resource actually measures, its units and permitted uses before adopting it. The initial nominal scene can proceed without integrating a dataset.</p>
 </section>
-<section id="stage-7-compile-a-physics-environment" class="level3">
-<h3 class="anchored" data-anchor-id="stage-7-compile-a-physics-environment">Stage 7: Compile a physics environment</h3>
-<p>Generate collision geometry, physical parameters, articulation constraints, and stable initial configurations.</p>
+<section id="sample-the-physical-causes" class="level3">
+<h3 class="anchored" data-anchor-id="sample-the-physical-causes">Sample the physical causes</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Example</th>
+<th>Sample or estimate</th>
+<th>Derive and check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Wooden block</td>
+<td>Wood density conditional on material and set</td>
+<td>Mass from density times volume, then inertia from mass and dimensions</td>
+</tr>
+<tr class="even">
+<td>Hollow plastic cup</td>
+<td>Polymer and effective wall thickness where unknown</td>
+<td>Material volume of walls and base, excluding the empty interior</td>
+</tr>
+<tr class="odd">
+<td>Opaque bottle</td>
+<td>Empty container mass, then a fill state and a conditional fill fraction</td>
+<td>Total mass, center of mass and inertia under a documented rigid-content approximation</td>
+</tr>
+<tr class="even">
+<td>Toy car</td>
+<td>Component construction and wheel resistance</td>
+<td>Component masses, joint axes and rolling behavior consistent with wheel size</td>
+</tr>
+<tr class="odd">
+<td>Composite object</td>
+<td>Materials and mass distribution of constituent parts</td>
+<td>Combined center of mass and inertia accounting for offsets between parts</td>
+</tr>
+</tbody>
+</table>
+<p>An external mesh may enclose empty space. Use size and construction when conditioning direct mass estimates. A mass draw constrains density and inertia, so avoid drawing related quantities independently.</p>
+<p>Choose a family appropriate to the evidence. A log-normal can describe positive quantities with multiplicative variation, a truncated normal can model a bounded concentration, and a beta distribution can represent a proportion. Use categorical or mixture models for discrete alternatives such as hollow versus solid. Draw the state first and continuous properties second. Use empirical distributions when available. Store physical bounds and, where informative, the 5th, 50th and 95th percentiles. Favor likely values over arbitrary wide uniform ranges.</p>
 </section>
-<section id="stage-8-place-yam-in-the-scene" class="level3">
-<h3 class="anchored" data-anchor-id="stage-8-place-yam-in-the-scene">Stage 8: Place YAM in the scene</h3>
-<p>Use the existing YAM setup in CCWM (<code>ccwm/psi2/robots/yam/mujoco/</code>). Check reachability, camera coverage, and whether the gripper can approach the relevant objects without intersecting the support surface. Record any layout changes.</p>
+<section id="preserve-shared-structure" class="level3">
+<h3 class="anchored" data-anchor-id="preserve-shared-structure">Preserve shared structure</h3>
+<p>For blocks made in the same set, draw the shared wood characteristics once, then allow smaller differences between individual pieces. Different sets can vary more. One possible model is</p>
+<p><strong>log density of block <em>i</em></strong> = material mean + shared set effect + individual variation.</p>
+<p>Use the same logic for cups from a manufactured set or products from one material batch. Allow individual contents or wear to differ. Each tabletop has a single material realization shared by every contact with it.</p>
 </section>
-<section id="stage-9-validate-reconstructed-experiences" class="level3">
-<h3 class="anchored" data-anchor-id="stage-9-validate-reconstructed-experiences">Stage 9: Validate reconstructed experiences</h3>
-<p>Use the initial toy poses and observed contact direction to attempt a comparable interaction with YAM. Let physics determine how the toys move. Check which toy moved, the direction of motion, the order of contacts, and whether the toy stayed supported. Score only visible outcomes and vary uncertain mass and friction values. See <a href="../notes/fidelity-and-challenges.html#fidelity-test">Fidelity and challenges</a>.</p>
+<section id="compile-contact-geometry-and-dynamics" class="level3">
+<h3 class="anchored" data-anchor-id="compile-contact-geometry-and-dynamics">Compile contact geometry and dynamics</h3>
+<p>Keep visual meshes separate from efficient contact shapes. Approximate open containers with bases and walls so a block can enter them. Assign each body’s mass, center of mass and inertia once. Represent free assemblies, sliding drawers and hinged doors with the appropriate joints, limits, damping and friction.</p>
+<p>Use <a href="https://mujoco.readthedocs.io/en/stable/modeling.html#contact-parameters">MuJoCo’s contact rules</a> to specify material pairs where practical. Test the same cup on wood, tile and carpet. Check effective sliding, torsional and rolling friction, compliance and damping in simulation. Calibrate sliding and rebound against observed behavior because real stiffness and restitution have no simple one-parameter mapping. Measure simulation speed alongside stability for policy training.</p>
 </section>
-<section id="stage-10-generate-counterfactual-experience" class="level3">
-<h3 class="anchored" data-anchor-id="stage-10-generate-counterfactual-experience">Stage 10: Generate counterfactual experience</h3>
-<p>Let different exploration policies interact with the reconstructed environment. This produces experience distributions that can’t be obtained from the original recordings.</p>
+<section id="make-world-identity-persistent" class="level3">
+<h3 class="anchored" data-anchor-id="make-world-identity-persistent">Make world identity persistent</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>When properties are assigned</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nominal</td>
+<td>Use central estimates for a deterministic baseline.</td>
+</tr>
+<tr class="even">
+<td><strong>Randomized persistent</strong></td>
+<td>Default randomized mode. Sample once per object per world. Preserve draws through every timestep, interaction, ordinary episode reset, revisit and training checkpoint restore.</td>
+</tr>
+<tr class="odd">
+<td>Episode randomized</td>
+<td>Resample at episode boundaries for a controlled comparison.</td>
+</tr>
+<tr class="even">
+<td>Replay</td>
+<td>Load saved latent states and physical values exactly, including group draws.</td>
+</tr>
+</tbody>
+</table>
+<p>Derive reproducible random streams from a world seed and stable set and object IDs. Save the source scene and inventory versions, seed, object IDs, prior library version, conditional distributions, group effects, sampled states, sampled and derived parameters, provenance, generator version and validation results. Restore the manifest alongside the policy checkpoint. A seed alone may give different results after a library update.</p>
+</section>
+</section>
+<section id="validation-and-experiments" class="level2">
+<h2 class="anchored" data-anchor-id="validation-and-experiments">Validation and experiments</h2>
+<ol type="1">
+<li><strong>Check the model.</strong> Reject invalid masses or inertia tensors, implausible densities, interpenetration, drift at rest, incorrect joint constraints and numerical instability.</li>
+<li><strong>Exercise the objects.</strong> Run drop, slide, push, near-miss, stack and roll tests. Open drawers, close doors and place objects inside containers. Check for excessive sliding and bounce. Record which tests apply to each object.</li>
+<li><strong>Place YAM.</strong> Use the existing YAM setup in CCWM. Check reachability, gripper clearance, support contact and camera coverage. Log any adjustment to scale or pose. Compare visible contact order and motion direction with observed interactions when available.</li>
+<li><strong>Test reproducibility.</strong> Compare a saved world before and after reset and checkpoint restoration. Replay identical controls. Check that independent seeds create meaningful, physically plausible differences.</li>
+<li><strong>Calibrate with independent measurements.</strong> Where measurements exist, test whether about 90% of held-out objects fall inside their predicted 5th–95th percentile intervals. Report coverage by category and interval widths. This evaluates physical priors separately from image reconstruction.</li>
+</ol>
+<p>Vary one choice at a time while keeping the Blender scene fixed. Compare nominal and sampled physics, narrow and broad priors, independent and hierarchical variation, persistence and episode-level resampling, empirical and model-estimated priors, and different realizations of the same household. Evaluate generalization, continual learning and intrinsic exploration. In particular, measure whether episode-level resampling rewards prediction error that a learner cannot reduce.</p>
+</section>
+<section id="implementation-order" class="level2">
+<h2 class="anchored" data-anchor-id="implementation-order">Implementation order</h2>
+<ol type="1">
+<li>Finish one reliable, multi-view Blender scene with functional geometry and a stable object inventory.</li>
+<li>Compile a nominal MuJoCo world, let it settle and pass a small set of YAM interaction tests.</li>
+<li>Add reusable priors, seeded sampling and world replay.</li>
+<li>Extend to hierarchical variation, material-pair interactions, automated validation at scale and empirical calibration.</li>
+</ol>
+<p>Use Python for repeated numerical work. Return to Astra if a validation failure requires semantic judgment or a structural correction. Reuse the existing scene for every subsequent seed.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

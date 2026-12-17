@@ -124,40 +124,29 @@
     "href": "approach/real2sim.html",
     "title": "3  Real2Sim",
     "section": "",
-    "text": "3.1 From a recording to a scene\nCan we turn a short BabyView recording into a scene where YAM can try a different action? Start with a few movable toys on a single surface in MuJoCo. A useful first scene lets the robot reproduce an observed interaction and explore alternatives.\nWe propose an agent that builds a scene, inspects the simulation, and revises it. The reconstruction method is still open.",
+    "text": "3.1 Reconstruct the scene once\nCan experience in a small set of reconstructed homes teach a robot physical skills that transfer to new environments? We want to vary the physics a developing agent encounters while holding the rooms and objects it sees constant. The same environments will support both intrinsic exploration and learning guided by children’s interactions.\nVideo → Blender. Give Astra every distinct, sharp view that passes screening. Use the clip audit to check coverage. Build one coherent estimate of the room, then refine individual objects against several camera views. Preserve functional geometry such as the inside of a cup, a removable lid or the gap around a drawer.\nGive each object a stable ID and record its material, construction, parts, supports and likely mobility. A stationary object might still be loose. Distinguish observed motion from a prediction based on its shape or attachments.",
     "crumbs": [
       "Approach",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Real2Sim</span>"
     ]
   },
   {
-    "objectID": "approach/real2sim.html#from-a-recording-to-a-scene",
-    "href": "approach/real2sim.html#from-a-recording-to-a-scene",
+    "objectID": "approach/real2sim.html#generate-many-physical-worlds",
+    "href": "approach/real2sim.html#generate-many-physical-worlds",
     "title": "3  Real2Sim",
-    "section": "",
-    "text": "Select a play area. Find clear views of the toys at rest. Set aside a later interaction for validation. Use the clip audit to check visibility, camera motion, and coverage.\nBuild the scene. Estimate the support surface, object sizes, and relative poses. Retrieve or generate separate assets for movable toys. Record which properties we observed and which we assumed, especially scale, mass, and friction.\nCheck and revise. Load the scene in MuJoCo. Render it from the estimated camera poses, compare object positions with the recording, and let the scene settle under gravity. Correct floating, overlapping, or unstable objects.",
+    "section": "3.2 Generate many physical worlds",
+    "text": "3.2 Generate many physical worlds\nBlender → MuJoCo. An opaque bottle may be empty or full. The same visible shape is compatible with different masses, centers of mass and inertias. We plan to use Python to sample the hidden state and derive these properties together. The Blender geometry and appearance stay fixed.\nBy default, sample each world once. The agent should encounter the same bottle across repeated pushes, resets and revisits. Comparing this with episode-level randomization lets us ask whether curiosity rewards learning persistent properties or responding to artificial unpredictability.",
     "crumbs": [
       "Approach",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Real2Sim</span>"
     ]
   },
   {
-    "objectID": "approach/real2sim.html#put-yam-in-the-scene",
-    "href": "approach/real2sim.html#put-yam-in-the-scene",
+    "objectID": "approach/real2sim.html#first-test-with-yam",
+    "href": "approach/real2sim.html#first-test-with-yam",
     "title": "3  Real2Sim",
-    "section": "3.2 Put YAM in the scene",
-    "text": "3.2 Put YAM in the scene\nUse the existing YAM MuJoCo setup in CCWM as the starting point. Position the robot relative to the reconstructed surface so its gripper can reach the toys. Keep their relative layout and scale fixed where possible. Record any changes needed for reachability.\nThe first check can use a synthetic block scene. Save the starting state and replay one push and one near miss. The gripper should move a block through contact, and the block should remain still when the gripper misses.",
-    "crumbs": [
-      "Approach",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Real2Sim</span>"
-    ]
-  },
-  {
-    "objectID": "approach/real2sim.html#check-the-reconstruction",
-    "href": "approach/real2sim.html#check-the-reconstruction",
-    "title": "3  Real2Sim",
-    "section": "3.3 Check the reconstruction",
-    "text": "3.3 Check the reconstruction\nReturn to the held-out interaction. Ask YAM to push from a comparable point and direction. Let MuJoCo determine the outcome. Check which objects move, in what order, and in which direction. Vary uncertain physics parameters to see which conclusions hold.\nThe output for both policy studies is a resettable YAM scene with a common controller, camera configuration, and record of each object’s initial state. See the full pipeline, public SimFoundry test, and fidelity study.",
+    "section": "3.3 First test with YAM",
+    "text": "3.3 First test with YAM\nStart with one stable nominal scene, a reachable object and a support surface. Use the existing YAM controller in CCWM. Check that a push moves the object and a near miss leaves it at rest. Record any changes needed for reachability. Then vary the seed, replay saved worlds and measure which outcomes change.\nSee the physical world generation plan, public SimFoundry test and fidelity study.",
     "crumbs": [
       "Approach",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Real2Sim</span>"
@@ -1223,29 +1212,73 @@
     "href": "notes/pipeline-stages.html#end-to-end-loop-with-reconstruction",
     "title": "System and pipeline (long form)",
     "section": "End-to-end loop with reconstruction",
-    "text": "End-to-end loop with reconstruction\n\nSelect a BabyView play area and reserve a separate interaction to validate the reconstruction.\nBuild and check the scene with YAM in MuJoCo.\nTrain curiosity policies using intrinsic objectives. In parallel, train policies with guidance from observed interactions.\nApply the same evaluation and transfer tests to both.\n\nThe crucial scientific advantage is that the data-generation process becomes experimentally controllable.",
+    "text": "End-to-end loop with reconstruction\n\nReconstruct one coherent play area in Blender using every usable view.\nGenerate and validate persistent physical worlds in MuJoCo with YAM.\nTrain curiosity policies using intrinsic objectives. In parallel, train policies with guidance from observed interactions.\nApply the same evaluation and transfer tests to both.\n\nThe crucial scientific advantage is that the data-generation process becomes experimentally controllable.",
     "crumbs": [
       "Plan",
       "System and pipeline (long form)"
     ]
   },
   {
-    "objectID": "notes/pipeline-stages.html#candidate-tools",
-    "href": "notes/pipeline-stages.html#candidate-tools",
+    "objectID": "notes/pipeline-stages.html#related-tools-and-baselines",
+    "href": "notes/pipeline-stages.html#related-tools-and-baselines",
     "title": "System and pipeline (long form)",
-    "section": "Candidate tools",
-    "text": "Candidate tools\n\n\n\nTool\nWhat it does\nCovers\n\n\n\n\nSAM 3\nObject segmentation and tracking\nObjects, Motion\n\n\nSAM 3D Objects\nTextured object reconstruction\nObjects\n\n\nHaWoR\nEgocentric hand and camera tracking\nMotion\n\n\nROSE\nScene, object, and trajectory reconstruction from casual video\nEnvironment, Objects, Motion\n\n\nSimFoundry\nModular, automated object-centric Real2Sim\nEnd-to-end (tabletop)\n\n\nACDC\nAsset retrieval into digital cousins\nObjects, Environment\n\n\nURDFormer\nImage → articulated URDF\nObjects (articulation)\n\n\nWorldComposer\nMulti-room environments from panoramas\nEnvironment\n\n\nAHa-3D\nCoding-agent scene construction with 3D feedback\nEnd-to-end (scene program)\n\n\nReal2Gym\nAgentic real-to-sim reconstruction\nEnd-to-end\n\n\nRoboCasa\nInteractive household environments\nEnvironment\n\n\nYAM in MuJoCo\nRobot manipulation in the reconstructed scene\nStarting robot\n\n\nMuJoCo Menagerie\nArticulated hand models\nPossible comparison\n\n\nMIMo / MIMo v2\nInfant body and senses in MuJoCo\nPossible comparison\n\n\nDevEv\nCalibrated playroom geometry plus infant behavior\nEnvironment\n\n\n\nGap: no tool identifies physics (mass, friction). SimFoundry and similar methods assign plausible values from semantic priors; see Physical system identification.",
+    "section": "Related tools and baselines",
+    "text": "Related tools and baselines\n\n\n\nTool\nWhat it does\nCovers\n\n\n\n\nSAM 3\nObject segmentation and tracking\nObjects, Motion\n\n\nSAM 3D Objects\nTextured object reconstruction\nObjects\n\n\nHaWoR\nEgocentric hand and camera tracking\nMotion\n\n\nROSE\nScene, object, and trajectory reconstruction from casual video\nEnvironment, Objects, Motion\n\n\nSimFoundry\nModular, automated object-centric Real2Sim\nEnd-to-end (tabletop)\n\n\nACDC\nAsset retrieval into digital cousins\nObjects, Environment\n\n\nURDFormer\nImage → articulated URDF\nObjects (articulation)\n\n\nWorldComposer\nMulti-room environments from panoramas\nEnvironment\n\n\nAHa-3D\nCoding-agent scene construction with 3D feedback\nEnd-to-end (scene program)\n\n\nReal2Gym\nAgentic real-to-sim reconstruction\nEnd-to-end\n\n\nRoboCasa\nInteractive household environments\nEnvironment\n\n\nYAM in MuJoCo\nRobot manipulation in the reconstructed scene\nStarting robot\n\n\nMuJoCo Menagerie\nArticulated hand models\nPossible comparison\n\n\nMIMo / MIMo v2\nInfant body and senses in MuJoCo\nPossible comparison\n\n\nDevEv\nCalibrated playroom geometry plus infant behavior\nEnvironment\n\n\n\nSee Physical system identification for the distinction between estimating dynamics from evidence and sampling plausible values.",
     "crumbs": [
       "Plan",
       "System and pipeline (long form)"
     ]
   },
   {
-    "objectID": "notes/pipeline-stages.html#full-pipeline-stages",
-    "href": "notes/pipeline-stages.html#full-pipeline-stages",
+    "objectID": "notes/pipeline-stages.html#world-generation",
+    "href": "notes/pipeline-stages.html#world-generation",
     "title": "System and pipeline (long form)",
-    "section": "Full pipeline stages",
-    "text": "Full pipeline stages\n\nStage 1: Select reconstructable recording segments\nUse the clip audit to find segments with enough coverage of a local area. Adjacent intervals can provide complementary views. Check that the layout stayed fixed before combining them. Reserve a separate interaction for validation.\n\n\nStage 2: Recover camera motion and scene geometry\nUse visual reconstruction, depth estimation, and possibly the inertial data to estimate camera trajectories and environment geometry.\n\n\nStage 3: Identify static and dynamic components\nSeparate persistent structures, movable objects, people, and other dynamic elements.\n\n\nStage 4: Recover the room layout\nEstimate floors, walls, supporting surfaces, furniture placement, room connectivity, and navigable regions.\n\n\nStage 5: Reconstruct individual objects\nCombine asset retrieval with generative 3D reconstruction. Standard furniture and common household objects may be better served by existing asset libraries; unusual toys and objects could be reconstructed with image-to-3D models.\n\n\nStage 6: Infer physical affordances\nDecide which objects are movable, which are fixed, which have articulated parts, and which surfaces can support objects. Observed interaction trajectories may give extra evidence about object properties.\n\n\nStage 7: Compile a physics environment\nGenerate collision geometry, physical parameters, articulation constraints, and stable initial configurations.\n\n\nStage 8: Place YAM in the scene\nUse the existing YAM setup in CCWM (ccwm/psi2/robots/yam/mujoco/). Check reachability, camera coverage, and whether the gripper can approach the relevant objects without intersecting the support surface. Record any layout changes.\n\n\nStage 9: Validate reconstructed experiences\nUse the initial toy poses and observed contact direction to attempt a comparable interaction with YAM. Let physics determine how the toys move. Check which toy moved, the direction of motion, the order of contacts, and whether the toy stayed supported. Score only visible outcomes and vary uncertain mass and friction values. See Fidelity and challenges.\n\n\nStage 10: Generate counterfactual experience\nLet different exploration policies interact with the reconstructed environment. This produces experience distributions that can’t be obtained from the original recordings.",
+    "section": "One reconstruction, many physical worlds",
+    "text": "One reconstruction, many physical worlds\nResearch plan. We want to learn how much physical intelligence can emerge from repeated exploration with a limited, developmentally realistic set of rooms and objects. Holding appearance fixed while varying physics lets us test what agents learn about objects beyond their appearance.\nA useful example is an opaque bottle. The video may constrain its dimensions and pose without showing its contents. We can keep one editable visual asset and give different simulated agents experience with an empty, partly filled or full bottle. Within each agent’s world, the contents stay consistent across interactions unless the task explicitly changes them.\n\nSeparate the five artifacts\n\n\n\n\n\n\n\n\nArtifact\nWhat it contains\nWhen it changes\n\n\n\n\nBlender scene\nOne coherent room, cameras, meshes, visible materials, object transforms and functional parts\nNew visual evidence or a geometry correction\n\n\nSemantic inventory\nStable IDs, object and part relationships, observed evidence and unresolved assumptions\nA structural or semantic correction\n\n\nPhysical prior library\nVersioned distributions, units, bounds, correlations, applicability and provenance\nBetter evidence or a missing category\n\n\nMuJoCo generator\nPython for seeded sampling, collision construction, MJCF compilation and validation\nChanges to the simulation method\n\n\nWorld manifest\nSeeds, draws, derived properties and validation results for one realization\nA new world, with prior manifests retained for replay\n\n\n\nThe target is 1,000 new realizations with zero additional Astra calls once a scene and its priors are ready. This is a design goal. Cache object specifications, assets and collision shapes. Track inference use, wall time, failure rates and retries by stage to check where scaling costs arise.",
+    "crumbs": [
+      "Plan",
+      "System and pipeline (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/pipeline-stages.html#stage-1-video-to-blender",
+    "href": "notes/pipeline-stages.html#stage-1-video-to-blender",
+    "title": "System and pipeline (long form)",
+    "section": "Stage 1 · Video to Blender",
+    "text": "Stage 1 · Video to Blender\nUse the clip audit to assess sharpness, face screening, camera movement and room coverage. Supply all distinct usable observations and their capture order. Connect views through shared features. Check that the layout is consistent before combining adjacent recording intervals.\nAstra will infer camera poses, a shared metric scale, object boundaries and the layout of walls, floors, supports and furniture. Save the best-supported interpretation. Compare renders from multiple recorded viewpoints, then revisit individual objects in enlarged crops. Check identity, shape, dimensions, orientation, color, texture, relative placement, overlap and contact. Mark any hidden surfaces, inferred attachments and uncertain scale. Preserve checkpoints for correcting mistakes.\n\nPreserve what objects can do\n\nModel a cup or bowl with a usable interior. Keep a removable lid separate.\nSeparate drawers from cabinets and doors from frames. Locate plausible slide axes and hinge pivots.\nGive a toy vehicle independently rotatable wheels. Keep blocks separate from each other and from the table.\n\nPredict mobility explicitly. A stationary object provides limited evidence about how it could move. Check for motion relative to its support after accounting for camera movement. When direct evidence is missing, use seams, handles, attachment points and likely function to predict fixed, free or articulated behavior. Record confidence, supporting views and any important alternative. Carry one reviewed structure into simulation. Treat alternate geometry or articulation as a separate future study.\n\n\nKeep annotations lightweight\nStore Blender custom properties or a JSON sidecar keyed by persistent object ID. Include category, likely physical material, construction (solid, hollow, shell or composite), mobility, parent and child parts, support, joint type and location, manufactured-set membership, observed interactions and unresolved ambiguity. Keep visual appearance separate from physical material identity. Defer numerical physics to the next stage.",
+    "crumbs": [
+      "Plan",
+      "System and pipeline (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/pipeline-stages.html#stage-2-blender-to-mujoco",
+    "href": "notes/pipeline-stages.html#stage-2-blender-to-mujoco",
+    "title": "System and pipeline (long form)",
+    "section": "Stage 2 · Blender to MuJoCo",
+    "text": "Stage 2 · Blender to MuJoCo\n\nBuild reusable priors\nWe plan to estimate a distribution for each unknown property, conditioned on the particular object.\nP(physical properties ∣ geometry, material, category, construction, role, observations, context)\nSeparate aleatoric variation between real objects from epistemic uncertainty about this object. A visible fill line can narrow uncertainty about contents. A distribution for a category may still be broad. Keep known facts fixed and retain plausible variability where evidence is incomplete.\nUse the following order of evidence.\n\nAn informative physical interaction in the recording.\nReliable manufacturer specifications for an identified product.\nEmpirical measurements of comparable objects.\nMaterial properties and physical calculations.\nA clearly labeled Astra estimate when better evidence is missing.\n\nRecord whether each value is measured, retrieved, calculated or model-estimated, with source, units and assumptions. Reuse a prior across scenes when the category, material and construction fit. Condition it on dimensions and context. Ask Astra for a new prior only when an appropriate one is missing.\nPotential resources to assess include the YCB Object and Model Set, Stanford EMMa, Amazon Berkeley Objects and VisPhysQuant. Verify which quantities each resource actually measures, its units and permitted uses before adopting it. The initial nominal scene can proceed without integrating a dataset.\n\n\nSample the physical causes\n\n\n\n\n\n\n\n\nExample\nSample or estimate\nDerive and check\n\n\n\n\nWooden block\nWood density conditional on material and set\nMass from density times volume, then inertia from mass and dimensions\n\n\nHollow plastic cup\nPolymer and effective wall thickness where unknown\nMaterial volume of walls and base, excluding the empty interior\n\n\nOpaque bottle\nEmpty container mass, then a fill state and a conditional fill fraction\nTotal mass, center of mass and inertia under a documented rigid-content approximation\n\n\nToy car\nComponent construction and wheel resistance\nComponent masses, joint axes and rolling behavior consistent with wheel size\n\n\nComposite object\nMaterials and mass distribution of constituent parts\nCombined center of mass and inertia accounting for offsets between parts\n\n\n\nAn external mesh may enclose empty space. Use size and construction when conditioning direct mass estimates. A mass draw constrains density and inertia, so avoid drawing related quantities independently.\nChoose a family appropriate to the evidence. A log-normal can describe positive quantities with multiplicative variation, a truncated normal can model a bounded concentration, and a beta distribution can represent a proportion. Use categorical or mixture models for discrete alternatives such as hollow versus solid. Draw the state first and continuous properties second. Use empirical distributions when available. Store physical bounds and, where informative, the 5th, 50th and 95th percentiles. Favor likely values over arbitrary wide uniform ranges.\n\n\nPreserve shared structure\nFor blocks made in the same set, draw the shared wood characteristics once, then allow smaller differences between individual pieces. Different sets can vary more. One possible model is\nlog density of block i = material mean + shared set effect + individual variation.\nUse the same logic for cups from a manufactured set or products from one material batch. Allow individual contents or wear to differ. Each tabletop has a single material realization shared by every contact with it.\n\n\nCompile contact geometry and dynamics\nKeep visual meshes separate from efficient contact shapes. Approximate open containers with bases and walls so a block can enter them. Assign each body’s mass, center of mass and inertia once. Represent free assemblies, sliding drawers and hinged doors with the appropriate joints, limits, damping and friction.\nUse MuJoCo’s contact rules to specify material pairs where practical. Test the same cup on wood, tile and carpet. Check effective sliding, torsional and rolling friction, compliance and damping in simulation. Calibrate sliding and rebound against observed behavior because real stiffness and restitution have no simple one-parameter mapping. Measure simulation speed alongside stability for policy training.\n\n\nMake world identity persistent\n\n\n\n\n\n\n\nMode\nWhen properties are assigned\n\n\n\n\nNominal\nUse central estimates for a deterministic baseline.\n\n\nRandomized persistent\nDefault randomized mode. Sample once per object per world. Preserve draws through every timestep, interaction, ordinary episode reset, revisit and training checkpoint restore.\n\n\nEpisode randomized\nResample at episode boundaries for a controlled comparison.\n\n\nReplay\nLoad saved latent states and physical values exactly, including group draws.\n\n\n\nDerive reproducible random streams from a world seed and stable set and object IDs. Save the source scene and inventory versions, seed, object IDs, prior library version, conditional distributions, group effects, sampled states, sampled and derived parameters, provenance, generator version and validation results. Restore the manifest alongside the policy checkpoint. A seed alone may give different results after a library update.",
+    "crumbs": [
+      "Plan",
+      "System and pipeline (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/pipeline-stages.html#validation-and-experiments",
+    "href": "notes/pipeline-stages.html#validation-and-experiments",
+    "title": "System and pipeline (long form)",
+    "section": "Validation and experiments",
+    "text": "Validation and experiments\n\nCheck the model. Reject invalid masses or inertia tensors, implausible densities, interpenetration, drift at rest, incorrect joint constraints and numerical instability.\nExercise the objects. Run drop, slide, push, near-miss, stack and roll tests. Open drawers, close doors and place objects inside containers. Check for excessive sliding and bounce. Record which tests apply to each object.\nPlace YAM. Use the existing YAM setup in CCWM. Check reachability, gripper clearance, support contact and camera coverage. Log any adjustment to scale or pose. Compare visible contact order and motion direction with observed interactions when available.\nTest reproducibility. Compare a saved world before and after reset and checkpoint restoration. Replay identical controls. Check that independent seeds create meaningful, physically plausible differences.\nCalibrate with independent measurements. Where measurements exist, test whether about 90% of held-out objects fall inside their predicted 5th–95th percentile intervals. Report coverage by category and interval widths. This evaluates physical priors separately from image reconstruction.\n\nVary one choice at a time while keeping the Blender scene fixed. Compare nominal and sampled physics, narrow and broad priors, independent and hierarchical variation, persistence and episode-level resampling, empirical and model-estimated priors, and different realizations of the same household. Evaluate generalization, continual learning and intrinsic exploration. In particular, measure whether episode-level resampling rewards prediction error that a learner cannot reduce.",
+    "crumbs": [
+      "Plan",
+      "System and pipeline (long form)"
+    ]
+  },
+  {
+    "objectID": "notes/pipeline-stages.html#implementation-order",
+    "href": "notes/pipeline-stages.html#implementation-order",
+    "title": "System and pipeline (long form)",
+    "section": "Implementation order",
+    "text": "Implementation order\n\nFinish one reliable, multi-view Blender scene with functional geometry and a stable object inventory.\nCompile a nominal MuJoCo world, let it settle and pass a small set of YAM interaction tests.\nAdd reusable priors, seeded sampling and world replay.\nExtend to hierarchical variation, material-pair interactions, automated validation at scale and empirical calibration.\n\nUse Python for repeated numerical work. Return to Astra if a validation failure requires semantic judgment or a structural correction. Reuse the existing scene for every subsequent seed.",
     "crumbs": [
       "Plan",
       "System and pipeline (long form)"
