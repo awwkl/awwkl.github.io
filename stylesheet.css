@@ -140,3 +140,32 @@ h3 {
 span.highlight {
   background-color: #ffffd0;
 }
+.navbutton {
+  display: inline-block;
+  padding: 5px 16px;
+  border: 1px solid #1772d0;
+  border-radius: 16px;
+  font-size: 14px;
+  color: #1772d0;
+}
+
+.navbutton:hover,
+.navbutton:focus {
+  border-color: #f09228;
+  color: #f09228;
+}
+
+.toplink {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  z-index: 1;
+  font-size: 16px;
+}
+
+/* room for the top-left Blog link when the header row gets short */
+@media (max-width: 800px) {
+  .name {
+    padding-top: 36px;
+  }
+}
