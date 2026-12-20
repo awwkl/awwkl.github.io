@@ -72,8 +72,8 @@ button:hover{background:#f0f7fe}
 <p><strong>Imagine, then answer.</strong> World modeling extends these streams beyond observed scenes through <em>counterfactual simulation</em>.</p>
 <p>“Move the box 0.8 m right… Is the cup hidden?”</p>
 <p>Ψ-0.6 predicts the motion, renders the outcome, and answers. Crucially, <strong>the reasoner and imaginer are the same model</strong>.</p>
-<p>Trained on simulated rooms, it transfers to real robot tabletops: different scene scale &amp; objects! On FlowBench-Real, fine-tuning on simulated examples alone improves accuracy from 37.5% to <strong>51.4%</strong>.</p>
-<p>Policy prediction and world simulation could then become different queries to the same model, extending the unified interface from perception and imagination to <a href="https://neuroailab.github.io/psiborg/">physical control</a>.</p>
+<p>Ψ-0.6 transfers from simulated rooms to real robot tabletops. Fine-tuning on simulated examples alone raises FlowBench-Real accuracy from 37.5% to <strong>51.4%</strong>.</p>
+<p>Building on the same <a href="https://arxiv.org/abs/2509.09737">PSI architecture</a>, we extend this unified interface from perception and imagination to physical control in <a href="https://neuroailab.github.io/psiborg/">PSIBorg</a>. Policy prediction and world simulation become different queries to the same model.</p>
 <h2>3. RL learns adaptive streams of thought</h2>
 <p>How can an AI system learn which representations are useful for solving problems in the physical world?</p>
 <p>One model produces every step, so the whole stream of thought can be optimized end-to-end from task feedback. Ψ-0.6 learns which representation to reason through for each question.</p>
