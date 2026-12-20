@@ -31,18 +31,6 @@ button:hover{background:#f0f7fe}
 .post .ref{overflow-wrap:anywhere;color:#525c67}
 .post h2{margin-top:40px}
 .post .mindcube>a{display:block;cursor:zoom-in}
-.post .mindcube>a span{display:block;overflow:hidden}
-.post .mindcube>a span+span{display:none}
-.post .mindcube figcaption{max-width:720px;margin-inline:auto}
-.post .mindcube img{border-radius:0;max-width:none}
-@media(min-width:800px){
- .post .mindcube{margin-inline:max(-180px,calc(390px - 50vw))}
-}
-@media(max-width:799px){
- .post .mindcube>a span img{width:154.8%}
- .post .mindcube>a span+span{display:block;max-width:420px;margin:20px auto 0}
- .post .mindcube>a span+span img{width:282.49%;margin-left:-182.49%}
-}
 </style>
 </head>
 <body>
@@ -73,8 +61,7 @@ button:hover{background:#f0f7fe}
 <p>On MindCube, a challenging benchmark of multi-view spatial reasoning, Ψ-0.6 uses <em>inverse dynamics</em>: predict relative camera poses, select the real input view matching the question’s requested turn, and read the answer from it. Using inverse dynamics, Ψ-0.6 reaches <strong>57.7%</strong>, compared to 49.7% answering directly from images.</p>
 <figure class="mindcube">
 <a href="media/mindcube-ac.png" aria-label="Open the full-resolution MindCube figure">
-<span><img loading="lazy" width="2400" height="1132" src="media/mindcube-ac.png" alt="MindCube examples for Rotation, Around and Among, with accuracy by model. On Rotation, the compositional prompt scores 58% versus 34% for RGB plus depth."></span>
-<span aria-hidden="true"><img loading="lazy" width="2400" height="1132" src="media/mindcube-ac.png" alt=""></span>
+<img loading="lazy" width="2400" height="1132" src="media/mindcube-ac.png" alt="MindCube examples for Rotation, Around and Among, with accuracy by model. On Rotation, the compositional prompt scores 58% versus 34% for RGB plus depth.">
 </a>
 <figcaption><span><a href="https://arxiv.org/pdf/2610.32177#page=8">Figure 4.</a> Spatial intelligence reasoning on MindCube. (A) Benchmark categories, adapted from <a href="https://arxiv.org/abs/2506.21458">Wang et al.</a> (C) Accuracy for zero-shot and benchmark-trained systems.</span></figcaption>
 </figure>
@@ -92,15 +79,10 @@ button:hover{background:#f0f7fe}
 <p>Repeated-action questions can elicit sequences of optical-flow predictions, object interactions can combine depth and flow, and observer-motion questions can combine depth with camera motion.</p>
 <p>Across four unseen benchmarks, the learned policy achieved a mean relative gain of <strong>9.0%</strong> over video-only question answering. This <a href="https://neuroailab.github.io/psi-website/blog/psi-0-6.html">comparison</a> used precomputed streams scored by a frozen copy of the model.</p>
 <h2 id="discussion">Discussion</h2>
-<h3>Why do intermediate representations help?</h3>
-<p>One might ask why such intermediates should be useful when all the information is contained in the original video itself. But the same is true in mathematical reasoning. All the information is contained in the problem statement, yet intermediate chains of thought can decompose a difficult computation into simpler steps, improving a model’s final output.</p>
-<p>Geometric representations can play an analogous role for visual reasoning, exposing depth, motion, correspondence, and camera transformation.</p>
-<h3>Learning from the same experience</h3>
-<p>A single video supplies multiple aligned, structured views of the same underlying physical event. Predicting several such representations may improve <a href="https://awwkl.github.io/blog/data-efficiency-gap/">sample efficiency</a>, particularly when both the quantity and diversity of data are limited. We showed that a <a href="https://arxiv.org/abs/2604.10333">Zero-shot World Model (ZWM)</a> can be learned from <a href="https://awwkl.github.io/blog/zero-shot-world-models/">the first-person experience of a single child</a>.</p>
-<p>Within a shared predictive interface, observations in any modality can supply feedback for learning how to reason through others. Given a video, a stream of thought through depth, optical flow, or camera motion could be rewarded by how well it supports predictions of future visual input.</p>
-<h3>Discovering new representations</h3>
 <blockquote><p>“Solving a problem simply means representing it so as to make the solution transparent.” — Herbert A. Simon, <em>The Sciences of the Artificial</em></p></blockquote>
-<p><strong>Test-time compute gave AI more time to think. Now we give it more <em>ways</em> to think.</strong></p>
+<p>Chain-of-thought fixed the medium of thought: language. Adaptive streams of thought make it a choice: words, geometry, motion, or an imagined scene, picked step by step. <strong>Test-time compute gave AI more time to think. Now we give it more <em>ways</em> to think.</strong></p>
+<p>One might ask why such intermediates should be useful when all the information is contained in the original video itself. But the same is true in mathematical reasoning. All the information is contained in the problem statement, yet intermediate chains of thought can decompose a difficult computation into simpler steps. Geometric representations can play an analogous role for visual reasoning, exposing depth, motion, correspondence, and camera transformation.</p>
+<p>A single video supplies multiple aligned, structured views of the same underlying physical event. Predicting several such representations may improve <a href="https://awwkl.github.io/blog/data-efficiency-gap/">sample efficiency</a>, particularly when both the quantity and diversity of data are limited. We showed that a <a href="https://arxiv.org/abs/2604.10333">Zero-shot World Model (ZWM)</a> can be learned from <a href="https://awwkl.github.io/blog/zero-shot-world-models/">the first-person experience of a single child</a>. Within a shared predictive interface, observations in any modality can supply feedback for learning how to reason through others. A stream of thought through depth or motion could be rewarded by how well it supports predictions of future visual input.</p>
 <p>Ψ-0.6 currently reasons through deliberately chosen abstractions whose physical meaning is known in advance. Adaptive streams of thought learn <em>which</em> of these representations to use and <em>when</em>. Future systems could instead ask <em>which intermediate representations should exist at all</em>.</p>
 <hr>
 <p class="ref">Khai Loong Aw*, Klemen Kotar*, Baihan Zhang*, Yifan Liu*, Lilian Chen, Atlas Kazemian, Rahul Venkatesh, and Daniel Yamins. <a href="https://arxiv.org/abs/2610.32177">Ψ-0.6: Adaptive Streams of Thought in a Unified Vision-Language World Model</a>. ICLR 2027.</p>
