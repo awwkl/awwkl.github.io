@@ -86,41 +86,6 @@ section h2 {
   aspect-ratio: 16 / 9;
 }
 
-.entry .task-preview {
-  position: relative;
-  container-type: inline-size;
-  overflow: hidden;
-  background: #010205;
-  pointer-events: none;
-}
-
-.task-preview img,
-.task-preview video,
-.task-preview span {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.task-preview video {
-  visibility: hidden;
-}
-
-.task-preview video.playing {
-  visibility: visible;
-}
-
-.task-preview span {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse 21% 24%, #030713 45%, #030713f5 60%, transparent 100%);
-  font: 700 10cqi/1 'Lato', sans-serif;
-  letter-spacing: -0.03em;
-  color: white;
-  text-shadow: 0 0 0.35em #6089e4;
-}
-
 .etext {
   display: flex;
   flex-direction: column;
