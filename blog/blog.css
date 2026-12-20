@@ -82,6 +82,10 @@ section h2 {
   background: #f3f3f3;
 }
 
+#robotics .thumb {
+  aspect-ratio: 16 / 9;
+}
+
 .etext {
   display: flex;
   flex-direction: column;
@@ -238,11 +242,13 @@ section h2 {
     width: 100%;
   }
 
-  #learning-from-little .entry {
+  #learning-from-little .entry,
+  #robotics .entry {
     flex-direction: row;
   }
 
-  #learning-from-little .thumb {
+  #learning-from-little .thumb,
+  #robotics .thumb {
     width: 30%;
   }
 
