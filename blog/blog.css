@@ -64,14 +64,6 @@ section h2 {
   margin: 0 0 8px;
 }
 
-.banner {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 8px 0 12px;
-  border-radius: 4px;
-}
-
 .entry {
   display: flex;
   gap: 20px;
@@ -244,6 +236,14 @@ section h2 {
 
   .entry .thumb {
     width: 100%;
+  }
+
+  #learning-from-little .entry {
+    flex-direction: row;
+  }
+
+  #learning-from-little .thumb {
+    width: 30%;
   }
 
   .post h1 {
