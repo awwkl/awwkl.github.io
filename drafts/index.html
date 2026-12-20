@@ -30,6 +30,19 @@ button{border:1px solid #ccd7e1;background:#fff;font:inherit;color:#155fa6;paddi
 button:hover{background:#f0f7fe}
 .post .ref{overflow-wrap:anywhere;color:#525c67}
 .post h2{margin-top:40px}
+.post .mindcube>a{display:block;cursor:zoom-in}
+.post .mindcube>a span{display:block;overflow:hidden}
+.post .mindcube>a span+span{display:none}
+.post .mindcube figcaption{max-width:720px;margin-inline:auto}
+.post .mindcube img{border-radius:0;max-width:none}
+@media(min-width:800px){
+ .post .mindcube{margin-inline:max(-180px,calc(390px - 50vw))}
+}
+@media(max-width:799px){
+ .post .mindcube>a span img{width:154.8%}
+ .post .mindcube>a span+span{display:block;max-width:420px;margin:20px auto 0}
+ .post .mindcube>a span+span img{width:282.49%;margin-left:-182.49%}
+}
 </style>
 </head>
 <body>
@@ -43,37 +56,55 @@ button:hover{background:#f0f7fe}
 <p>Humans reason flexibly about the physical world, shifting between different forms of inference as a problem unfolds. When assembling furniture, we read instructions, change viewpoint, and mentally rotate a panel to imagine whether it will fit.</p>
 <p>Introducing <strong>Ψ-0.6</strong>, one model that reasons in <em>streams of thought</em>: words, depth, motion, camera pose, and imagined scenes. And it learns when to use which!</p>
 <p>Ψ-0.6 makes two key breakthroughs. First, it thinks beyond words, in streams of thought. Second, it learns how to think: which representation to use, and when.</p>
-<p>Ψ-0.6 surpasses leading open-weight models on complex spatial reasoning. On MindCube (zero-shot), Ψ-0.6 beats generalist VLMs like Qwen3-VL and spatial specialists alike. On FlowBench, Ψ-0.6 outperforms other world models at predicting how objects move.</p>
+<p>On <a href="https://arxiv.org/abs/2506.21458">MindCube</a> (zero-shot), Ψ-0.6 beats generalist VLMs like Qwen3-VL and spatial specialists alike. On <a href="https://github.com/liuyifan22/FlowBench">FlowBench</a>, Ψ-0.6 outperforms other world models at predicting how objects move.</p>
 <p>We build Ψ-0.6 by extending a familiar LLM recipe beyond language:</p>
 <ol><li>One model with diverse capabilities</li><li>A prompt interface that composes them</li><li>Reinforcement learning (RL) on outcomes, shaping intermediate reasoning steps</li></ol>
 <h2>1. One model</h2>
-<p>Vision encoders estimate and perceive, vision-language models (VLMs) describe and answer, and world models (WMs) predict and imagine — each with a separate architecture, training, and interface. This separation makes it difficult to compose these capabilities within a shared reasoning process and jointly optimize how these models’ predictions are generated and used through downstream task feedback.</p>
+<p>Vision encoders estimate and perceive, vision-language models (VLMs) describe and answer, and world models (WMs) predict and imagine — each with a separate architecture, training, and interface.</p>
 <p>Ψ-0.6 combines a VLM and a world model: images, text, camera pose, depth, flow, and point tracks share one vocabulary and one 8B transformer.</p>
 <p><strong>Every task is a token ordering:</strong> perceiving, describing, and simulating become different questions to the same weights.</p>
 <figure><video class="loop" preload="metadata" controls playsinline muted loop aria-describedby="one-model" src="media/one-model.mp4"></video>
 <figcaption id="one-model"><span>One model becomes perceiver, VLM, world model, reasoner, and policy.</span><button hidden type="button">Play</button></figcaption></figure>
 <h2>2. One interface</h2>
 <p><strong>Any output can be the next input.</strong> A camera pose is an <em>estimate</em> when inferred from two images, a <em>command</em> when used to render a view, and a <em>thought</em> when used to answer a question.</p>
-<p>Text, depth, flow, and camera pose are complementary projections of the world. Unification thus turns representations into reasoning operations: the same model can generate them, condition on them, compose them, and learn when they are useful.</p>
+<p>Text, depth, flow, and camera pose are complementary projections of the world.</p>
 <figure><video class="loop" preload="metadata" controls playsinline muted loop aria-describedby="one-interface" src="media/one-interface.mp4"></video>
 <figcaption id="one-interface"><span>An image pair can prompt a camera-pose estimate, while an image and camera pose can prompt a new view.</span><button hidden type="button">Play</button></figcaption></figure>
 <p>On MindCube, a challenging benchmark of multi-view spatial reasoning, Ψ-0.6 uses <em>inverse dynamics</em>: predict relative camera poses, select the real input view matching the question’s requested turn, and read the answer from it. Using inverse dynamics, Ψ-0.6 reaches <strong>57.7%</strong>, compared to 49.7% answering directly from images.</p>
+<figure class="mindcube">
+<a href="media/mindcube-ac.png" aria-label="Open the full-resolution MindCube figure">
+<span><img loading="lazy" width="2400" height="1132" src="media/mindcube-ac.png" alt="MindCube examples for Rotation, Around and Among, with accuracy by model. On Rotation, the compositional prompt scores 58% versus 34% for RGB plus depth."></span>
+<span aria-hidden="true"><img loading="lazy" width="2400" height="1132" src="media/mindcube-ac.png" alt=""></span>
+</a>
+<figcaption><span><a href="https://arxiv.org/pdf/2610.32177#page=8">Figure 4.</a> Spatial intelligence reasoning on MindCube. (A) Benchmark categories, adapted from <a href="https://arxiv.org/abs/2506.21458">Wang et al.</a> (C) Accuracy for zero-shot and benchmark-trained systems.</span></figcaption>
+</figure>
 <p><strong>Imagine, then answer.</strong> World modeling extends these streams beyond observed scenes through <em>counterfactual simulation</em>.</p>
 <p>“Move the box 0.8 m right… Is the cup hidden?”</p>
-<p>Ψ-0.6 predicts the motion, renders the outcome, and answers. Crucially, <strong>the reasoner and imaginer are the same model</strong>: predicted scenes are generated and interpreted within the same token interface rather than supplied by a separate visual generator.</p>
-<p>On FlowBench, when given a specified counterfactual motion, its world-modeling capabilities surpass those of dedicated expert models that receive privileged inputs. Trained on simulated rooms, it transfers to real robot tabletops: different scene scale &amp; objects!</p>
+<p>Ψ-0.6 predicts the motion, renders the outcome, and answers. Crucially, <strong>the reasoner and imaginer are the same model</strong>.</p>
+<p>Trained on simulated rooms, it transfers to real robot tabletops: different scene scale &amp; objects! On FlowBench-Real, fine-tuning on simulated examples alone improves accuracy from 37.5% to <strong>51.4%</strong>.</p>
 <h2>3. RL learns adaptive streams of thought</h2>
 <p>How can an AI system learn which representations are useful for solving problems in the physical world?</p>
-<p>One model produces every step, so the whole stream of thought can be optimized end-to-end from task feedback. Ψ-0.6 learns which representation to reason through for each question, and its answers improve, even on unseen benchmarks.</p>
-<p>Given a video and question, Ψ-0.6 functions as both a policy — emitting a notation naming the stream of thought to use — and as a VLM, answering with those streams in context. For example, <em>d₀, c₂→₃, f₂→₃</em> requests depth at the first frame and camera motion and flow between two later frames.</p>
+<p>One model produces every step, so the whole stream of thought can be optimized end-to-end from task feedback. Ψ-0.6 learns which representation to reason through for each question.</p>
+<p>Given a video and question, the policy emits a notation selecting from depth, camera-motion, and optical-flow streams. For example, <em>d₀, c₂→₃, f₂→₃</em> requests depth at the first frame and camera motion and flow between two later frames.</p>
 <p>For each question, we sample notations from the current policy, score each by the probability of the ground-truth answer relative to video alone, and train on the beneficial notations.</p>
 <figure><video class="loop" preload="metadata" controls playsinline muted loop aria-describedby="adaptive-rl" src="media/adaptive-rl.mp4"></video>
 <figcaption id="adaptive-rl"><span>“What is the robot doing with the toast?” Ψ-0.6 chooses its streams of thought, generates them, and answers, “Putting it into the toaster.”</span><button hidden type="button">Play</button></figcaption></figure>
-<p>The selected streams are diverse and, in some cases, interpretable. For example, repeated-action questions can elicit sequences of optical-flow predictions, object interactions can combine depth and flow, and observer-motion questions can combine depth with camera motion.</p>
+<p>Repeated-action questions can elicit sequences of optical-flow predictions, object interactions can combine depth and flow, and observer-motion questions can combine depth with camera motion.</p>
 <p>Across four unseen benchmarks, the learned policy achieved a mean relative gain of <strong>9.0%</strong> over video-only question answering. This <a href="https://neuroailab.github.io/psi-website/blog/psi-0-6.html">comparison</a> used precomputed streams scored by a frozen copy of the model.</p>
+<h2 id="discussion">Discussion</h2>
+<h3>Why do intermediate representations help?</h3>
+<p>Why predict depth or motion when all the information is already in the video?</p>
+<p>The same is true in mathematics. All the information is already in the problem statement. Yet writing down intermediate steps can make a difficult computation simple.</p>
+<p>Geometric representations can play an analogous role for visual reasoning. Once we’ve picked the right view, “What’s to my right?” becomes “What’s in this image?”</p>
+<h3>Can we learn more from the same experience?</h3>
+<p>A single video supplies multiple aligned, structured views of the same underlying physical event. Predicting depth, motion, and camera pose from that same video may improve <a href="https://awwkl.github.io/blog/data-efficiency-gap/">data efficiency</a>.</p>
+<p>In our <a href="https://arxiv.org/abs/2604.10333">Zero-shot World Model (ZWM)</a>, we <a href="https://awwkl.github.io/blog/zero-shot-world-models/">separated motion from appearance</a>. Trained on the first-person experience of a single child, BabyZWM generalizes to diverse visual tasks without task-specific training.</p>
+<p>Could the video itself provide the feedback? A stream of thought through depth, optical flow, or camera motion could be rewarded by how well it predicts the next frame.</p>
+<h3>Discovering new representations</h3>
 <blockquote><p>“Solving a problem simply means representing it so as to make the solution transparent.” — Herbert A. Simon, <em>The Sciences of the Artificial</em></p></blockquote>
 <p>Chain-of-thought fixed the medium of thought: language. Adaptive streams of thought make it a choice: words, geometry, motion, or an imagined scene, picked step by step.</p>
 <p><strong>Test-time compute gave AI more time to think. Now we give it more <em>ways</em> to think.</strong></p>
+<p>Today, we design these representations. Ψ-0.6 learns which to use and when. <em>Could future models discover which representations should exist at all?</em></p>
 <hr>
 <p class="ref">Khai Loong Aw*, Klemen Kotar*, Baihan Zhang*, Yifan Liu*, Lilian Chen, Atlas Kazemian, Rahul Venkatesh, and Daniel Yamins. <a href="https://arxiv.org/abs/2610.32177">Ψ-0.6: Adaptive Streams of Thought in a Unified Vision-Language World Model</a>. ICLR 2027.</p>
 <p class="ref">*Equal contribution.</p>
