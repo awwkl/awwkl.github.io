@@ -10,7 +10,7 @@
 <meta property="og:title" content="Ψ-0.6: Adaptive Streams of Thought in a Unified Vision-Language World Model">
 <meta property="og:description" content="Unpublished draft for SAIL blog · Draft 1 · How can a model learn which representation to reason through?">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://awwkl.github.io/drafts/media/poster.jpg">
+<meta property="og:image" content="https://awwkl.github.io/drafts/psi-0-6/assets/poster.jpg">
 <meta property="og:url" content="https://awwkl.github.io/drafts/psi-0-6/draft_1/">
 <link rel="canonical" href="https://awwkl.github.io/drafts/psi-0-6/draft_1/">
 <meta name="twitter:card" content="summary_large_image">
@@ -43,7 +43,7 @@ button:hover{background:#f0f7fe}
 <article class="post">
 <h1>Ψ-0.6: Adaptive Streams of Thought in a Unified Vision-Language World Model</h1>
 <p class="links"><a href="https://arxiv.org/abs/2610.32177">Paper</a><a href="https://neuroailab.github.io/psi-website/blog/psi-0-6.html">Interactive demos</a><a href="https://github.com/awwkl/psi-0.6">Code</a></p>
-<video class="hero" controls playsinline preload="none" poster="/drafts/media/poster.jpg" aria-label="Ψ-0.6 overview, 51 seconds, silent" src="/drafts/media/overview.mp4"><a href="/drafts/media/overview.mp4">Watch the overview</a></video>
+<video class="hero" controls playsinline preload="none" poster="/drafts/psi-0-6/assets/poster.jpg" aria-label="Ψ-0.6 overview, 51 seconds, silent" src="/drafts/psi-0-6/assets/overview.mp4"><a href="/drafts/psi-0-6/assets/overview.mp4">Watch the overview</a></video>
 <p>Chain-of-thought transformed AI reasoning, but it is limited to words. <strong>What’s the physical-world analogue?</strong></p>
 <p>Humans reason flexibly about the physical world, shifting between different forms of inference as a problem unfolds. When assembling furniture, we read instructions, change viewpoint, and mentally rotate a panel to imagine whether it will fit.</p>
 <p>Introducing <strong>Ψ-0.6</strong>, one model that reasons in <em>streams of thought</em>: words, depth, motion, camera pose, and imagined scenes. And it learns when to use which!</p>
@@ -55,17 +55,17 @@ button:hover{background:#f0f7fe}
 <p>Vision encoders estimate and perceive, vision-language models (VLMs) describe and answer, and world models (WMs) predict and imagine — each with a separate architecture, training, and interface.</p>
 <p>Ψ-0.6 combines a VLM and a world model: images, text, camera pose, depth, flow, and point tracks share one vocabulary and one 8B transformer.</p>
 <p><strong>Every task is a token ordering:</strong> perceiving, describing, and simulating become different questions to the same weights.</p>
-<figure><video class="loop" preload="metadata" controls playsinline muted loop aria-describedby="one-model" src="/drafts/media/one-model.mp4"></video>
+<figure><video class="loop" preload="metadata" controls playsinline muted loop aria-describedby="one-model" src="/drafts/psi-0-6/assets/one-model.mp4"></video>
 <figcaption id="one-model"><span>One model becomes perceiver, VLM, world model, reasoner, and policy.</span><button hidden type="button">Play</button></figcaption></figure>
 <h2>2. One interface</h2>
 <p><strong>Any output can be the next input.</strong> A camera pose is an <em>estimate</em> when inferred from two images, a <em>command</em> when used to render a view, and a <em>thought</em> when used to answer a question.</p>
 <p>Text, depth, flow, and camera pose are complementary projections of the world.</p>
-<figure><video class="loop" preload="metadata" controls playsinline muted loop aria-describedby="one-interface" src="/drafts/media/one-interface.mp4"></video>
+<figure><video class="loop" preload="metadata" controls playsinline muted loop aria-describedby="one-interface" src="/drafts/psi-0-6/assets/one-interface.mp4"></video>
 <figcaption id="one-interface"><span>An image pair can prompt a camera-pose estimate, while an image and camera pose can prompt a new view.</span><button hidden type="button">Play</button></figcaption></figure>
 <p>On MindCube, a challenging benchmark of multi-view spatial reasoning, Ψ-0.6 uses <em>inverse dynamics</em>: predict relative camera poses, select the real input view matching the question’s requested turn, and read the answer from it. Using inverse dynamics, Ψ-0.6 reaches <strong>57.7%</strong>, compared to 49.7% answering directly from images.</p>
 <figure class="mindcube">
-<a href="/drafts/media/mindcube-ac.png" aria-label="Open the full-resolution MindCube figure">
-<img loading="lazy" width="2400" height="1132" src="/drafts/media/mindcube-ac.png" alt="MindCube examples for Rotation, Around and Among, with accuracy by model. On Rotation, the compositional prompt scores 58% versus 34% for RGB plus depth.">
+<a href="/drafts/psi-0-6/assets/mindcube-ac.png" aria-label="Open the full-resolution MindCube figure">
+<img loading="lazy" width="2400" height="1132" src="/drafts/psi-0-6/assets/mindcube-ac.png" alt="MindCube examples for Rotation, Around and Among, with accuracy by model. On Rotation, the compositional prompt scores 58% versus 34% for RGB plus depth.">
 </a>
 <figcaption><span><a href="https://arxiv.org/pdf/2610.32177#page=8">Figure 4.</a> Spatial intelligence reasoning on MindCube. (A) Benchmark categories, adapted from <a href="https://arxiv.org/abs/2506.21458">Wang et al.</a> (C) Accuracy for zero-shot and benchmark-trained systems.</span></figcaption>
 </figure>
@@ -78,7 +78,7 @@ button:hover{background:#f0f7fe}
 <p>One model produces every step, so the whole stream of thought can be optimized end-to-end from task feedback. Ψ-0.6 learns which representation to reason through for each question.</p>
 <p>Given a video and question, the policy emits a notation selecting from depth, camera-motion, and optical-flow streams. For example, <em>d₀, c₂→₃, f₂→₃</em> requests depth at the first frame and camera motion and flow between two later frames.</p>
 <p>For each question, we sample notations from the current policy, score each by the probability of the ground-truth answer relative to video alone, and train on the beneficial notations.</p>
-<figure><video class="loop" preload="metadata" controls playsinline muted loop aria-describedby="adaptive-rl" src="/drafts/media/adaptive-rl.mp4"></video>
+<figure><video class="loop" preload="metadata" controls playsinline muted loop aria-describedby="adaptive-rl" src="/drafts/psi-0-6/assets/adaptive-rl.mp4"></video>
 <figcaption id="adaptive-rl"><span>“What is the robot doing with the toast?” Ψ-0.6 chooses its streams of thought, generates them, and answers, “Putting it into the toaster.”</span><button hidden type="button">Play</button></figcaption></figure>
 <p>Repeated-action questions can elicit sequences of optical-flow predictions, object interactions can combine depth and flow, and observer-motion questions can combine depth with camera motion.</p>
 <p>Across four unseen benchmarks, the learned policy achieved a mean relative gain of <strong>9.0%</strong> over video-only question answering.</p>
